@@ -1,0 +1,370 @@
+FAST-SIDE CHANGED UNITS
+02-attestations-and-networking/Attestation: modified implementation
+  full: specs/_features/pq/beacon-chain.md:674
+  fast: specs/_features/pq/beacon-chain.md:433
+04-other-integration/BeaconBlockBody: modified implementation
+  full: specs/_features/pq/beacon-chain.md:689
+  fast: specs/_features/pq/beacon-chain.md:478
+04-other-integration/BeaconState: modified implementation
+  full: specs/_features/pq/beacon-chain.md:717
+  fast: specs/_features/pq/beacon-chain.md:530
+03-keys-deposits-and-builders/Builder: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:781
+  fast: specs/gloas/beacon-chain.md:660
+03-keys-deposits-and-builders/BuilderDepositRequest: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:796
+  fast: specs/gloas/beacon-chain.md:690
+03-keys-deposits-and-builders/BuilderExitRequest: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:810
+  fast: specs/gloas/beacon-chain.md:700
+03-keys-deposits-and-builders/BuilderPQRegistration: fast retains inherited unit removed by full PQ
+  fast: specs/heze/beacon-chain.md:171
+03-keys-deposits-and-builders/BuilderPQRegistrations: fast retains inherited unit removed by full PQ
+  fast: specs/heze/beacon-chain.md:101
+02-attestations-and-networking/CommitteeBits: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:246
+  fast: specs/electra/beacon-chain.md:195
+04-other-integration/ConsolidationRequest: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:821
+  fast: specs/electra/beacon-chain.md:428
+03-keys-deposits-and-builders/DepositRequest: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:834
+  fast: specs/electra/beacon-chain.md:404
+04-other-integration/ExecutionRequests: modified implementation
+  full: specs/_features/pq/beacon-chain.md:854
+  fast: specs/_features/pq/beacon-chain.md:504
+02-attestations-and-networking/IndexedAttestation: modified implementation
+  full: specs/_features/pq/beacon-chain.md:877
+  fast: specs/_features/pq/beacon-chain.md:451
+03-keys-deposits-and-builders/PendingDeposit: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:905
+  fast: specs/electra/beacon-chain.md:370
+04-other-integration/Syncnets: fast retains inherited unit removed by full PQ
+  fast: specs/altair/p2p-interface.md:53
+04-other-integration/Validator: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:977
+  fast: specs/phase0/beacon-chain.md:744
+03-keys-deposits-and-builders/ValidatorPQRegistration: fast retains inherited unit removed by full PQ
+  fast: specs/heze/beacon-chain.md:146
+03-keys-deposits-and-builders/ValidatorPQRegistrations: fast retains inherited unit removed by full PQ
+  fast: specs/heze/beacon-chain.md:83
+04-other-integration/WithdrawalRequest: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:996
+  fast: specs/electra/beacon-chain.md:417
+03-keys-deposits-and-builders/XMSSSignatures: new in fast
+  fast: specs/_features/pq/beacon-chain.md:241
+03-keys-deposits-and-builders/add_builder_to_registry: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:2508
+  fast: specs/gloas/beacon-chain.md:2301
+04-other-integration/add_validator_to_registry: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:2482
+  fast: specs/electra/beacon-chain.md:1759
+04-other-integration/apply_parent_execution_payload: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2900
+  fast: specs/_features/pq/beacon-chain.md:1689
+01-validator-lifecycle/apply_pending_deposit: modified implementation
+  full: specs/_features/pq/beacon-chain.md:1976
+  fast: specs/_features/pq/beacon-chain.md:1534
+02-attestations-and-networking/compute_attestation_subnet_prefix_bits: fast restores inherited implementation
+  full: specs/_features/pq/p2p-interface.md:225
+  fast: specs/phase0/p2p-interface.md:421
+02-attestations-and-networking/compute_block_attestations: new in fast
+  fast: specs/_features/pq/validator.md:278
+02-attestations-and-networking/compute_subnet_for_attestation: fast restores inherited implementation
+  full: specs/_features/pq/validator.md:641
+  fast: specs/phase0/validator.md:702
+04-other-integration/compute_subscribed_subnet: fast restores inherited implementation
+  full: specs/_features/pq/p2p-interface.md:238
+  fast: specs/phase0/p2p-interface.md:1827
+04-other-integration/compute_subscribed_subnets: fast restores inherited implementation
+  full: specs/_features/pq/p2p-interface.md:259
+  fast: specs/phase0/p2p-interface.md:1843
+01-validator-lifecycle/compute_validators: modified implementation
+  full: specs/_features/pq/fork.md:144
+  fast: specs/_features/pq/fork.md:91
+02-attestations-and-networking/get_attestation_participation_flag_indices: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:1454
+  fast: specs/gloas/beacon-chain.md:1340
+02-attestations-and-networking/get_attestation_signature_count: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1126
+01-validator-lifecycle/get_base_reward_per_increment: modified implementation
+  full: specs/altair/beacon-chain.md:369
+  fast: specs/_features/pq/beacon-chain.md:1150
+03-keys-deposits-and-builders/get_builder_xmss_pubkey: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1046
+02-attestations-and-networking/get_committee_count_per_slot: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:1572
+  fast: specs/phase0/beacon-chain.md:1509
+04-other-integration/get_execution_requests: modified implementation
+  full: specs/_features/pq/validator.md:486
+  fast: specs/_features/pq/validator.md:394
+04-other-integration/get_execution_requests_list: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2132
+  fast: specs/_features/pq/beacon-chain.md:1816
+02-attestations-and-networking/get_indexed_attestation: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:1597
+  fast: specs/phase0/beacon-chain.md:1603
+01-validator-lifecycle/get_max_effective_balance: modified implementation
+  full: specs/electra/beacon-chain.md:744
+  fast: specs/_features/pq/beacon-chain.md:827
+01-validator-lifecycle/get_reserve_validator_indices: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1062
+01-validator-lifecycle/get_smallest_active_validator_index: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1101
+01-validator-lifecycle/get_total_reserve_balance: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1078
+03-keys-deposits-and-builders/get_validator_from_deposit: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:2448
+  fast: specs/electra/beacon-chain.md:1730
+03-keys-deposits-and-builders/get_validator_vrf_root: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1028
+03-keys-deposits-and-builders/get_validator_xmss_pubkey: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1010
+04-other-integration/has_payload_vote_margin: new in fast
+  fast: specs/_features/pq/fork-choice.md:253
+01-validator-lifecycle/has_seat_validator: new in fast
+  fast: specs/_features/pq/beacon-chain.md:957
+01-validator-lifecycle/initiate_reserve_exit: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1188
+01-validator-lifecycle/is_active_validator: modified implementation
+  full: specs/phase0/beacon-chain.md:1091
+  fast: specs/_features/pq/beacon-chain.md:806
+04-other-integration/is_pending_validator: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:1394
+  fast: specs/gloas/beacon-chain.md:1120
+01-validator-lifecycle/is_refill_candidate: new in fast
+  fast: specs/_features/pq/beacon-chain.md:983
+01-validator-lifecycle/is_replaced_validator: new in fast
+  fast: specs/_features/pq/beacon-chain.md:775
+01-validator-lifecycle/is_reserve_validator: new in fast
+  fast: specs/_features/pq/beacon-chain.md:924
+01-validator-lifecycle/is_unscheduled_reserve_validator: new in fast
+  fast: specs/_features/pq/beacon-chain.md:790
+03-keys-deposits-and-builders/is_valid_builder_deposit_signature: fast retains inherited unit removed by full PQ
+  fast: specs/gloas/beacon-chain.md:2277
+03-keys-deposits-and-builders/is_valid_deposit_signature: fast retains inherited unit removed by full PQ
+  fast: specs/electra/beacon-chain.md:1809
+02-attestations-and-networking/is_valid_indexed_attestation: modified implementation
+  full: specs/_features/pq/beacon-chain.md:1417
+  fast: specs/_features/pq/beacon-chain.md:873
+04-other-integration/is_valid_switch_to_compounding_request: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:2692
+  fast: specs/electra/beacon-chain.md:1985
+03-keys-deposits-and-builders/is_valid_vrf_proof: modified implementation
+  full: specs/_features/pq/beacon-chain.md:1367
+  fast: specs/_features/pq/beacon-chain.md:848
+01-validator-lifecycle/move_to_active_validator: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1295
+02-attestations-and-networking/on_attestation: fast restores inherited implementation
+  full: specs/_features/pq/fork-choice.md:100
+  fast: specs/phase0/fork-choice.md:1013
+02-attestations-and-networking/on_payload_attestation_message: modified implementation
+  full: specs/_features/pq/fork-choice.md:146
+  fast: specs/_features/pq/fork-choice.md:107
+03-keys-deposits-and-builders/onboard_builders_from_pending_deposits: fast retains inherited unit removed by full PQ
+  fast: specs/gloas/fork.md:76
+04-other-integration/payload_data_availability: modified implementation
+  full: specs/_features/pq/fork-choice.md:262
+  fast: specs/_features/pq/fork-choice.md:226
+04-other-integration/payload_timeliness: modified implementation
+  full: specs/_features/pq/fork-choice.md:234
+  fast: specs/_features/pq/fork-choice.md:200
+02-attestations-and-networking/process_attestation: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:2340
+  fast: specs/gloas/beacon-chain.md:2397
+03-keys-deposits-and-builders/process_builder_deposit_request: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:2541
+  fast: specs/gloas/beacon-chain.md:2335
+03-keys-deposits-and-builders/process_builder_exit_request: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:2590
+  fast: specs/gloas/beacon-chain.md:2369
+04-other-integration/process_consolidation_request: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:2728
+  fast: specs/electra/beacon-chain.md:2023
+03-keys-deposits-and-builders/process_deposit_request: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2420
+  fast: specs/_features/pq/beacon-chain.md:2014
+01-validator-lifecycle/process_epoch: modified implementation
+  full: specs/_features/pq/beacon-chain.md:1890
+  fast: specs/_features/pq/beacon-chain.md:1389
+04-other-integration/process_operations: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2257
+  fast: specs/_features/pq/beacon-chain.md:1948
+04-other-integration/process_parent_execution_payload: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2979
+  fast: specs/_features/pq/beacon-chain.md:1772
+03-keys-deposits-and-builders/process_pending_deposits: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:2024
+  fast: specs/gloas/beacon-chain.md:1660
+03-keys-deposits-and-builders/process_preregistration_expiry: modified implementation
+  full: specs/_features/pq/beacon-chain.md:1945
+  fast: specs/_features/pq/beacon-chain.md:1609
+04-other-integration/process_proposer_slashing: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2310
+  fast: specs/_features/pq/beacon-chain.md:1981
+01-validator-lifecycle/process_registry_updates: modified implementation
+  full: specs/electra/beacon-chain.md:1080
+  fast: specs/_features/pq/beacon-chain.md:1465
+01-validator-lifecycle/process_reserve_rewards: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1425
+03-keys-deposits-and-builders/process_validator_preregistration_request: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2800
+  fast: specs/_features/pq/beacon-chain.md:2129
+01-validator-lifecycle/process_voluntary_exit_request: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2866
+  fast: specs/_features/pq/beacon-chain.md:2173
+01-validator-lifecycle/process_withdrawal_request: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2619
+  fast: specs/_features/pq/beacon-chain.md:2044
+04-other-integration/queue_excess_active_balance: fast restores inherited implementation
+  full: specs/_features/pq/beacon-chain.md:1742
+  fast: specs/electra/beacon-chain.md:899
+01-validator-lifecycle/replace_smallest_active_validator: new in fast
+  fast: specs/_features/pq/beacon-chain.md:1322
+04-other-integration/should_extend_payload: modified implementation
+  full: specs/gloas/fork-choice.md:497
+  fast: specs/_features/pq/fork-choice.md:277
+01-validator-lifecycle/upgrade_to_pq: modified implementation
+  full: specs/_features/pq/fork.md:352
+  fast: specs/_features/pq/fork.md:151
+04-other-integration/validate_attester_slashing_gossip: fast restores inherited implementation
+  full: specs/_features/pq/p2p-interface.md:598
+  fast: specs/phase0/p2p-interface.md:948
+02-attestations-and-networking/validate_beacon_attestation_gossip: modified implementation
+  full: specs/_features/pq/p2p-interface.md:973
+  fast: specs/_features/pq/p2p-interface.md:553
+04-other-integration/validate_beacon_block_gossip: modified implementation
+  full: specs/_features/pq/p2p-interface.md:300
+  fast: specs/_features/pq/p2p-interface.md:223
+04-other-integration/validate_execution_payload_bid_gossip: fast restores inherited implementation
+  full: specs/_features/pq/p2p-interface.md:746
+  fast: specs/gloas/p2p-interface.md:1146
+02-attestations-and-networking/validate_payload_attestation_message_gossip: modified implementation
+  full: specs/_features/pq/p2p-interface.md:681
+  fast: specs/_features/pq/p2p-interface.md:401
+04-other-integration/validate_proposer_preferences_gossip: modified implementation
+  full: specs/_features/pq/p2p-interface.md:888
+  fast: specs/_features/pq/p2p-interface.md:467
+04-other-integration/validate_proposer_slashing_gossip: modified implementation
+  full: specs/_features/pq/p2p-interface.md:540
+  fast: specs/_features/pq/p2p-interface.md:341
+04-other-integration/verify_block_body_operation_limits: modified implementation
+  full: specs/_features/pq/p2p-interface.md:132
+  fast: specs/_features/pq/p2p-interface.md:116
+04-other-integration/verify_block_signature: modified implementation
+  full: specs/_features/pq/beacon-chain.md:1874
+  fast: specs/_features/pq/beacon-chain.md:1372
+04-other-integration/verify_execution_payload_bid_signature: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2186
+  fast: specs/_features/pq/beacon-chain.md:1868
+04-other-integration/verify_execution_payload_envelope_signature: modified implementation
+  full: specs/_features/pq/beacon-chain.md:2161
+  fast: specs/_features/pq/beacon-chain.md:1843
+04-other-integration/verify_execution_requests_limits: modified implementation
+  full: specs/_features/pq/p2p-interface.md:167
+  fast: specs/_features/pq/p2p-interface.md:155
+
+FULL-PQ-ONLY UNITS OMITTED FROM PRIMARY DIFF
+AggregateAndProof: explicitly deprecated
+AggregationCommittee: not defined in fast lineage
+AggregationCommitteeWindow: not defined in fast lineage
+AggregationCommittees: not defined in fast lineage
+AttestationProof: not defined in fast lineage
+BuilderPreregistration: not defined in fast lineage
+BuilderPreregistrationRequest: not defined in fast lineage
+BuilderPreregistrationRequests: not defined in fast lineage
+BuilderPreregistrations: not defined in fast lineage
+SignedAggregateAndProof: explicitly deprecated
+XMSSAggregateStatement: not defined in fast lineage
+XMSSLeafCounter: not defined in fast lineage
+compute_aggregation_committee: not defined in fast lineage
+compute_aggregation_committees: not defined in fast lineage
+compute_builder_pending_payments: not defined in fast lineage
+compute_builder_pending_withdrawals: not defined in fast lineage
+compute_builders: not defined in fast lineage
+compute_deposit_pubkey: not defined in fast lineage
+compute_deposit_vrf_root: not defined in fast lineage
+compute_legacy_vrf_root: not defined in fast lineage
+compute_legacy_xmss_pubkey: not defined in fast lineage
+compute_on_chain_aggregate: explicitly deprecated
+compute_pending_deposits: not defined in fast lineage
+compute_pre_fork_execution_requests_root: not defined in fast lineage
+get_aggregate_and_proof: explicitly deprecated
+get_aggregate_and_proof_signature: explicitly deprecated
+get_aggregate_due_ms: explicitly deprecated
+get_aggregate_stark: not defined in fast lineage
+get_aggregation_committee: not defined in fast lineage
+get_aggregation_cutoff_ms: not defined in fast lineage
+get_attestation_statements: not defined in fast lineage
+get_builder_pq_registrations: not defined in fast lineage
+get_builder_preregistration: not defined in fast lineage
+get_latest_block_slot: not defined in fast lineage
+get_next_xmss_leaf_index: not defined in fast lineage
+get_validator_pq_registrations: not defined in fast lineage
+initialize_aggregation_committee_window: not defined in fast lineage
+is_aggregator: explicitly deprecated
+is_legacy_pubkey: not defined in fast lineage
+is_non_strict_superset: explicitly deprecated
+process_aggregation_committee_window: not defined in fast lineage
+process_builder_preregistration_request: not defined in fast lineage
+process_stark: not defined in fast lineage
+remove_builder_preregistration: not defined in fast lineage
+should_broadcast_aggregate: not defined in fast lineage
+stark_merge_proofs: not defined in fast lineage
+stark_prove_aggregates: not defined in fast lineage
+stark_verify_aggregates: not defined in fast lineage
+validate_beacon_aggregate_and_proof_gossip: explicitly deprecated
+
+STRUCTURALLY IDENTICAL UNITS SUPPRESSED
+PayloadAttestationMessage
+PayloadTimelinessCommittee
+SignedBeaconBlock
+SignedBeaconBlockHeader
+SignedExecutionPayloadBid
+SignedExecutionPayloadEnvelope
+SignedProposerPreferences
+SingleAttestation
+VRFProof
+ValidatorPreregistration
+ValidatorPreregistrationRequest
+ValidatorPreregistrationRequests
+ValidatorPreregistrations
+VoluntaryExitRequest
+VoluntaryExitRequests
+XMSSPubkey
+XMSSSignature
+compute_fork_version
+compute_new_state_root
+compute_ptc
+compute_vrf_leaf
+compute_vrf_node
+compute_vrf_proof
+compute_vrf_root
+compute_vrf_secret
+get_attestation_signature
+get_attesting_indices
+get_beacon_committee
+get_block_signature
+get_committee_assignment
+get_execution_payload_bid_signature
+get_execution_payload_envelope_signature
+get_forkchoice_store
+get_payload_attestation_message_signature
+get_signed_proposer_preferences
+get_validator_preregistration
+initiate_builder_exit
+initiate_validator_consolidation
+initiate_validator_exit
+on_block
+process_block
+process_execution_payload_bid
+process_randao
+remove_validator_preregistration
+xmss_sign
+xmss_verify
+
+PARAMETER KEYS OMITTED (PRESENT ONLY IN REGULAR SOURCE FILE)
+configs/mainnet.yaml: AGGREGATE_DUE_BPS_PQ, AGGREGATION_CUTOFF_BPS, AGGREGATOR_DELAY_BPS, ATTESTATION_SUBNET_COUNT_PQ, EIP8453_FORK_EPOCH, EIP8453_FORK_VERSION, HEAD_VOTE_DUE_BPS, SUBNETS_PER_NODE_PQ, SUPPORT_CUTOFF_BPS, VIEW_FREEZE_BPS, X_COMMITTEE_COUNTS, X_MAX_COMMITTEE_COUNT_PER_SLOT
+configs/minimal.yaml: AGGREGATE_DUE_BPS_PQ, AGGREGATION_CUTOFF_BPS, AGGREGATOR_DELAY_BPS, ATTESTATION_SUBNET_COUNT_PQ, EIP8453_FORK_EPOCH, EIP8453_FORK_VERSION, HEAD_VOTE_DUE_BPS, SUBNETS_PER_NODE_PQ, SUPPORT_CUTOFF_BPS, VIEW_FREEZE_BPS, X_COMMITTEE_COUNTS, X_MAX_COMMITTEE_COUNT_PER_SLOT
+presets/mainnet/pq.yaml: MAX_ATTESTATIONS_PQ, MAX_ATTESTER_SLASHING_SIZE_PQ, MAX_BUILDER_PREREGISTRATION_REQUESTS_PER_PAYLOAD, MAX_COMMITTEES_PER_SLOT_PQ, MAX_SIGNED_AGGREGATE_AND_PROOF_SIZE_PQ, MAX_STARK_PROOF_SIZE, MIN_ATTESTATION_INCLUSION_DELAY_PQ, PREREGISTRATIONS_LIMIT
+presets/minimal/pq.yaml: MAX_ATTESTATIONS_PQ, MAX_ATTESTER_SLASHING_SIZE_PQ, MAX_BUILDER_PREREGISTRATION_REQUESTS_PER_PAYLOAD, MAX_COMMITTEES_PER_SLOT_PQ, MAX_SIGNED_AGGREGATE_AND_PROOF_SIZE_PQ, MAX_STARK_PROOF_SIZE, MIN_ATTESTATION_INCLUSION_DELAY_PQ, PREREGISTRATIONS_LIMIT

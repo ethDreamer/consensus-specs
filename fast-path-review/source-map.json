@@ -1,0 +1,2249 @@
+{
+  "fast_sha": "01c5c89433cd1c4602b5d08104ece6adb996987a",
+  "full_pq_sha": "780d3d1f6f2d70e54adf277ae124a53b95011bc2",
+  "common_git_ancestor": "02c6914d339734be9aacc6c1cb627970b27c4cd4",
+  "shared_code_units_suppressed": [
+    "PayloadAttestationMessage",
+    "PayloadTimelinessCommittee",
+    "SignedBeaconBlock",
+    "SignedBeaconBlockHeader",
+    "SignedExecutionPayloadBid",
+    "SignedExecutionPayloadEnvelope",
+    "SignedProposerPreferences",
+    "SingleAttestation",
+    "VRFProof",
+    "ValidatorPreregistration",
+    "ValidatorPreregistrationRequest",
+    "ValidatorPreregistrationRequests",
+    "ValidatorPreregistrations",
+    "VoluntaryExitRequest",
+    "VoluntaryExitRequests",
+    "XMSSPubkey",
+    "XMSSSignature",
+    "compute_fork_version",
+    "compute_new_state_root",
+    "compute_ptc",
+    "compute_vrf_leaf",
+    "compute_vrf_node",
+    "compute_vrf_proof",
+    "compute_vrf_root",
+    "compute_vrf_secret",
+    "get_attestation_signature",
+    "get_attesting_indices",
+    "get_beacon_committee",
+    "get_block_signature",
+    "get_committee_assignment",
+    "get_execution_payload_bid_signature",
+    "get_execution_payload_envelope_signature",
+    "get_forkchoice_store",
+    "get_payload_attestation_message_signature",
+    "get_signed_proposer_preferences",
+    "get_validator_preregistration",
+    "initiate_builder_exit",
+    "initiate_validator_consolidation",
+    "initiate_validator_exit",
+    "on_block",
+    "process_block",
+    "process_execution_payload_bid",
+    "process_randao",
+    "remove_validator_preregistration",
+    "xmss_sign",
+    "xmss_verify"
+  ],
+  "changed_code_units": [
+    {
+      "name": "Attestation",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/Attestation.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "Attestation",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 674
+      },
+      "fast_source": {
+        "name": "Attestation",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 433
+      }
+    },
+    {
+      "name": "BeaconBlockBody",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/BeaconBlockBody.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "BeaconBlockBody",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 689
+      },
+      "fast_source": {
+        "name": "BeaconBlockBody",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 478
+      }
+    },
+    {
+      "name": "BeaconState",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/BeaconState.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "BeaconState",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 717
+      },
+      "fast_source": {
+        "name": "BeaconState",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 530
+      }
+    },
+    {
+      "name": "Builder",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/Builder.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "Builder",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 781
+      },
+      "fast_source": {
+        "name": "Builder",
+        "kind": "ClassDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 660
+      }
+    },
+    {
+      "name": "BuilderDepositRequest",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/BuilderDepositRequest.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "BuilderDepositRequest",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 796
+      },
+      "fast_source": {
+        "name": "BuilderDepositRequest",
+        "kind": "ClassDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 690
+      }
+    },
+    {
+      "name": "BuilderExitRequest",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/BuilderExitRequest.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "BuilderExitRequest",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 810
+      },
+      "fast_source": {
+        "name": "BuilderExitRequest",
+        "kind": "ClassDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 700
+      }
+    },
+    {
+      "name": "BuilderPQRegistration",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/BuilderPQRegistration.py",
+      "classification": "fast retains inherited unit removed by full PQ",
+      "full_source": null,
+      "fast_source": {
+        "name": "BuilderPQRegistration",
+        "kind": "ClassDef",
+        "path": "specs/heze/beacon-chain.md",
+        "line": 171
+      }
+    },
+    {
+      "name": "BuilderPQRegistrations",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/BuilderPQRegistrations.py",
+      "classification": "fast retains inherited unit removed by full PQ",
+      "full_source": null,
+      "fast_source": {
+        "name": "BuilderPQRegistrations",
+        "kind": "ClassDef",
+        "path": "specs/heze/beacon-chain.md",
+        "line": 101
+      }
+    },
+    {
+      "name": "CommitteeBits",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/CommitteeBits.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "CommitteeBits",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 246
+      },
+      "fast_source": {
+        "name": "CommitteeBits",
+        "kind": "ClassDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 195
+      }
+    },
+    {
+      "name": "ConsolidationRequest",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/ConsolidationRequest.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "ConsolidationRequest",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 821
+      },
+      "fast_source": {
+        "name": "ConsolidationRequest",
+        "kind": "ClassDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 428
+      }
+    },
+    {
+      "name": "DepositRequest",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/DepositRequest.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "DepositRequest",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 834
+      },
+      "fast_source": {
+        "name": "DepositRequest",
+        "kind": "ClassDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 404
+      }
+    },
+    {
+      "name": "ExecutionRequests",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/ExecutionRequests.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "ExecutionRequests",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 854
+      },
+      "fast_source": {
+        "name": "ExecutionRequests",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 504
+      }
+    },
+    {
+      "name": "IndexedAttestation",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/IndexedAttestation.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "IndexedAttestation",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 877
+      },
+      "fast_source": {
+        "name": "IndexedAttestation",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 451
+      }
+    },
+    {
+      "name": "PendingDeposit",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/PendingDeposit.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "PendingDeposit",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 905
+      },
+      "fast_source": {
+        "name": "PendingDeposit",
+        "kind": "ClassDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 370
+      }
+    },
+    {
+      "name": "Syncnets",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/Syncnets.py",
+      "classification": "fast retains inherited unit removed by full PQ",
+      "full_source": null,
+      "fast_source": {
+        "name": "Syncnets",
+        "kind": "ClassDef",
+        "path": "specs/altair/p2p-interface.md",
+        "line": 53
+      }
+    },
+    {
+      "name": "Validator",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/Validator.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "Validator",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 977
+      },
+      "fast_source": {
+        "name": "Validator",
+        "kind": "ClassDef",
+        "path": "specs/phase0/beacon-chain.md",
+        "line": 744
+      }
+    },
+    {
+      "name": "ValidatorPQRegistration",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/ValidatorPQRegistration.py",
+      "classification": "fast retains inherited unit removed by full PQ",
+      "full_source": null,
+      "fast_source": {
+        "name": "ValidatorPQRegistration",
+        "kind": "ClassDef",
+        "path": "specs/heze/beacon-chain.md",
+        "line": 146
+      }
+    },
+    {
+      "name": "ValidatorPQRegistrations",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/ValidatorPQRegistrations.py",
+      "classification": "fast retains inherited unit removed by full PQ",
+      "full_source": null,
+      "fast_source": {
+        "name": "ValidatorPQRegistrations",
+        "kind": "ClassDef",
+        "path": "specs/heze/beacon-chain.md",
+        "line": 83
+      }
+    },
+    {
+      "name": "WithdrawalRequest",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/WithdrawalRequest.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "WithdrawalRequest",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 996
+      },
+      "fast_source": {
+        "name": "WithdrawalRequest",
+        "kind": "ClassDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 417
+      }
+    },
+    {
+      "name": "XMSSSignatures",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/XMSSSignatures.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "XMSSSignatures",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 241
+      }
+    },
+    {
+      "name": "add_builder_to_registry",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/add_builder_to_registry.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "add_builder_to_registry",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2508
+      },
+      "fast_source": {
+        "name": "add_builder_to_registry",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 2301
+      }
+    },
+    {
+      "name": "add_validator_to_registry",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/add_validator_to_registry.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "add_validator_to_registry",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2482
+      },
+      "fast_source": {
+        "name": "add_validator_to_registry",
+        "kind": "FunctionDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 1759
+      }
+    },
+    {
+      "name": "apply_parent_execution_payload",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/apply_parent_execution_payload.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "apply_parent_execution_payload",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2900
+      },
+      "fast_source": {
+        "name": "apply_parent_execution_payload",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1689
+      }
+    },
+    {
+      "name": "apply_pending_deposit",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/apply_pending_deposit.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "apply_pending_deposit",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1976
+      },
+      "fast_source": {
+        "name": "apply_pending_deposit",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1534
+      }
+    },
+    {
+      "name": "compute_attestation_subnet_prefix_bits",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/compute_attestation_subnet_prefix_bits.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "compute_attestation_subnet_prefix_bits",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 225
+      },
+      "fast_source": {
+        "name": "compute_attestation_subnet_prefix_bits",
+        "kind": "FunctionDef",
+        "path": "specs/phase0/p2p-interface.md",
+        "line": 421
+      }
+    },
+    {
+      "name": "compute_block_attestations",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/compute_block_attestations.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "compute_block_attestations",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 278
+      }
+    },
+    {
+      "name": "compute_subnet_for_attestation",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/compute_subnet_for_attestation.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "compute_subnet_for_attestation",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 641
+      },
+      "fast_source": {
+        "name": "compute_subnet_for_attestation",
+        "kind": "FunctionDef",
+        "path": "specs/phase0/validator.md",
+        "line": 702
+      }
+    },
+    {
+      "name": "compute_subscribed_subnet",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/compute_subscribed_subnet.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "compute_subscribed_subnet",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 238
+      },
+      "fast_source": {
+        "name": "compute_subscribed_subnet",
+        "kind": "FunctionDef",
+        "path": "specs/phase0/p2p-interface.md",
+        "line": 1827
+      }
+    },
+    {
+      "name": "compute_subscribed_subnets",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/compute_subscribed_subnets.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "compute_subscribed_subnets",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 259
+      },
+      "fast_source": {
+        "name": "compute_subscribed_subnets",
+        "kind": "FunctionDef",
+        "path": "specs/phase0/p2p-interface.md",
+        "line": 1843
+      }
+    },
+    {
+      "name": "compute_validators",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/compute_validators.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "compute_validators",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 144
+      },
+      "fast_source": {
+        "name": "compute_validators",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 91
+      }
+    },
+    {
+      "name": "get_attestation_participation_flag_indices",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/get_attestation_participation_flag_indices.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "get_attestation_participation_flag_indices",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1454
+      },
+      "fast_source": {
+        "name": "get_attestation_participation_flag_indices",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 1340
+      }
+    },
+    {
+      "name": "get_attestation_signature_count",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/get_attestation_signature_count.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "get_attestation_signature_count",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1126
+      }
+    },
+    {
+      "name": "get_base_reward_per_increment",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/get_base_reward_per_increment.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "get_base_reward_per_increment",
+        "kind": "FunctionDef",
+        "path": "specs/altair/beacon-chain.md",
+        "line": 369
+      },
+      "fast_source": {
+        "name": "get_base_reward_per_increment",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1150
+      }
+    },
+    {
+      "name": "get_builder_xmss_pubkey",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/get_builder_xmss_pubkey.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "get_builder_xmss_pubkey",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1046
+      }
+    },
+    {
+      "name": "get_committee_count_per_slot",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/get_committee_count_per_slot.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "get_committee_count_per_slot",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1572
+      },
+      "fast_source": {
+        "name": "get_committee_count_per_slot",
+        "kind": "FunctionDef",
+        "path": "specs/phase0/beacon-chain.md",
+        "line": 1509
+      }
+    },
+    {
+      "name": "get_execution_requests",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/get_execution_requests.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "get_execution_requests",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 486
+      },
+      "fast_source": {
+        "name": "get_execution_requests",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 394
+      }
+    },
+    {
+      "name": "get_execution_requests_list",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/get_execution_requests_list.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "get_execution_requests_list",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2132
+      },
+      "fast_source": {
+        "name": "get_execution_requests_list",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1816
+      }
+    },
+    {
+      "name": "get_indexed_attestation",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/get_indexed_attestation.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "get_indexed_attestation",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1597
+      },
+      "fast_source": {
+        "name": "get_indexed_attestation",
+        "kind": "FunctionDef",
+        "path": "specs/phase0/beacon-chain.md",
+        "line": 1603
+      }
+    },
+    {
+      "name": "get_max_effective_balance",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/get_max_effective_balance.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "get_max_effective_balance",
+        "kind": "FunctionDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 744
+      },
+      "fast_source": {
+        "name": "get_max_effective_balance",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 827
+      }
+    },
+    {
+      "name": "get_reserve_validator_indices",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/get_reserve_validator_indices.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "get_reserve_validator_indices",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1062
+      }
+    },
+    {
+      "name": "get_smallest_active_validator_index",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/get_smallest_active_validator_index.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "get_smallest_active_validator_index",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1101
+      }
+    },
+    {
+      "name": "get_total_reserve_balance",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/get_total_reserve_balance.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "get_total_reserve_balance",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1078
+      }
+    },
+    {
+      "name": "get_validator_from_deposit",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/get_validator_from_deposit.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "get_validator_from_deposit",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2448
+      },
+      "fast_source": {
+        "name": "get_validator_from_deposit",
+        "kind": "FunctionDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 1730
+      }
+    },
+    {
+      "name": "get_validator_vrf_root",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/get_validator_vrf_root.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "get_validator_vrf_root",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1028
+      }
+    },
+    {
+      "name": "get_validator_xmss_pubkey",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/get_validator_xmss_pubkey.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "get_validator_xmss_pubkey",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1010
+      }
+    },
+    {
+      "name": "has_payload_vote_margin",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/has_payload_vote_margin.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "has_payload_vote_margin",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 253
+      }
+    },
+    {
+      "name": "has_seat_validator",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/has_seat_validator.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "has_seat_validator",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 957
+      }
+    },
+    {
+      "name": "initiate_reserve_exit",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/initiate_reserve_exit.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "initiate_reserve_exit",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1188
+      }
+    },
+    {
+      "name": "is_active_validator",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/is_active_validator.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "is_active_validator",
+        "kind": "FunctionDef",
+        "path": "specs/phase0/beacon-chain.md",
+        "line": 1091
+      },
+      "fast_source": {
+        "name": "is_active_validator",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 806
+      }
+    },
+    {
+      "name": "is_pending_validator",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/is_pending_validator.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "is_pending_validator",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1394
+      },
+      "fast_source": {
+        "name": "is_pending_validator",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 1120
+      }
+    },
+    {
+      "name": "is_refill_candidate",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/is_refill_candidate.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "is_refill_candidate",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 983
+      }
+    },
+    {
+      "name": "is_replaced_validator",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/is_replaced_validator.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "is_replaced_validator",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 775
+      }
+    },
+    {
+      "name": "is_reserve_validator",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/is_reserve_validator.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "is_reserve_validator",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 924
+      }
+    },
+    {
+      "name": "is_unscheduled_reserve_validator",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/is_unscheduled_reserve_validator.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "is_unscheduled_reserve_validator",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 790
+      }
+    },
+    {
+      "name": "is_valid_builder_deposit_signature",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/is_valid_builder_deposit_signature.py",
+      "classification": "fast retains inherited unit removed by full PQ",
+      "full_source": null,
+      "fast_source": {
+        "name": "is_valid_builder_deposit_signature",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 2277
+      }
+    },
+    {
+      "name": "is_valid_deposit_signature",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/is_valid_deposit_signature.py",
+      "classification": "fast retains inherited unit removed by full PQ",
+      "full_source": null,
+      "fast_source": {
+        "name": "is_valid_deposit_signature",
+        "kind": "FunctionDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 1809
+      }
+    },
+    {
+      "name": "is_valid_indexed_attestation",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/is_valid_indexed_attestation.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "is_valid_indexed_attestation",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1417
+      },
+      "fast_source": {
+        "name": "is_valid_indexed_attestation",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 873
+      }
+    },
+    {
+      "name": "is_valid_switch_to_compounding_request",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/is_valid_switch_to_compounding_request.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "is_valid_switch_to_compounding_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2692
+      },
+      "fast_source": {
+        "name": "is_valid_switch_to_compounding_request",
+        "kind": "FunctionDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 1985
+      }
+    },
+    {
+      "name": "is_valid_vrf_proof",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/is_valid_vrf_proof.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "is_valid_vrf_proof",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1367
+      },
+      "fast_source": {
+        "name": "is_valid_vrf_proof",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 848
+      }
+    },
+    {
+      "name": "move_to_active_validator",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/move_to_active_validator.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "move_to_active_validator",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1295
+      }
+    },
+    {
+      "name": "on_attestation",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/on_attestation.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "on_attestation",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 100
+      },
+      "fast_source": {
+        "name": "on_attestation",
+        "kind": "FunctionDef",
+        "path": "specs/phase0/fork-choice.md",
+        "line": 1013
+      }
+    },
+    {
+      "name": "on_payload_attestation_message",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/on_payload_attestation_message.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "on_payload_attestation_message",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 146
+      },
+      "fast_source": {
+        "name": "on_payload_attestation_message",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 107
+      }
+    },
+    {
+      "name": "onboard_builders_from_pending_deposits",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/onboard_builders_from_pending_deposits.py",
+      "classification": "fast retains inherited unit removed by full PQ",
+      "full_source": null,
+      "fast_source": {
+        "name": "onboard_builders_from_pending_deposits",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/fork.md",
+        "line": 76
+      }
+    },
+    {
+      "name": "payload_data_availability",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/payload_data_availability.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "payload_data_availability",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 262
+      },
+      "fast_source": {
+        "name": "payload_data_availability",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 226
+      }
+    },
+    {
+      "name": "payload_timeliness",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/payload_timeliness.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "payload_timeliness",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 234
+      },
+      "fast_source": {
+        "name": "payload_timeliness",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 200
+      }
+    },
+    {
+      "name": "process_attestation",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/process_attestation.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "process_attestation",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2340
+      },
+      "fast_source": {
+        "name": "process_attestation",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 2397
+      }
+    },
+    {
+      "name": "process_builder_deposit_request",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/process_builder_deposit_request.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "process_builder_deposit_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2541
+      },
+      "fast_source": {
+        "name": "process_builder_deposit_request",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 2335
+      }
+    },
+    {
+      "name": "process_builder_exit_request",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/process_builder_exit_request.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "process_builder_exit_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2590
+      },
+      "fast_source": {
+        "name": "process_builder_exit_request",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 2369
+      }
+    },
+    {
+      "name": "process_consolidation_request",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/process_consolidation_request.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "process_consolidation_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2728
+      },
+      "fast_source": {
+        "name": "process_consolidation_request",
+        "kind": "FunctionDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 2023
+      }
+    },
+    {
+      "name": "process_deposit_request",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/process_deposit_request.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "process_deposit_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2420
+      },
+      "fast_source": {
+        "name": "process_deposit_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2014
+      }
+    },
+    {
+      "name": "process_epoch",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/process_epoch.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "process_epoch",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1890
+      },
+      "fast_source": {
+        "name": "process_epoch",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1389
+      }
+    },
+    {
+      "name": "process_operations",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/process_operations.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "process_operations",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2257
+      },
+      "fast_source": {
+        "name": "process_operations",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1948
+      }
+    },
+    {
+      "name": "process_parent_execution_payload",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/process_parent_execution_payload.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "process_parent_execution_payload",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2979
+      },
+      "fast_source": {
+        "name": "process_parent_execution_payload",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1772
+      }
+    },
+    {
+      "name": "process_pending_deposits",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/process_pending_deposits.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "process_pending_deposits",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2024
+      },
+      "fast_source": {
+        "name": "process_pending_deposits",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/beacon-chain.md",
+        "line": 1660
+      }
+    },
+    {
+      "name": "process_preregistration_expiry",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/process_preregistration_expiry.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "process_preregistration_expiry",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1945
+      },
+      "fast_source": {
+        "name": "process_preregistration_expiry",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1609
+      }
+    },
+    {
+      "name": "process_proposer_slashing",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/process_proposer_slashing.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "process_proposer_slashing",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2310
+      },
+      "fast_source": {
+        "name": "process_proposer_slashing",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1981
+      }
+    },
+    {
+      "name": "process_registry_updates",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/process_registry_updates.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "process_registry_updates",
+        "kind": "FunctionDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 1080
+      },
+      "fast_source": {
+        "name": "process_registry_updates",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1465
+      }
+    },
+    {
+      "name": "process_reserve_rewards",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/process_reserve_rewards.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "process_reserve_rewards",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1425
+      }
+    },
+    {
+      "name": "process_validator_preregistration_request",
+      "category": "03-keys-deposits-and-builders",
+      "review_path": "fast-path-review/units/03-keys-deposits-and-builders/process_validator_preregistration_request.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "process_validator_preregistration_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2800
+      },
+      "fast_source": {
+        "name": "process_validator_preregistration_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2129
+      }
+    },
+    {
+      "name": "process_voluntary_exit_request",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/process_voluntary_exit_request.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "process_voluntary_exit_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2866
+      },
+      "fast_source": {
+        "name": "process_voluntary_exit_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2173
+      }
+    },
+    {
+      "name": "process_withdrawal_request",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/process_withdrawal_request.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "process_withdrawal_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2619
+      },
+      "fast_source": {
+        "name": "process_withdrawal_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2044
+      }
+    },
+    {
+      "name": "queue_excess_active_balance",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/queue_excess_active_balance.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "queue_excess_active_balance",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1742
+      },
+      "fast_source": {
+        "name": "queue_excess_active_balance",
+        "kind": "FunctionDef",
+        "path": "specs/electra/beacon-chain.md",
+        "line": 899
+      }
+    },
+    {
+      "name": "replace_smallest_active_validator",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/replace_smallest_active_validator.py",
+      "classification": "new in fast",
+      "full_source": null,
+      "fast_source": {
+        "name": "replace_smallest_active_validator",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1322
+      }
+    },
+    {
+      "name": "should_extend_payload",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/should_extend_payload.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "should_extend_payload",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/fork-choice.md",
+        "line": 497
+      },
+      "fast_source": {
+        "name": "should_extend_payload",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 277
+      }
+    },
+    {
+      "name": "upgrade_to_pq",
+      "category": "01-validator-lifecycle",
+      "review_path": "fast-path-review/units/01-validator-lifecycle/upgrade_to_pq.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "upgrade_to_pq",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 352
+      },
+      "fast_source": {
+        "name": "upgrade_to_pq",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 151
+      }
+    },
+    {
+      "name": "validate_attester_slashing_gossip",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/validate_attester_slashing_gossip.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "validate_attester_slashing_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 598
+      },
+      "fast_source": {
+        "name": "validate_attester_slashing_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/phase0/p2p-interface.md",
+        "line": 948
+      }
+    },
+    {
+      "name": "validate_beacon_attestation_gossip",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/validate_beacon_attestation_gossip.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "validate_beacon_attestation_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 973
+      },
+      "fast_source": {
+        "name": "validate_beacon_attestation_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 553
+      }
+    },
+    {
+      "name": "validate_beacon_block_gossip",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/validate_beacon_block_gossip.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "validate_beacon_block_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 300
+      },
+      "fast_source": {
+        "name": "validate_beacon_block_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 223
+      }
+    },
+    {
+      "name": "validate_execution_payload_bid_gossip",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/validate_execution_payload_bid_gossip.py",
+      "classification": "fast restores inherited implementation",
+      "full_source": {
+        "name": "validate_execution_payload_bid_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 746
+      },
+      "fast_source": {
+        "name": "validate_execution_payload_bid_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/gloas/p2p-interface.md",
+        "line": 1146
+      }
+    },
+    {
+      "name": "validate_payload_attestation_message_gossip",
+      "category": "02-attestations-and-networking",
+      "review_path": "fast-path-review/units/02-attestations-and-networking/validate_payload_attestation_message_gossip.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "validate_payload_attestation_message_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 681
+      },
+      "fast_source": {
+        "name": "validate_payload_attestation_message_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 401
+      }
+    },
+    {
+      "name": "validate_proposer_preferences_gossip",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/validate_proposer_preferences_gossip.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "validate_proposer_preferences_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 888
+      },
+      "fast_source": {
+        "name": "validate_proposer_preferences_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 467
+      }
+    },
+    {
+      "name": "validate_proposer_slashing_gossip",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/validate_proposer_slashing_gossip.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "validate_proposer_slashing_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 540
+      },
+      "fast_source": {
+        "name": "validate_proposer_slashing_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 341
+      }
+    },
+    {
+      "name": "verify_block_body_operation_limits",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/verify_block_body_operation_limits.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "verify_block_body_operation_limits",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 132
+      },
+      "fast_source": {
+        "name": "verify_block_body_operation_limits",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 116
+      }
+    },
+    {
+      "name": "verify_block_signature",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/verify_block_signature.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "verify_block_signature",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1874
+      },
+      "fast_source": {
+        "name": "verify_block_signature",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1372
+      }
+    },
+    {
+      "name": "verify_execution_payload_bid_signature",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/verify_execution_payload_bid_signature.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "verify_execution_payload_bid_signature",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2186
+      },
+      "fast_source": {
+        "name": "verify_execution_payload_bid_signature",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1868
+      }
+    },
+    {
+      "name": "verify_execution_payload_envelope_signature",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/verify_execution_payload_envelope_signature.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "verify_execution_payload_envelope_signature",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2161
+      },
+      "fast_source": {
+        "name": "verify_execution_payload_envelope_signature",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1843
+      }
+    },
+    {
+      "name": "verify_execution_requests_limits",
+      "category": "04-other-integration",
+      "review_path": "fast-path-review/units/04-other-integration/verify_execution_requests_limits.py",
+      "classification": "modified implementation",
+      "full_source": {
+        "name": "verify_execution_requests_limits",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 167
+      },
+      "fast_source": {
+        "name": "verify_execution_requests_limits",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 155
+      }
+    }
+  ],
+  "full_pq_only_units_omitted_from_primary_diff": [
+    {
+      "name": "AggregateAndProof",
+      "full_source": {
+        "name": "AggregateAndProof",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 107
+      },
+      "fast_reason": "explicitly deprecated"
+    },
+    {
+      "name": "AggregationCommittee",
+      "full_source": {
+        "name": "AggregationCommittee",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 383
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "AggregationCommitteeWindow",
+      "full_source": {
+        "name": "AggregationCommitteeWindow",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 406
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "AggregationCommittees",
+      "full_source": {
+        "name": "AggregationCommittees",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 394
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "AttestationProof",
+      "full_source": {
+        "name": "AttestationProof",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 288
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "BuilderPreregistration",
+      "full_source": {
+        "name": "BuilderPreregistration",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1053
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "BuilderPreregistrationRequest",
+      "full_source": {
+        "name": "BuilderPreregistrationRequest",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1043
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "BuilderPreregistrationRequests",
+      "full_source": {
+        "name": "BuilderPreregistrationRequests",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 338
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "BuilderPreregistrations",
+      "full_source": {
+        "name": "BuilderPreregistrations",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 361
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "SignedAggregateAndProof",
+      "full_source": {
+        "name": "SignedAggregateAndProof",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 121
+      },
+      "fast_reason": "explicitly deprecated"
+    },
+    {
+      "name": "XMSSAggregateStatement",
+      "full_source": {
+        "name": "XMSSAggregateStatement",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1080
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "XMSSLeafCounter",
+      "full_source": {
+        "name": "XMSSLeafCounter",
+        "kind": "ClassDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 134
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_aggregation_committee",
+      "full_source": {
+        "name": "compute_aggregation_committee",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1266
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_aggregation_committees",
+      "full_source": {
+        "name": "compute_aggregation_committees",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1299
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_builder_pending_payments",
+      "full_source": {
+        "name": "compute_builder_pending_payments",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 287
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_builder_pending_withdrawals",
+      "full_source": {
+        "name": "compute_builder_pending_withdrawals",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 261
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_builders",
+      "full_source": {
+        "name": "compute_builders",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 195
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_deposit_pubkey",
+      "full_source": {
+        "name": "compute_deposit_pubkey",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1222
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_deposit_vrf_root",
+      "full_source": {
+        "name": "compute_deposit_vrf_root",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1252
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_legacy_vrf_root",
+      "full_source": {
+        "name": "compute_legacy_vrf_root",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1210
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_legacy_xmss_pubkey",
+      "full_source": {
+        "name": "compute_legacy_xmss_pubkey",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1198
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_on_chain_aggregate",
+      "full_source": {
+        "name": "compute_on_chain_aggregate",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 392
+      },
+      "fast_reason": "explicitly deprecated"
+    },
+    {
+      "name": "compute_pending_deposits",
+      "full_source": {
+        "name": "compute_pending_deposits",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 231
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "compute_pre_fork_execution_requests_root",
+      "full_source": {
+        "name": "compute_pre_fork_execution_requests_root",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1322
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "get_aggregate_and_proof",
+      "full_source": {
+        "name": "get_aggregate_and_proof",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 775
+      },
+      "fast_reason": "explicitly deprecated"
+    },
+    {
+      "name": "get_aggregate_and_proof_signature",
+      "full_source": {
+        "name": "get_aggregate_and_proof_signature",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 796
+      },
+      "fast_reason": "explicitly deprecated"
+    },
+    {
+      "name": "get_aggregate_due_ms",
+      "full_source": {
+        "name": "get_aggregate_due_ms",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 288
+      },
+      "fast_reason": "explicitly deprecated"
+    },
+    {
+      "name": "get_aggregate_stark",
+      "full_source": {
+        "name": "get_aggregate_stark",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 714
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "get_aggregation_committee",
+      "full_source": {
+        "name": "get_aggregation_committee",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1622
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "get_aggregation_cutoff_ms",
+      "full_source": {
+        "name": "get_aggregation_cutoff_ms",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork-choice.md",
+        "line": 307
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "get_attestation_statements",
+      "full_source": {
+        "name": "get_attestation_statements",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1650
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "get_builder_pq_registrations",
+      "full_source": {
+        "name": "get_builder_pq_registrations",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 124
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "get_builder_preregistration",
+      "full_source": {
+        "name": "get_builder_preregistration",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1722
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "get_latest_block_slot",
+      "full_source": {
+        "name": "get_latest_block_slot",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1682
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "get_next_xmss_leaf_index",
+      "full_source": {
+        "name": "get_next_xmss_leaf_index",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 151
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "get_validator_pq_registrations",
+      "full_source": {
+        "name": "get_validator_pq_registrations",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 104
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "initialize_aggregation_committee_window",
+      "full_source": {
+        "name": "initialize_aggregation_committee_window",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/fork.md",
+        "line": 313
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "is_aggregator",
+      "full_source": {
+        "name": "is_aggregator",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 666
+      },
+      "fast_reason": "explicitly deprecated"
+    },
+    {
+      "name": "is_legacy_pubkey",
+      "full_source": {
+        "name": "is_legacy_pubkey",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1355
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "is_non_strict_superset",
+      "full_source": {
+        "name": "is_non_strict_superset",
+        "kind": "FunctionDef",
+        "path": "specs/phase0/p2p-interface.md",
+        "line": 441
+      },
+      "fast_reason": "explicitly deprecated"
+    },
+    {
+      "name": "process_aggregation_committee_window",
+      "full_source": {
+        "name": "process_aggregation_committee_window",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1919
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "process_builder_preregistration_request",
+      "full_source": {
+        "name": "process_builder_preregistration_request",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2835
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "process_stark",
+      "full_source": {
+        "name": "process_stark",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 2291
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "remove_builder_preregistration",
+      "full_source": {
+        "name": "remove_builder_preregistration",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1854
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "should_broadcast_aggregate",
+      "full_source": {
+        "name": "should_broadcast_aggregate",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/validator.md",
+        "line": 739
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "stark_merge_proofs",
+      "full_source": {
+        "name": "stark_merge_proofs",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1137
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "stark_prove_aggregates",
+      "full_source": {
+        "name": "stark_prove_aggregates",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1120
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "stark_verify_aggregates",
+      "full_source": {
+        "name": "stark_verify_aggregates",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/beacon-chain.md",
+        "line": 1150
+      },
+      "fast_reason": "not defined in fast lineage"
+    },
+    {
+      "name": "validate_beacon_aggregate_and_proof_gossip",
+      "full_source": {
+        "name": "validate_beacon_aggregate_and_proof_gossip",
+        "kind": "FunctionDef",
+        "path": "specs/_features/pq/p2p-interface.md",
+        "line": 404
+      },
+      "fast_reason": "explicitly deprecated"
+    }
+  ],
+  "unparsed_python_blocks": {
+    "fast": [],
+    "full": []
+  },
+  "effective_namespace_sizes": {
+    "fast": 653,
+    "full": 675
+  },
+  "parameter_inventory": [
+    {
+      "path": "configs/mainnet.yaml",
+      "changed_or_fast_only": [
+        "MAX_ACTIVE_VALIDATORS",
+        "PQ_FORK_VERSION",
+        "RESERVE_REWARD_QUOTIENT"
+      ],
+      "regular_only_keys_omitted": [
+        "AGGREGATE_DUE_BPS_PQ",
+        "AGGREGATION_CUTOFF_BPS",
+        "AGGREGATOR_DELAY_BPS",
+        "ATTESTATION_SUBNET_COUNT_PQ",
+        "EIP8453_FORK_EPOCH",
+        "EIP8453_FORK_VERSION",
+        "HEAD_VOTE_DUE_BPS",
+        "SUBNETS_PER_NODE_PQ",
+        "SUPPORT_CUTOFF_BPS",
+        "VIEW_FREEZE_BPS",
+        "X_COMMITTEE_COUNTS",
+        "X_MAX_COMMITTEE_COUNT_PER_SLOT"
+      ]
+    },
+    {
+      "path": "configs/minimal.yaml",
+      "changed_or_fast_only": [
+        "MAX_ACTIVE_VALIDATORS",
+        "PQ_FORK_VERSION",
+        "RESERVE_REWARD_QUOTIENT"
+      ],
+      "regular_only_keys_omitted": [
+        "AGGREGATE_DUE_BPS_PQ",
+        "AGGREGATION_CUTOFF_BPS",
+        "AGGREGATOR_DELAY_BPS",
+        "ATTESTATION_SUBNET_COUNT_PQ",
+        "EIP8453_FORK_EPOCH",
+        "EIP8453_FORK_VERSION",
+        "HEAD_VOTE_DUE_BPS",
+        "SUBNETS_PER_NODE_PQ",
+        "SUPPORT_CUTOFF_BPS",
+        "VIEW_FREEZE_BPS",
+        "X_COMMITTEE_COUNTS",
+        "X_MAX_COMMITTEE_COUNT_PER_SLOT"
+      ]
+    },
+    {
+      "path": "presets/mainnet/pq.yaml",
+      "changed_or_fast_only": [
+        "MAX_ATTESTATION_SIGNATURES_PER_BLOCK",
+        "MAX_SIGNED_EXECUTION_PAYLOAD_BID_SIZE_PQ",
+        "PTC_SIZE_PQ",
+        "VALIDATOR_PREREGISTRATIONS_LIMIT"
+      ],
+      "regular_only_keys_omitted": [
+        "MAX_ATTESTATIONS_PQ",
+        "MAX_ATTESTER_SLASHING_SIZE_PQ",
+        "MAX_BUILDER_PREREGISTRATION_REQUESTS_PER_PAYLOAD",
+        "MAX_COMMITTEES_PER_SLOT_PQ",
+        "MAX_SIGNED_AGGREGATE_AND_PROOF_SIZE_PQ",
+        "MAX_STARK_PROOF_SIZE",
+        "MIN_ATTESTATION_INCLUSION_DELAY_PQ",
+        "PREREGISTRATIONS_LIMIT"
+      ]
+    },
+    {
+      "path": "presets/minimal/pq.yaml",
+      "changed_or_fast_only": [
+        "MAX_ATTESTATION_SIGNATURES_PER_BLOCK",
+        "MAX_SIGNED_EXECUTION_PAYLOAD_BID_SIZE_PQ",
+        "VALIDATOR_PREREGISTRATIONS_LIMIT"
+      ],
+      "regular_only_keys_omitted": [
+        "MAX_ATTESTATIONS_PQ",
+        "MAX_ATTESTER_SLASHING_SIZE_PQ",
+        "MAX_BUILDER_PREREGISTRATION_REQUESTS_PER_PAYLOAD",
+        "MAX_COMMITTEES_PER_SLOT_PQ",
+        "MAX_SIGNED_AGGREGATE_AND_PROOF_SIZE_PQ",
+        "MAX_STARK_PROOF_SIZE",
+        "MIN_ATTESTATION_INCLUSION_DELAY_PQ",
+        "PREREGISTRATIONS_LIMIT"
+      ]
+    }
+  ]
+}
