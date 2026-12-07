@@ -122,8 +122,7 @@ def validate_execution_payload_bid_gossip(
     if bid.parent_block_hash == state.latest_execution_payload_bid.block_hash:
         envelope = store.payloads[bid.parent_block_root]
         for request in envelope.execution_requests.builder_exits:
-            # [Modified in PQ:EIP8530]
-            if XMSSPubkey(request.pubkey[16:]) == builder.pubkey:
+            if request.pubkey == builder.pubkey:
                 if request.source_address == builder.execution_address:
                     raise GossipIgnore("builder may exit")
 
@@ -131,5 +130,6 @@ def validate_execution_payload_bid_gossip(
     if not verify_execution_payload_bid_signature(state, signed_execution_payload_bid):
         raise GossipReject("invalid bid signature")
 
+    # Count this bid and update the highest-value bid for this slot/parent
     seen.execution_payload_bid_counts[bid_key] += 1
     seen.best_execution_payload_bid[best_bid_key] = bid.value

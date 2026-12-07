@@ -56,16 +56,17 @@ def validate_proposer_preferences_gossip(
     if state.proposer_lookahead[lookahead_index] != preferences.validator_index:
         raise GossipReject("validator is not the proposer for the given slot")
 
-    # [Modified in PQ:EIP8530]
+    # [Modified in PQ]
     # [REJECT] The signature is valid
-    validator = state.validators[preferences.validator_index]
+    pubkey = get_validator_xmss_pubkey(state, preferences.validator_index)
     domain = compute_domain(
         DOMAIN_PROPOSER_PREFERENCES,
         compute_fork_version(proposal_epoch),
         state.genesis_validators_root,
     )
     signing_root = compute_signing_root(preferences, domain)
-    if not xmss_verify(validator.pubkey, signing_root, signed_proposer_preferences.signature):
+    if not xmss_verify(pubkey, signing_root, signed_proposer_preferences.signature):
         raise GossipReject("invalid proposer preferences signature")
 
+    # Mark these preferences as seen
     seen.proposer_preferences[prefs_key] = preferences

@@ -29,6 +29,11 @@ def verify_execution_requests_limits(execution_requests: ExecutionRequests) -> N
     if len(builder_pq_registrations) > MAX_BUILDER_PQ_REGISTRATION_REQUESTS_PER_PAYLOAD:
         raise GossipReject("too many builder PQ registration requests")
 
+    # [New in PQ]
+    # [REJECT] The voluntary exit request count is within the limit
+    if len(execution_requests.voluntary_exits) > MAX_VOLUNTARY_EXIT_REQUESTS_PER_PAYLOAD:
+        raise GossipReject("too many voluntary exit requests")
+
     # [New in PQ:EIP8205]
     # [REJECT] The validator preregistration request count is within the limit
     if (
@@ -36,16 +41,3 @@ def verify_execution_requests_limits(execution_requests: ExecutionRequests) -> N
         > MAX_VALIDATOR_PREREGISTRATION_REQUESTS_PER_PAYLOAD
     ):
         raise GossipReject("too many validator preregistration requests")
-
-    # [New in PQ:EIP8205]
-    # [REJECT] The builder preregistration request count is within the limit
-    if (
-        len(execution_requests.builder_preregistrations)
-        > MAX_BUILDER_PREREGISTRATION_REQUESTS_PER_PAYLOAD
-    ):
-        raise GossipReject("too many builder preregistration requests")
-
-    # [New in PQ:EIPXXXX]
-    # [REJECT] The voluntary exit request count is within the limit
-    if len(execution_requests.voluntary_exits) > MAX_VOLUNTARY_EXIT_REQUESTS_PER_PAYLOAD:
-        raise GossipReject("too many voluntary exit requests")

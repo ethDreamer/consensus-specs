@@ -47,12 +47,13 @@ def validate_payload_attestation_message_gossip(
     if validator_index not in get_ptc(state, data.slot):
         raise GossipReject("validator is not in the payload timeliness committee")
 
-    # [Modified in PQ:EIP8530]
+    # [Modified in PQ]
     # [REJECT] The signature is valid
-    validator = state.validators[validator_index]
+    pubkey = get_validator_xmss_pubkey(state, validator_index)
     domain = get_domain(state, DOMAIN_PTC_ATTESTER, compute_epoch_at_slot(data.slot))
     signing_root = compute_signing_root(data, domain)
-    if not xmss_verify(validator.pubkey, signing_root, payload_attestation_message.signature):
+    if not xmss_verify(pubkey, signing_root, payload_attestation_message.signature):
         raise GossipReject("invalid payload attestation signature")
 
+    # Mark this payload_attestation as seen
     seen.payload_attestation_validators.add(payload_attestation_key)

@@ -1,6 +1,5 @@
 class Builder(Container):
-    # [Modified in PQ:EIP8530]
-    pubkey: XMSSPubkey
+    pubkey: BLSPubkey
     version: Uint8
     execution_address: ExecutionAddress
     balance: Gwei

@@ -6,12 +6,10 @@ def get_execution_requests(execution_requests_list: Sequence[bytes]) -> Executio
     builder_exits = BuilderExitRequests()
     validator_pq_registrations = ValidatorPQRegistrationRequests()
     builder_pq_registrations = BuilderPQRegistrationRequests()
+    # [New in PQ]
+    voluntary_exits = VoluntaryExitRequests()
     # [New in PQ:EIP8205]
     validator_preregistrations = ValidatorPreregistrationRequests()
-    # [New in PQ:EIP8205]
-    builder_preregistrations = BuilderPreregistrationRequests()
-    # [New in PQ:EIPXXXX]
-    voluntary_exits = VoluntaryExitRequests()
 
     request_types = [
         DEPOSIT_REQUEST_TYPE,
@@ -23,9 +21,7 @@ def get_execution_requests(execution_requests_list: Sequence[bytes]) -> Executio
         BUILDER_PQ_REGISTRATION_REQUEST_TYPE,
         # [New in PQ:EIP8205]
         VALIDATOR_PREREGISTRATION_REQUEST_TYPE,
-        # [New in PQ:EIP8205]
-        BUILDER_PREREGISTRATION_REQUEST_TYPE,
-        # [New in PQ:EIPXXXX]
+        # [New in PQ]
         VOLUNTARY_EXIT_REQUEST_TYPE,
     ]
 
@@ -33,8 +29,12 @@ def get_execution_requests(execution_requests_list: Sequence[bytes]) -> Executio
     for request in execution_requests_list:
         request_type, request_data = request[0:1], request[1:]
 
+        # Check that the request type is valid
         assert request_type in request_types
+        # Check that the request data is not empty
         assert len(request_data) != 0
+        # Check that requests are in strictly ascending order
+        # Each successive type must be greater than the last with no duplicates
         assert prev_request_type is None or prev_request_type < request_type
         prev_request_type = request_type
 
@@ -59,10 +59,7 @@ def get_execution_requests(execution_requests_list: Sequence[bytes]) -> Executio
             validator_preregistrations = ssz_deserialize(
                 ValidatorPreregistrationRequests, request_data
             )
-        # [New in PQ:EIP8205]
-        elif request_type == BUILDER_PREREGISTRATION_REQUEST_TYPE:
-            builder_preregistrations = ssz_deserialize(BuilderPreregistrationRequests, request_data)
-        # [New in PQ:EIPXXXX]
+        # [New in PQ]
         elif request_type == VOLUNTARY_EXIT_REQUEST_TYPE:
             voluntary_exits = ssz_deserialize(VoluntaryExitRequests, request_data)
 
@@ -74,10 +71,8 @@ def get_execution_requests(execution_requests_list: Sequence[bytes]) -> Executio
         builder_exits=builder_exits,
         validator_pq_registrations=validator_pq_registrations,
         builder_pq_registrations=builder_pq_registrations,
+        # [New in PQ]
+        voluntary_exits=voluntary_exits,
         # [New in PQ:EIP8205]
         validator_preregistrations=validator_preregistrations,
-        # [New in PQ:EIP8205]
-        builder_preregistrations=builder_preregistrations,
-        # [New in PQ:EIPXXXX]
-        voluntary_exits=voluntary_exits,
     )

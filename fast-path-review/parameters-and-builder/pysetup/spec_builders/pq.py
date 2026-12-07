@@ -10,21 +10,30 @@ class PQSpecBuilder(BaseSpecBuilder):
     def imports(cls, preset_name: str):
         return f"""
 from eth_consensus_specs.heze import {preset_name} as heze
-from eth_consensus_specs.utils import stark, xmss
+from eth_consensus_specs.utils import xmss
 from eth_consensus_specs.utils.ssz.bytes import Bytes16
 """
+
+    @classmethod
+    def sundry_functions(cls) -> str:
+        return """
+_get_total_reserve_balance = get_total_reserve_balance
+get_total_reserve_balance = cache_this(
+    lambda state: (state.validators.hash_tree_root(), compute_epoch_at_slot(state.slot)),
+    _get_total_reserve_balance, lru_size=10)"""
 
     @classmethod
     def deprecate_constants(cls) -> set[str]:
         return {
             "CURRENT_SYNC_COMMITTEE_GINDEX_GLOAS",
             "DATA_AVAILABILITY_TIMELY_THRESHOLD",
+            "DOMAIN_AGGREGATE_AND_PROOF",
             "DOMAIN_BLS_TO_EXECUTION_CHANGE",
             "DOMAIN_CONTRIBUTION_AND_PROOF",
+            "DOMAIN_SELECTION_PROOF",
             "DOMAIN_SYNC_COMMITTEE",
             "DOMAIN_SYNC_COMMITTEE_SELECTION_PROOF",
             "DOMAIN_VOLUNTARY_EXIT",
-            "G2_POINT_AT_INFINITY",
             "MAX_REQUEST_LIGHT_CLIENT_UPDATES",
             "NEXT_SYNC_COMMITTEE_GINDEX_GLOAS",
             "PAYLOAD_TIMELY_THRESHOLD",
@@ -37,15 +46,12 @@ from eth_consensus_specs.utils.ssz.bytes import Bytes16
     def deprecate_presets(cls) -> set[str]:
         return {
             "EPOCHS_PER_SYNC_COMMITTEE_PERIOD",
-            "MAX_ATTESTATIONS_ELECTRA",
             "MAX_ATTESTER_SLASHING_SIZE",
             "MAX_BLS_TO_EXECUTION_CHANGES",
-            "MAX_COMMITTEES_PER_SLOT",
             "MAX_PAYLOAD_ATTESTATIONS",
             "MAX_SIGNED_AGGREGATE_AND_PROOF_SIZE",
             "MAX_SIGNED_EXECUTION_PAYLOAD_BID_SIZE",
             "MAX_VOLUNTARY_EXITS",
-            "MIN_ATTESTATION_INCLUSION_DELAY",
             "MIN_SYNC_COMMITTEE_PARTICIPANTS",
             "PTC_SIZE",
             "SYNC_COMMITTEE_SIZE",
@@ -57,17 +63,15 @@ from eth_consensus_specs.utils.ssz.bytes import Bytes16
         return {
             "AGGREGATE_DUE_BPS_GLOAS",
             "CONTRIBUTION_DUE_BPS_GLOAS",
-            "SUBNETS_PER_NODE",
             "SYNC_MESSAGE_DUE_BPS_GLOAS",
         }
 
     @classmethod
     def deprecate_containers(cls) -> set[str]:
         return {
+            "AggregateAndProof",
             "BLSToExecutionChange",
             "BLSToExecutionChanges",
-            "BuilderPQRegistration",
-            "BuilderPQRegistrations",
             "ContributionAndProof",
             "CurrentSyncCommitteeBranch",
             "ExecutionBranch",
@@ -85,9 +89,10 @@ from eth_consensus_specs.utils.ssz.bytes import Bytes16
             "PayloadAttestations",
             "PayloadTimelinessCommitteeBits",
             "PayloadTimelinessCommitteeIndices",
+            "SignedAggregateAndProof",
             "SignedBLSToExecutionChange",
-            "SignedContributionAndProof",
             "SignedVoluntaryExit",
+            "SignedContributionAndProof",
             "SyncAggregate",
             "SyncAggregatorSelectionData",
             "SyncCommittee",
@@ -96,9 +101,6 @@ from eth_consensus_specs.utils.ssz.bytes import Bytes16
             "SyncCommitteeMessage",
             "SyncCommitteePubkeys",
             "SyncSubcommitteeBits",
-            "Syncnets",
-            "ValidatorPQRegistration",
-            "ValidatorPQRegistrations",
             "VoluntaryExit",
             "VoluntaryExits",
         }
@@ -109,6 +111,7 @@ from eth_consensus_specs.utils.ssz.bytes import Bytes16
             "apply_light_client_update",
             "block_to_light_client_header",
             "bls_aggregate_signatures",
+            "compute_on_chain_aggregate",
             "compute_subnets_for_sync_committee",
             "compute_sync_committee_period",
             "compute_sync_committee_period_at_slot",
@@ -120,11 +123,14 @@ from eth_consensus_specs.utils.ssz.bytes import Bytes16
             "eth_aggregate_pubkeys",
             "eth_fast_aggregate_verify",
             "finalized_root_gindex_at_slot",
+            "get_aggregate_and_proof",
+            "get_epoch_signature",
+            "get_aggregate_and_proof_signature",
+            "get_aggregate_due_ms",
             "get_aggregate_signature",
             "get_contribution_and_proof",
             "get_contribution_and_proof_signature",
             "get_contribution_due_ms",
-            "get_epoch_signature",
             "get_indexed_payload_attestation",
             "get_lc_execution_root",
             "get_next_sync_committee",
@@ -136,19 +142,18 @@ from eth_consensus_specs.utils.ssz.bytes import Bytes16
             "get_sync_message_due_ms",
             "get_sync_subcommittee_pubkeys",
             "initialize_light_client_store",
+            "is_aggregator",
             "is_assigned_to_sync_committee",
             "is_better_update",
             "is_finality_update",
             "is_next_sync_committee_known",
+            "is_non_strict_superset",
             "is_sync_committee_aggregator",
             "is_sync_committee_update",
-            "is_valid_builder_deposit_signature",
-            "is_valid_deposit_signature",
             "is_valid_indexed_payload_attestation",
             "is_valid_light_client_header",
             "next_sync_committee_gindex_at_slot",
             "notify_ptc_messages",
-            "onboard_builders_from_pending_deposits",
             "process_bls_to_execution_change",
             "process_builder_pq_registration_request",
             "process_light_client_finality_update",
@@ -173,6 +178,7 @@ from eth_consensus_specs.utils.ssz.bytes import Bytes16
             "upgrade_lc_store_to_gloas",
             "upgrade_lc_update_to_gloas",
             "upgrade_to_heze",
+            "validate_beacon_aggregate_and_proof_gossip",
             "validate_bls_to_execution_change_gossip",
             "validate_light_client_update",
             "validate_sync_committee_contribution_and_proof_gossip",

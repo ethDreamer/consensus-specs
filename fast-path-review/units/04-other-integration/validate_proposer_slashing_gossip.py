@@ -38,14 +38,16 @@ def validate_proposer_slashing_gossip(
     if not is_slashable_validator(proposer, get_current_epoch(state)):
         raise GossipReject("proposer is not slashable")
 
-    # [Modified in PQ:EIP8530]
+    # [Modified in PQ]
     # [REJECT] The signatures are valid
+    pubkey = get_validator_xmss_pubkey(state, proposer_index)
     for signed_header in (proposer_slashing.signed_header_1, proposer_slashing.signed_header_2):
         domain = get_domain(
             state, DOMAIN_BEACON_PROPOSER, compute_epoch_at_slot(signed_header.message.slot)
         )
         signing_root = compute_signing_root(signed_header.message, domain)
-        if not xmss_verify(proposer.pubkey, signing_root, signed_header.signature):
+        if not xmss_verify(pubkey, signing_root, signed_header.signature):
             raise GossipReject("invalid proposer slashing signature")
 
+    # Mark this proposer slashing as seen
     seen.proposer_slashing_indices.add(proposer_index)

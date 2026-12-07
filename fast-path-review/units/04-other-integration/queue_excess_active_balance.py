@@ -4,14 +4,14 @@ def queue_excess_active_balance(state: BeaconState, index: ValidatorIndex) -> No
         excess_balance = balance - MIN_ACTIVATION_BALANCE
         state.balances[index] = MIN_ACTIVATION_BALANCE
         validator = state.validators[index]
+        # Use G2_POINT_AT_INFINITY as a signature field placeholder
+        # and GENESIS_SLOT to distinguish from a pending deposit request
         state.pending_deposits.append(
             PendingDeposit(
-                # [Modified in PQ:EIP8530]
-                pubkey=Bytes48(XMSS_DEPOSIT_PREFIX + validator.pubkey),
+                pubkey=validator.pubkey,
                 withdrawal_credentials=validator.withdrawal_credentials,
                 amount=excess_balance,
-                # [Modified in PQ:EIP8530]
-                signature=Bytes96(),
+                signature=G2_POINT_AT_INFINITY,
                 slot=GENESIS_SLOT,
             )
         )

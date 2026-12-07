@@ -4,6 +4,7 @@ def validate_beacon_attestation_gossip(
     attestation: SingleAttestation,
     current_time_ms: Uint64,
     subnet_id: SubnetID,
+    # [New in Gloas:EIP7732]
     block_payload_statuses: dict[Root, PayloadValidationStatus],
 ) -> None:
     """
@@ -20,6 +21,7 @@ def validate_beacon_attestation_gossip(
     if attestation_epoch_key in seen.attestation_validator_epochs:
         raise GossipIgnore("already seen attestation for this epoch and validator")
 
+    # [New in Gloas:EIP7732]
     # [REJECT] The attestation's data index is 0 or 1
     if data.index > 1:
         raise GossipReject("attestation data index must be 0 or 1")
@@ -33,6 +35,20 @@ def validate_beacon_attestation_gossip(
     # [REJECT] The block being voted for passes validation
     if block_root not in store.block_states:
         raise GossipReject("block being voted for failed validation")
+
+    state = store.block_states[get_head(store).root]
+
+    # [REJECT] The committee index is within the expected range
+    committees_per_slot = get_committee_count_per_slot(state, target_epoch)
+    if committee_index >= committees_per_slot:
+        raise GossipReject("committee index out of range")
+
+    # [REJECT] The attestation is for the correct subnet
+    expected_subnet = compute_subnet_for_attestation(
+        committees_per_slot, data.slot, committee_index
+    )
+    if expected_subnet != subnet_id:
+        raise GossipReject("attestation is for wrong subnet")
 
     # [IGNORE] The attestation's slot is not from a future slot
     # (MAY be queued for processing at the appropriate slot)
@@ -48,38 +64,17 @@ def validate_beacon_attestation_gossip(
     if target_epoch != compute_epoch_at_slot(data.slot):
         raise GossipReject("attestation epoch does not match target epoch")
 
-    # [Modified in PQ:EIP8530]
-    state = store.block_states[block_root]
-
-    # [New in PQ:EIP8530]
-    if get_current_epoch(state) + MIN_SEED_LOOKAHEAD < attestation_epoch:
-        state = state.copy()
-        start_slot = compute_start_slot_at_epoch(attestation_epoch)
-        process_slots(state, start_slot)
-
-    # [REJECT] The committee index is within the expected range
-    committees_per_slot = get_committee_count_per_slot(state, target_epoch)
-    if committee_index >= committees_per_slot:
-        raise GossipReject("committee index out of range")
-
-    # [REJECT] The attestation is for the correct subnet
-    expected_subnet = compute_subnet_for_attestation(
-        committees_per_slot, data.slot, committee_index
-    )
-    if expected_subnet != subnet_id:
-        raise GossipReject("attestation is for wrong subnet")
-
     # [REJECT] The attester is a member of the committee
     committee = get_beacon_committee(state, data.slot, committee_index)
     if attester_index not in committee:
         raise GossipReject("attester is not a member of the committee")
 
-    # [Modified in PQ:EIP8530]
+    # [Modified in PQ]
     # [REJECT] The attestation signature is valid
-    attester = state.validators[attester_index]
+    pubkey = get_validator_xmss_pubkey(state, attester_index)
     domain = get_domain(state, DOMAIN_BEACON_ATTESTER, target_epoch)
     signing_root = compute_signing_root(data, domain)
-    if not xmss_verify(attester.pubkey, signing_root, attestation.signature):
+    if not xmss_verify(pubkey, signing_root, attestation.signature):
         raise GossipReject("invalid attestation signature")
 
     # [REJECT] The attestation's target block is an ancestor of the LMD vote block
@@ -93,6 +88,9 @@ def validate_beacon_attestation_gossip(
     if finalized_checkpoint_block != store.finalized_checkpoint.root:
         raise GossipIgnore("finalized checkpoint is not an ancestor of block")
 
+    # [New in Gloas:EIP7732]
+    # The attested payload status is consistent with the block's execution payload
     verify_attestation_payload_status(store, data, block_payload_statuses)
 
+    # Mark this attestation as seen
     seen.attestation_validator_epochs.add(attestation_epoch_key)

@@ -1,44 +1,45 @@
 def compute_validators(pre: heze.BeaconState) -> Validators:
     """
-    Return the validators with their XMSS public keys and VRF roots. An
-    unregistered validator gets keys derived from its BLS public key and is
-    exited.
+    Return the validators, with those that stay but do not sign moved to the
+    reserve, and the other validators that did not register exited.
     """
     epoch = heze.get_current_epoch(pre)
-    registered = {
-        registration.validator_index: registration.pq_data
-        for registration in get_validator_pq_registrations(pre)
-    }
+    # A registered validator is not exiting or slashed and has compounding
+    # withdrawal credentials, since Heze removes the registration on an exit
+    registered = {registration.validator_index for registration in pre.validator_pq_registrations}
+    # The registered validators that are active sign, up to the cap, largest
+    # effective balance first and ties by lowest index
+    ranked = sorted(
+        [index for index in registered if heze.is_active_validator(pre.validators[index], epoch)],
+        key=lambda index: (
+            MAX_EFFECTIVE_BALANCE_ELECTRA - pre.validators[index].effective_balance,
+            index,
+        ),
+    )
+    signers = set(ranked[:MAX_ACTIVE_VALIDATORS])
     validators = Validators()
     for index, validator in enumerate(pre.validators):
-        if ValidatorIndex(index) in registered:
-            pq_data = registered[ValidatorIndex(index)]
-            pubkey = XMSSPubkey(pq_data[:32])
-            vrf_root = Root(pq_data[32:])
-            exit_epoch = validator.exit_epoch
-            withdrawable_epoch = validator.withdrawable_epoch
+        validator = validator.copy()
+        if ValidatorIndex(index) in signers:
+            pass
+        elif ValidatorIndex(index) in registered:
+            # Reserve, marked to fill seats freed after the fork
+            validator.activation_eligibility_epoch = epoch
+            validator.activation_epoch = FAR_FUTURE_EPOCH
+        elif (
+            heze.is_active_validator(validator, epoch)
+            and validator.exit_epoch == FAR_FUTURE_EPOCH
+            and heze.has_execution_withdrawal_credential(validator)
+        ):
+            # Reserve, never activated
+            validator.activation_epoch = FAR_FUTURE_EPOCH
         else:
-            pubkey = compute_legacy_xmss_pubkey(validator.pubkey)
-            vrf_root = compute_legacy_vrf_root(validator.pubkey)
-            exit_epoch = min(validator.exit_epoch, epoch)
-            if validator.slashed:
-                withdrawable_epoch = validator.withdrawable_epoch
-            else:
-                withdrawable_epoch = min(
+            # Exited
+            validator.exit_epoch = min(validator.exit_epoch, epoch)
+            if not validator.slashed:
+                validator.withdrawable_epoch = min(
                     validator.withdrawable_epoch,
                     Epoch(epoch + UNREGISTERED_VALIDATOR_WITHDRAWABILITY_DELAY),
                 )
-        validators.append(
-            Validator(
-                pubkey=pubkey,
-                vrf_root=vrf_root,
-                withdrawal_credentials=validator.withdrawal_credentials,
-                effective_balance=validator.effective_balance,
-                slashed=validator.slashed,
-                activation_eligibility_epoch=validator.activation_eligibility_epoch,
-                activation_epoch=validator.activation_epoch,
-                exit_epoch=exit_epoch,
-                withdrawable_epoch=withdrawable_epoch,
-            )
-        )
+        validators.append(validator)
     return validators

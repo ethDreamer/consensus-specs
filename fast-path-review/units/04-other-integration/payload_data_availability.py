@@ -13,7 +13,8 @@ def payload_data_availability(store: Store, root: Root, available: bool) -> bool
         return not available
 
     votes = [bool(vote) for vote in store.payload_data_availability_vote[root] if vote is not None]
-    # [New in PQ:EIP8530]
-    threshold = len(store.payload_data_availability_vote[root]) // 2
-    # [Modified in PQ:EIP8530]
-    return sum(vote == available for vote in votes) > threshold
+    # [Modified in PQ]
+    return (
+        sum(vote == available for vote in votes)
+        > len(store.payload_data_availability_vote[root]) // 2
+    )

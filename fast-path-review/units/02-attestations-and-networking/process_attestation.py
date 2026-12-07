@@ -1,14 +1,15 @@
 def process_attestation(
     state: BeaconState,
     attestation: Attestation,
+    # [New in Gloas:EIP7732]
     parent_slot: Slot,
 ) -> None:
     data = attestation.data
     assert data.target.epoch in (get_previous_epoch(state), get_current_epoch(state))
     assert data.target.epoch == compute_epoch_at_slot(data.slot)
-    # [Modified in PQ:EIP8530]
-    assert data.slot + MIN_ATTESTATION_INCLUSION_DELAY_PQ <= state.slot
+    assert data.slot + MIN_ATTESTATION_INCLUSION_DELAY <= state.slot
 
+    # [Modified in Gloas:EIP7732]
     assert data.index < 2
     committee_indices = get_committee_indices(attestation.committee_bits)
     committee_offset = 0
@@ -23,12 +24,19 @@ def process_attestation(
         assert len(committee_attesters) > 0
         committee_offset += len(committee)
 
+    # Bitfield length matches total number of participants
     assert len(attestation.aggregation_bits) == committee_offset
 
+    # Participation flag indices
+    # [Modified in Gloas:EIP7732]
     participation_flag_indices = get_attestation_participation_flag_indices(
         state, data, state.slot - data.slot, parent_slot
     )
 
+    # Verify signature
+    assert is_valid_indexed_attestation(state, get_indexed_attestation(state, attestation))
+
+    # [Modified in Gloas:EIP7732]
     if data.target.epoch == get_current_epoch(state):
         current_epoch_target = True
         epoch_participation = state.current_epoch_participation
@@ -40,6 +48,7 @@ def process_attestation(
 
     proposer_reward_numerator = 0
     for index in get_attesting_indices(state, attestation):
+        # [New in Gloas:EIP7732]
         had_no_participation = epoch_participation[index] == 0b0000_0000
         will_set_new_flag = False
 
@@ -49,8 +58,10 @@ def process_attestation(
             ):
                 epoch_participation[index] = add_flag(epoch_participation[index], flag_index)
                 proposer_reward_numerator += get_base_reward(state, index) * weight
+                # [New in Gloas:EIP7732]
                 will_set_new_flag = True
 
+        # [New in Gloas:EIP7732]
         if (
             will_set_new_flag
             and had_no_participation
@@ -59,12 +70,15 @@ def process_attestation(
         ):
             payment.weight += state.validators[index].effective_balance
 
+    # Reward proposer
     proposer_reward_denominator = (
         (WEIGHT_DENOMINATOR - PROPOSER_WEIGHT) * WEIGHT_DENOMINATOR // PROPOSER_WEIGHT
     )
     proposer_reward = Gwei(proposer_reward_numerator // proposer_reward_denominator)
     increase_balance(state, get_beacon_proposer_index(state), proposer_reward)
 
+    # [New in Gloas:EIP7732]
+    # Update builder payment weight
     if current_epoch_target:
         state.builder_pending_payments[SLOTS_PER_EPOCH + data.slot % SLOTS_PER_EPOCH] = payment
     else:

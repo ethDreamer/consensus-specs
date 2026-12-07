@@ -1,13 +1,15 @@
-def is_pending_validator(
-    pending_deposits: Sequence[PendingDeposit],
-    # [Modified in PQ:EIP8530]
-    pubkey: XMSSPubkey,
-) -> bool:
+def is_pending_validator(pending_deposits: Sequence[PendingDeposit], pubkey: BLSPubkey) -> bool:
     """
-    Check if a pending deposit is in the queue for the given pubkey.
+    Check if a pending deposit with a valid signature is in the queue for the given pubkey.
     """
     for pending_deposit in pending_deposits:
-        # [Modified in PQ:EIP8530]
-        if compute_deposit_pubkey(pending_deposit.pubkey) == pubkey:
+        if pending_deposit.pubkey != pubkey:
+            continue
+        if is_valid_deposit_signature(
+            pending_deposit.pubkey,
+            pending_deposit.withdrawal_credentials,
+            pending_deposit.amount,
+            pending_deposit.signature,
+        ):
             return True
     return False

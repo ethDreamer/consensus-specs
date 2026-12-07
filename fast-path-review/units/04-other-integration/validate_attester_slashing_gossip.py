@@ -29,44 +29,27 @@ def validate_attester_slashing_gossip(
     if any(index >= len(state.validators) for index in attestation_1.attesting_indices):
         raise GossipReject("validator index out of range in indexed attestation 1")
 
+    # [REJECT] The first indexed attestation has valid properties
+    if not is_valid_indexed_attestation(state, attestation_1):
+        raise GossipReject("invalid indexed attestation 1")
+
     # [REJECT] All validator indices in the second indexed attestation are valid
     if any(index >= len(state.validators) for index in attestation_2.attesting_indices):
         raise GossipReject("validator index out of range in indexed attestation 2")
 
-    for number, indexed_attestation in enumerate((attestation_1, attestation_2), start=1):
-        indices = indexed_attestation.attesting_indices
+    # [REJECT] The second indexed attestation has valid properties
+    if not is_valid_indexed_attestation(state, attestation_2):
+        raise GossipReject("invalid indexed attestation 2")
 
-        # [New in PQ:EIP8530]
-        # [REJECT] The indexed attestation has at least one index
-        if len(indices) == 0:
-            raise GossipReject(f"indexed attestation {number} has no indices")
-
-        # [New in PQ:EIP8530]
-        # [REJECT] The indexed attestation does not exceed the maximum number of indices
-        if len(indices) > MAX_VALIDATORS_PER_COMMITTEE * MAX_COMMITTEES_PER_SLOT_PQ:
-            raise GossipReject(f"indexed attestation {number} has too many indices")
-
-        # [New in PQ:EIP8530]
-        # [REJECT] The indexed attestation indices are sorted and unique
-        if list(indices) != sorted(set(indices)):
-            raise GossipReject(f"indexed attestation {number} indices are not sorted and unique")
-
-    # [Modified in PQ:EIP8530]
     # [REJECT] At least one validator in the intersection is slashable
+    slashable_any = False
     current_epoch = get_current_epoch(state)
-    validators = [state.validators[index] for index in slashable_indices]
-    if not any(is_slashable_validator(validator, current_epoch) for validator in validators):
+    for index in slashable_indices:
+        if is_slashable_validator(state.validators[index], current_epoch):
+            slashable_any = True
+            break
+    if not slashable_any:
         raise GossipReject("no slashable validators in intersection")
 
-    for number, indexed_attestation in enumerate((attestation_1, attestation_2), start=1):
-        # [New in PQ:EIP8530]
-        # [REJECT] The indexed attestation stark is valid
-        indices = indexed_attestation.attesting_indices
-        pubkeys = [state.validators[index].pubkey for index in indices]
-        domain = get_domain(state, DOMAIN_BEACON_ATTESTER, indexed_attestation.data.target.epoch)
-        signing_root = compute_signing_root(indexed_attestation.data, domain)
-        statement = XMSSAggregateStatement(pubkeys=pubkeys, message=signing_root)
-        if not stark_verify_aggregates([statement], indexed_attestation.proof):
-            raise GossipReject(f"invalid indexed attestation {number} stark")
-
+    # Mark these indices as seen
     seen.attester_slashing_indices.update(slashable_indices)

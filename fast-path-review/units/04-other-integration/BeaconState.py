@@ -1,5 +1,5 @@
 class BeaconState(ProgressiveContainer):
-    ACTIVE_FIELDS = active_fields(width=51, gaps=(8, 9, 10, 22, 23, 28, 46, 47))
+    ACTIVE_FIELDS = active_fields(width=49, gaps=(8, 9, 10, 22, 23, 28))
 
     genesis_time: Uint64
     genesis_validators_root: Root
@@ -20,9 +20,9 @@ class BeaconState(ProgressiveContainer):
     current_justified_checkpoint: Checkpoint
     finalized_checkpoint: Checkpoint
     inactivity_scores: InactivityScores
-    # [Modified in PQ:EIP8530]
+    # [Modified in PQ]
     # Removed `current_sync_committee`
-    # [Modified in PQ:EIP8530]
+    # [Modified in PQ]
     # Removed `next_sync_committee`
     latest_block_hash: Hash32
     next_withdrawal_index: WithdrawalIndex
@@ -45,13 +45,7 @@ class BeaconState(ProgressiveContainer):
     latest_execution_payload_bid: ExecutionPayloadBid
     payload_expected_withdrawals: Withdrawals
     ptc_window: PayloadTimelinessCommitteeWindow
-    # [Modified in PQ:EIP8530]
-    # Removed `validator_pq_registrations`
-    # [Modified in PQ:EIP8530]
-    # Removed `builder_pq_registrations`
+    validator_pq_registrations: ValidatorPQRegistrations
+    builder_pq_registrations: BuilderPQRegistrations
     # [New in PQ:EIP8205]
     validator_preregistrations: ValidatorPreregistrations
-    # [New in PQ:EIP8205]
-    builder_preregistrations: BuilderPreregistrations
-    # [New in PQ:EIP8530]
-    aggregation_committee_window: AggregationCommitteeWindow

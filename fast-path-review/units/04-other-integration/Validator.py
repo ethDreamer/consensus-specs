@@ -1,8 +1,5 @@
 class Validator(Container):
-    # [Modified in PQ:EIP8530]
-    pubkey: XMSSPubkey
-    # [New in PQ:EIP8530]
-    vrf_root: Root
+    pubkey: BLSPubkey
     withdrawal_credentials: Bytes32
     effective_balance: Gwei
     slashed: Boolean

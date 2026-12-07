@@ -1,7 +1,5 @@
 class BuilderDepositRequest(Container):
-    # [Modified in PQ:EIP8530]
-    pubkey: Bytes48
+    pubkey: BLSPubkey
     withdrawal_credentials: Bytes32
     amount: Gwei
-    # [Modified in PQ:EIP8530]
-    signature: Bytes96
+    signature: BLSSignature

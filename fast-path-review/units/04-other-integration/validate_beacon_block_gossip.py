@@ -3,6 +3,8 @@ def validate_beacon_block_gossip(
     store: Store,
     signed_beacon_block: SignedBeaconBlock,
     current_time_ms: Uint64,
+    # [Modified in Gloas:EIP7732]
+    # Removed `block_payload_statuses`
 ) -> None:
     """
     Validate a SignedBeaconBlock for gossip propagation.
@@ -28,9 +30,11 @@ def validate_beacon_block_gossip(
     if block.slot <= finalized_slot:
         raise GossipIgnore("block is not from a slot greater than the latest finalized slot")
 
+    # [New in Gloas:EIP7688]
     # [REJECT] The block body operation counts are within their limits
     verify_block_body_operation_limits(block.body)
 
+    # [New in Gloas:EIP7688]
     # [REJECT] The parent execution request counts are within their limits
     verify_execution_requests_limits(block.body.parent_execution_requests)
 
@@ -49,14 +53,15 @@ def validate_beacon_block_gossip(
     if block.proposer_index >= len(state.validators):
         raise GossipReject("proposer index out of range")
 
-    # [Modified in PQ:EIP8530]
+    # [Modified in PQ]
     # [REJECT] The proposer signature is valid
-    proposer = state.validators[block.proposer_index]
+    pubkey = get_validator_xmss_pubkey(state, block.proposer_index)
     domain = get_domain(state, DOMAIN_BEACON_PROPOSER, compute_epoch_at_slot(block.slot))
     signing_root = compute_signing_root(block, domain)
-    if not xmss_verify(proposer.pubkey, signing_root, signed_beacon_block.signature):
+    if not xmss_verify(pubkey, signing_root, signed_beacon_block.signature):
         raise GossipReject("invalid proposer signature")
 
+    # [New in Gloas:EIP7732]
     # [IGNORE] If the parent block is full, the parent payload is valid
     # (MAY be queued until the parent payload is verified)
     if is_parent_node_full(store, block):
@@ -73,11 +78,13 @@ def validate_beacon_block_gossip(
     if finalized_checkpoint_block != store.finalized_checkpoint.root:
         raise GossipReject("finalized checkpoint is not an ancestor of block")
 
+    # [Modified in Gloas:EIP7732]
     # [REJECT] The bid's blob KZG commitment count is within the per-epoch limit
     max_blobs = get_blob_parameters(compute_epoch_at_slot(block.slot)).max_blobs_per_block
     if len(bid.blob_kzg_commitments) > max_blobs:
         raise GossipReject("too many blob kzg commitments")
 
+    # [Modified in Gloas:EIP7732]
     # [REJECT] The bid's parent equals the block's parent
     if bid.parent_block_root != block.parent_root:
         raise GossipReject("bid's parent does not equal block's parent")
@@ -89,9 +96,11 @@ def validate_beacon_block_gossip(
     if block.proposer_index != expected_proposer:
         raise GossipReject("block proposer_index does not match expected proposer")
 
+    # [New in Gloas:EIP7732]
     # [REJECT] If the parent is not full, the bid builds on the parent's execution head
     if not is_parent_node_full(store, block):
         if bid.parent_block_hash != parent_state.latest_block_hash:
             raise GossipReject("bid does not build on the parent's execution head")
 
+    # Mark this block as seen
     seen.proposer_slots.add(proposer_slot_key)

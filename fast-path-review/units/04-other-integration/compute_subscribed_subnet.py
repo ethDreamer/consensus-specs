@@ -10,5 +10,4 @@ def compute_subscribed_subnet(node_id: NodeID, epoch: Epoch, index: int) -> Subn
         Uint64(1 << prefix_bits),
         permutation_seed,
     )
-    # [Modified in PQ:EIP8530]
-    return SubnetID((permutated_prefix + index) % ATTESTATION_SUBNET_COUNT_PQ)
+    return SubnetID((permutated_prefix + index) % ATTESTATION_SUBNET_COUNT)

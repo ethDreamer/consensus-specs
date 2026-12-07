@@ -1,7 +1,6 @@
 def add_builder_to_registry(
     state: BeaconState,
-    # [Modified in PQ:EIP8530]
-    pubkey: XMSSPubkey,
+    pubkey: BLSPubkey,
     version: Uint8,
     execution_address: ExecutionAddress,
     amount: Gwei,

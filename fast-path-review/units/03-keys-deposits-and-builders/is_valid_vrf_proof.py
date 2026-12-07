@@ -15,4 +15,4 @@ def is_valid_vrf_proof(
             value = keccak256(proof[height + 1] + value)
         else:
             value = keccak256(value + proof[height + 1])
-    return value == state.validators[validator_index].vrf_root
+    return value == get_validator_vrf_root(state, validator_index)

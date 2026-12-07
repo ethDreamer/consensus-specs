@@ -13,7 +13,5 @@ def payload_timeliness(store: Store, root: Root, timely: bool) -> bool:
         return not timely
 
     votes = [bool(vote) for vote in store.payload_timeliness_vote[root] if vote is not None]
-    # [New in PQ:EIP8530]
-    threshold = len(store.payload_timeliness_vote[root]) // 2
-    # [Modified in PQ:EIP8530]
-    return sum(vote == timely for vote in votes) > threshold
+    # [Modified in PQ]
+    return sum(vote == timely for vote in votes) > len(store.payload_timeliness_vote[root]) // 2
