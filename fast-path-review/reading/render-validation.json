@@ -1,0 +1,43 @@
+{
+  "markdown_rendering": "passed markdown-it commonmark + table HTML rendering",
+  "internal_navigation_links_checked": 18,
+  "pinned_source_paths_checked": 20,
+  "pages": [
+    {
+      "file": "p2p-interface.md",
+      "details": 12,
+      "code_blocks": 15,
+      "tables": 2
+    },
+    {
+      "file": "beacon-chain.md",
+      "details": 19,
+      "code_blocks": 44,
+      "tables": 5
+    },
+    {
+      "file": "README.md",
+      "details": 0,
+      "code_blocks": 0,
+      "tables": 2
+    },
+    {
+      "file": "fork-choice.md",
+      "details": 6,
+      "code_blocks": 9,
+      "tables": 0
+    },
+    {
+      "file": "validator.md",
+      "details": 5,
+      "code_blocks": 4,
+      "tables": 0
+    },
+    {
+      "file": "fork.md",
+      "details": 4,
+      "code_blocks": 4,
+      "tables": 0
+    }
+  ]
+}

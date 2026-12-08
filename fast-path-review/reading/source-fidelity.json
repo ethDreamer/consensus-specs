@@ -1,0 +1,761 @@
+{
+  "fast_sha": "01c5c89433cd1c4602b5d08104ece6adb996987a",
+  "regular_pq_sha": "780d3d1f6f2d70e54adf277ae124a53b95011bc2",
+  "pages": [
+    {
+      "file": "beacon-chain.md",
+      "source_path": "specs/_features/pq/beacon-chain.md",
+      "selected_sections": [
+        {
+          "heading": "Introduction",
+          "start_line": 115,
+          "end_line": 209,
+          "mode": "whole source topic paragraphs: Attestations, Active set, Deposits, Preregistrations",
+          "source_excerpt_sha256": "51156a9896ae3484229653d40424ee2def136fa6cf078d9fc9aebaf5fbaf3acc",
+          "output_excerpt_sha256": "51156a9896ae3484229653d40424ee2def136fa6cf078d9fc9aebaf5fbaf3acc",
+          "code_units": []
+        },
+        {
+          "heading": "New `XMSSSignatures`",
+          "start_line": 236,
+          "end_line": 248,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "cbabcd75c3c9d98e7f01167703472d3d6c96138717b77fd5afafd1b8f45cd7fd",
+          "output_excerpt_sha256": "cbabcd75c3c9d98e7f01167703472d3d6c96138717b77fd5afafd1b8f45cd7fd",
+          "code_units": [
+            "XMSSSignatures"
+          ]
+        },
+        {
+          "heading": "Misc",
+          "start_line": 357,
+          "end_line": 364,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "07184417e3935af1cb006a2fb498bda75d69efa45c9eee407f3be745701034f0",
+          "output_excerpt_sha256": "07184417e3935af1cb006a2fb498bda75d69efa45c9eee407f3be745701034f0",
+          "code_units": []
+        },
+        {
+          "heading": "Max operations per block",
+          "start_line": 365,
+          "end_line": 379,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "7a6fc846bd61f9423d308161668f06e1baa2f31a738e04ccf03a7640cbb5b88d",
+          "output_excerpt_sha256": "7a6fc846bd61f9423d308161668f06e1baa2f31a738e04ccf03a7640cbb5b88d",
+          "code_units": []
+        },
+        {
+          "heading": "Active set",
+          "start_line": 406,
+          "end_line": 418,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "737c5a4b691beb982ce3c3f2a594911195d19da246d6a4d80714ddb3d57631a2",
+          "output_excerpt_sha256": "737c5a4b691beb982ce3c3f2a594911195d19da246d6a4d80714ddb3d57631a2",
+          "code_units": []
+        },
+        {
+          "heading": "`Attestation`",
+          "start_line": 423,
+          "end_line": 442,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "60f453b8bd2b68e4898142d4e09f267ac15e5f8d4eb88bb0650ab84d6009e037",
+          "output_excerpt_sha256": "60f453b8bd2b68e4898142d4e09f267ac15e5f8d4eb88bb0650ab84d6009e037",
+          "code_units": [
+            "Attestation"
+          ]
+        },
+        {
+          "heading": "`IndexedAttestation`",
+          "start_line": 443,
+          "end_line": 459,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "e41b17aaaa75f59a42a353a749b2efa56524a1abe0dcdeb4928c4199882144ba",
+          "output_excerpt_sha256": "e41b17aaaa75f59a42a353a749b2efa56524a1abe0dcdeb4928c4199882144ba",
+          "code_units": [
+            "IndexedAttestation"
+          ]
+        },
+        {
+          "heading": "`BeaconBlockBody`",
+          "start_line": 473,
+          "end_line": 498,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "c7d346fb60b8453a6124c4674a7d66a2b2bfdaf74e70f68cf43238c141c60047",
+          "output_excerpt_sha256": "c7d346fb60b8453a6124c4674a7d66a2b2bfdaf74e70f68cf43238c141c60047",
+          "code_units": [
+            "BeaconBlockBody"
+          ]
+        },
+        {
+          "heading": "`ExecutionRequests`",
+          "start_line": 499,
+          "end_line": 519,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "0bdea07840ab5a94de1fe5a7d6f64301f76b5f60538361d95a82d47cec875c20",
+          "output_excerpt_sha256": "0bdea07840ab5a94de1fe5a7d6f64301f76b5f60538361d95a82d47cec875c20",
+          "code_units": [
+            "ExecutionRequests"
+          ]
+        },
+        {
+          "heading": "`BeaconState`",
+          "start_line": 520,
+          "end_line": 582,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "0edc4b2421aa4832bef1ce4ae3d4306a946b864411827e551939a8063a556e6a",
+          "output_excerpt_sha256": "0edc4b2421aa4832bef1ce4ae3d4306a946b864411827e551939a8063a556e6a",
+          "code_units": [
+            "BeaconState"
+          ]
+        },
+        {
+          "heading": "New `is_replaced_validator`",
+          "start_line": 765,
+          "end_line": 781,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "0671c53a1991456406499fea82a137a113e5cad1a060682d5aba7f930fd2fc55",
+          "output_excerpt_sha256": "0671c53a1991456406499fea82a137a113e5cad1a060682d5aba7f930fd2fc55",
+          "code_units": [
+            "is_replaced_validator"
+          ]
+        },
+        {
+          "heading": "New `is_unscheduled_reserve_validator`",
+          "start_line": 782,
+          "end_line": 800,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "393ea3e2c907b4c94d2dc7fa63f221d971f7ae7605f5796b05668c36548e00fc",
+          "output_excerpt_sha256": "393ea3e2c907b4c94d2dc7fa63f221d971f7ae7605f5796b05668c36548e00fc",
+          "code_units": [
+            "is_unscheduled_reserve_validator"
+          ]
+        },
+        {
+          "heading": "Modified `is_active_validator`",
+          "start_line": 801,
+          "end_line": 817,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "4baf30411ca090bf94be2734dd56ed3db16f9d0ec20fdc64909ccbe0d152f5f9",
+          "output_excerpt_sha256": "4baf30411ca090bf94be2734dd56ed3db16f9d0ec20fdc64909ccbe0d152f5f9",
+          "code_units": [
+            "is_active_validator"
+          ]
+        },
+        {
+          "heading": "Modified `get_max_effective_balance`",
+          "start_line": 818,
+          "end_line": 842,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "2f4ef50f2044453612090d5acc292524664261ae705e3869abcea62b8d068574",
+          "output_excerpt_sha256": "2f4ef50f2044453612090d5acc292524664261ae705e3869abcea62b8d068574",
+          "code_units": [
+            "get_max_effective_balance"
+          ]
+        },
+        {
+          "heading": "Modified `is_valid_indexed_attestation`",
+          "start_line": 868,
+          "end_line": 901,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "d51625462f1cbba320a560eeb58fd9dbf8e9dd9840117216ec91a1b123833f41",
+          "output_excerpt_sha256": "d51625462f1cbba320a560eeb58fd9dbf8e9dd9840117216ec91a1b123833f41",
+          "code_units": [
+            "is_valid_indexed_attestation"
+          ]
+        },
+        {
+          "heading": "New `is_reserve_validator`",
+          "start_line": 902,
+          "end_line": 948,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "f4f579290581a05427089b2fc71f2d5ed7f81c6d8f55930d3ab032b06aeff7c1",
+          "output_excerpt_sha256": "f4f579290581a05427089b2fc71f2d5ed7f81c6d8f55930d3ab032b06aeff7c1",
+          "code_units": [
+            "is_reserve_validator"
+          ]
+        },
+        {
+          "heading": "New `has_seat_validator`",
+          "start_line": 949,
+          "end_line": 971,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "572acac1682efe31dab4d6788a35bdc826273c81974d5d13cf15065af3223a21",
+          "output_excerpt_sha256": "572acac1682efe31dab4d6788a35bdc826273c81974d5d13cf15065af3223a21",
+          "code_units": [
+            "has_seat_validator"
+          ]
+        },
+        {
+          "heading": "New `is_refill_candidate`",
+          "start_line": 972,
+          "end_line": 999,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "b7334a89ecf877088aff1a169bae809c8c9e3368e69cba6f8aa5cfc377260942",
+          "output_excerpt_sha256": "b7334a89ecf877088aff1a169bae809c8c9e3368e69cba6f8aa5cfc377260942",
+          "code_units": [
+            "is_refill_candidate"
+          ]
+        },
+        {
+          "heading": "New `get_reserve_validator_indices`",
+          "start_line": 1057,
+          "end_line": 1072,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "9e40d014e02ef7667706867e634fdfb0ef3ac1ba2ca0ad698902b6e9cc98f1da",
+          "output_excerpt_sha256": "9e40d014e02ef7667706867e634fdfb0ef3ac1ba2ca0ad698902b6e9cc98f1da",
+          "code_units": [
+            "get_reserve_validator_indices"
+          ]
+        },
+        {
+          "heading": "New `get_total_reserve_balance`",
+          "start_line": 1073,
+          "end_line": 1090,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "41aa981418b30db9f2d229360bdb13e4f13f402a1697eb3a2e636120fdbf3886",
+          "output_excerpt_sha256": "41aa981418b30db9f2d229360bdb13e4f13f402a1697eb3a2e636120fdbf3886",
+          "code_units": [
+            "get_total_reserve_balance"
+          ]
+        },
+        {
+          "heading": "New `get_smallest_active_validator_index`",
+          "start_line": 1091,
+          "end_line": 1120,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "81bd1b662aa6117a59b0ac9f2a315fcb7ee8b9cdf73151f9239bf1b5729e8101",
+          "output_excerpt_sha256": "81bd1b662aa6117a59b0ac9f2a315fcb7ee8b9cdf73151f9239bf1b5729e8101",
+          "code_units": [
+            "get_smallest_active_validator_index"
+          ]
+        },
+        {
+          "heading": "New `get_attestation_signature_count`",
+          "start_line": 1121,
+          "end_line": 1140,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "f0518ae1af29f22f33335658eb70a6f8f6ee65cd960cef33331a705e0b3cc96e",
+          "output_excerpt_sha256": "f0518ae1af29f22f33335658eb70a6f8f6ee65cd960cef33331a705e0b3cc96e",
+          "code_units": [
+            "get_attestation_signature_count"
+          ]
+        },
+        {
+          "heading": "Modified `get_base_reward_per_increment`",
+          "start_line": 1141,
+          "end_line": 1158,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "cba91261213c64e35c37b16a32fcbe8a75f78bdb9eadeb21133e5ae02d513eaf",
+          "output_excerpt_sha256": "cba91261213c64e35c37b16a32fcbe8a75f78bdb9eadeb21133e5ae02d513eaf",
+          "code_units": [
+            "get_base_reward_per_increment"
+          ]
+        },
+        {
+          "heading": "New `initiate_reserve_exit`",
+          "start_line": 1178,
+          "end_line": 1208,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "04e741133562834345b66af9a5f2f404cab0432a8a32045606afc97168df2e04",
+          "output_excerpt_sha256": "04e741133562834345b66af9a5f2f404cab0432a8a32045606afc97168df2e04",
+          "code_units": [
+            "initiate_reserve_exit"
+          ]
+        },
+        {
+          "heading": "New `move_to_active_validator`",
+          "start_line": 1285,
+          "end_line": 1309,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "010df7f01e60cdafa8af64accde86f7f7c7150c9c082912b514d27e5b1b8448e",
+          "output_excerpt_sha256": "010df7f01e60cdafa8af64accde86f7f7c7150c9c082912b514d27e5b1b8448e",
+          "code_units": [
+            "move_to_active_validator"
+          ]
+        },
+        {
+          "heading": "New `replace_smallest_active_validator`",
+          "start_line": 1310,
+          "end_line": 1343,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "92944b87261f799218707f50725de6b74510e5677b1688bbeb200dc2bb4461e6",
+          "output_excerpt_sha256": "92944b87261f799218707f50725de6b74510e5677b1688bbeb200dc2bb4461e6",
+          "code_units": [
+            "replace_smallest_active_validator"
+          ]
+        },
+        {
+          "heading": "Modified `process_epoch`",
+          "start_line": 1384,
+          "end_line": 1412,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "232885f7f8d3f89c23785b86f9147b854e96361e1eb0db1228578f7503670910",
+          "output_excerpt_sha256": "232885f7f8d3f89c23785b86f9147b854e96361e1eb0db1228578f7503670910",
+          "code_units": [
+            "process_epoch"
+          ]
+        },
+        {
+          "heading": "New `process_reserve_rewards`",
+          "start_line": 1413,
+          "end_line": 1451,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "c5ba84b67b10e19a2d92a59e14ca1f2ed9b500c20a3e12bf3faa2b599d1fa3d0",
+          "output_excerpt_sha256": "c5ba84b67b10e19a2d92a59e14ca1f2ed9b500c20a3e12bf3faa2b599d1fa3d0",
+          "code_units": [
+            "process_reserve_rewards"
+          ]
+        },
+        {
+          "heading": "Modified `process_registry_updates`",
+          "start_line": 1452,
+          "end_line": 1505,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "5f944fbd17f08a05b556e0e55e7abb12f964ce75fb6c61d558a4dcc2d1fc961d",
+          "output_excerpt_sha256": "5f944fbd17f08a05b556e0e55e7abb12f964ce75fb6c61d558a4dcc2d1fc961d",
+          "code_units": [
+            "process_registry_updates"
+          ]
+        },
+        {
+          "heading": "Modified `apply_pending_deposit`",
+          "start_line": 1506,
+          "end_line": 1598,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "57d94c41f85610951d06a386fdb27295cebbb77e6622b61f8cb79fc4db512275",
+          "output_excerpt_sha256": "57d94c41f85610951d06a386fdb27295cebbb77e6622b61f8cb79fc4db512275",
+          "code_units": [
+            "apply_pending_deposit"
+          ]
+        },
+        {
+          "heading": "Modified `process_operations`",
+          "start_line": 1943,
+          "end_line": 1975,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "bf2386536a2b8f1ad17a6209f8f4a3124b38f8001143da72f0640f374936ec65",
+          "output_excerpt_sha256": "bf2386536a2b8f1ad17a6209f8f4a3124b38f8001143da72f0640f374936ec65",
+          "code_units": [
+            "process_operations"
+          ]
+        },
+        {
+          "heading": "Modified `process_withdrawal_request`",
+          "start_line": 2039,
+          "end_line": 2121,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "278254d58c2c81723e0d649238f9b06c4da5c9650687d72749fbaf26db6cc815",
+          "output_excerpt_sha256": "278254d58c2c81723e0d649238f9b06c4da5c9650687d72749fbaf26db6cc815",
+          "code_units": [
+            "process_withdrawal_request"
+          ]
+        },
+        {
+          "heading": "New `process_voluntary_exit_request`",
+          "start_line": 2164,
+          "end_line": 2204,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "acf78765f5ffefa2d015b3aae8dc6c83ece87fcbf272b74dce51ce13ab6897e0",
+          "output_excerpt_sha256": "acf78765f5ffefa2d015b3aae8dc6c83ece87fcbf272b74dce51ce13ab6897e0",
+          "code_units": [
+            "process_voluntary_exit_request"
+          ]
+        }
+      ],
+      "omitted_headings": [
+        "New `XMSSPubkey`",
+        "New `XMSSSignature`",
+        "New `VRFProof`",
+        "New `ValidatorPreregistrationRequests`",
+        "New `ValidatorPreregistrations`",
+        "New `VoluntaryExitRequests`",
+        "Modified `PayloadTimelinessCommittee`",
+        "Constants",
+        "XMSS",
+        "VRF",
+        "Deposits",
+        "Execution-layer triggered requests",
+        "Execution",
+        "Time parameters",
+        "`SingleAttestation`",
+        "`PayloadAttestationMessage`",
+        "`SignedBeaconBlock`",
+        "`SignedBeaconBlockHeader`",
+        "`SignedExecutionPayloadBid`",
+        "`SignedExecutionPayloadEnvelope`",
+        "New containers",
+        "`ValidatorPreregistrationRequest`",
+        "`ValidatorPreregistration`",
+        "`VoluntaryExitRequest`",
+        "Crypto",
+        "New `xmss_sign`",
+        "New `xmss_verify`",
+        "Misc",
+        "Modified `compute_ptc`",
+        "New `compute_vrf_leaf`",
+        "New `is_valid_vrf_proof`",
+        "New `get_validator_xmss_pubkey`",
+        "New `get_validator_vrf_root`",
+        "New `get_builder_xmss_pubkey`",
+        "New `get_validator_preregistration`",
+        "Modified `initiate_validator_exit`",
+        "Modified `initiate_validator_consolidation`",
+        "Modified `initiate_builder_exit`",
+        "New `remove_validator_preregistration`",
+        "Modified `verify_block_signature`",
+        "New `process_preregistration_expiry`",
+        "Modified `process_block`",
+        "Modified `process_randao`",
+        "Parent execution payload",
+        "Modified `apply_parent_execution_payload`",
+        "Modified `process_parent_execution_payload`",
+        "Execution payload",
+        "Modified `get_execution_requests_list`",
+        "Modified `verify_execution_payload_envelope_signature`",
+        "Execution payload bid",
+        "Modified `verify_execution_payload_bid_signature`",
+        "Modified `process_execution_payload_bid`",
+        "Modified `process_proposer_slashing`",
+        "Deposit requests",
+        "Modified `process_deposit_request`",
+        "Validator preregistration requests",
+        "New `process_validator_preregistration_request`"
+      ],
+      "output_lines": 1881
+    },
+    {
+      "file": "fork-choice.md",
+      "source_path": "specs/_features/pq/fork-choice.md",
+      "selected_sections": [
+        {
+          "heading": "Introduction",
+          "start_line": 20,
+          "end_line": 29,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "60c9a925d2f8999493b154214a8fe0df0f54485d34ab6436130220c7702da556",
+          "output_excerpt_sha256": "60c9a925d2f8999493b154214a8fe0df0f54485d34ab6436130220c7702da556",
+          "code_units": []
+        },
+        {
+          "heading": "Modified `on_payload_attestation_message`",
+          "start_line": 102,
+          "end_line": 153,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "4d146ccd3ee3bde945c2442182b405a71a55c48521baf7335480c67b41c72054",
+          "output_excerpt_sha256": "4d146ccd3ee3bde945c2442182b405a71a55c48521baf7335480c67b41c72054",
+          "code_units": [
+            "on_payload_attestation_message"
+          ]
+        },
+        {
+          "heading": "Modified `payload_timeliness`",
+          "start_line": 191,
+          "end_line": 218,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "6394fab7f4727cc3ac67d3953511eded79d4d4deddc19db54ec20dfc54c1e105",
+          "output_excerpt_sha256": "6394fab7f4727cc3ac67d3953511eded79d4d4deddc19db54ec20dfc54c1e105",
+          "code_units": [
+            "payload_timeliness"
+          ]
+        },
+        {
+          "heading": "Modified `payload_data_availability`",
+          "start_line": 219,
+          "end_line": 247,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "fae012db16b2414c635164508fe616801c2e6ee967a3c723c7bb7caa5618dfd1",
+          "output_excerpt_sha256": "fae012db16b2414c635164508fe616801c2e6ee967a3c723c7bb7caa5618dfd1",
+          "code_units": [
+            "payload_data_availability"
+          ]
+        },
+        {
+          "heading": "New `has_payload_vote_margin`",
+          "start_line": 248,
+          "end_line": 261,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "916b12e6ce8d7a92b4d98bf097282cdf87a963b3f8da6056b7d33037c4f28464",
+          "output_excerpt_sha256": "916b12e6ce8d7a92b4d98bf097282cdf87a963b3f8da6056b7d33037c4f28464",
+          "code_units": [
+            "has_payload_vote_margin"
+          ]
+        },
+        {
+          "heading": "Modified `should_extend_payload`",
+          "start_line": 262,
+          "end_line": 298,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "153fa0be871c12dc98d57f6e9a8fc864632ca19230a87b3213c32766c6958600",
+          "output_excerpt_sha256": "153fa0be871c12dc98d57f6e9a8fc864632ca19230a87b3213c32766c6958600",
+          "code_units": [
+            "should_extend_payload"
+          ]
+        }
+      ],
+      "omitted_headings": [
+        "Modified `on_block`",
+        "Modified `get_forkchoice_store`"
+      ],
+      "output_lines": 378
+    },
+    {
+      "file": "p2p-interface.md",
+      "source_path": "specs/_features/pq/p2p-interface.md",
+      "selected_sections": [
+        {
+          "heading": "Introduction",
+          "start_line": 30,
+          "end_line": 44,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "50d5c1a230242db9e7d4b1c2961cf0325ffb760ff512316fdedccef7fc610297",
+          "output_excerpt_sha256": "50d5c1a230242db9e7d4b1c2961cf0325ffb760ff512316fdedccef7fc610297",
+          "code_units": []
+        },
+        {
+          "heading": "Type-specific SSZ bounds",
+          "start_line": 47,
+          "end_line": 62,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "59c762c99a39ce176330e29bf67ef78b8a25617e698832078e715d889e9e8c79",
+          "output_excerpt_sha256": "74c8232c731f69647ec745c90fe0e7c0e1c46a3fecdccc725dc4b289d69e7150",
+          "code_units": []
+        },
+        {
+          "heading": "Modified `verify_block_body_operation_limits`",
+          "start_line": 109,
+          "end_line": 147,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "395da881a7dcb9622b2c04c824d5074940538ac9d96b54b7226ad6dd3542e055",
+          "output_excerpt_sha256": "395da881a7dcb9622b2c04c824d5074940538ac9d96b54b7226ad6dd3542e055",
+          "code_units": [
+            "verify_block_body_operation_limits"
+          ]
+        },
+        {
+          "heading": "Modified `verify_execution_requests_limits`",
+          "start_line": 148,
+          "end_line": 199,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "04f3f7148b340baac2aa4740b4a48809e06f04155168cdd6db8521cdb93bdcbc",
+          "output_excerpt_sha256": "04f3f7148b340baac2aa4740b4a48809e06f04155168cdd6db8521cdb93bdcbc",
+          "code_units": [
+            "verify_execution_requests_limits"
+          ]
+        },
+        {
+          "heading": "MetaData",
+          "start_line": 200,
+          "end_line": 204,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "3eda58d849d8f08e5f9aaa39056785376d5c46d2aa0b069e64b843bf0c122738",
+          "output_excerpt_sha256": "3eda58d849d8f08e5f9aaa39056785376d5c46d2aa0b069e64b843bf0c122738",
+          "code_units": []
+        },
+        {
+          "heading": "Topics and messages",
+          "start_line": 207,
+          "end_line": 215,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "8463aaa279ada6f7a0ea99f3fb01bb62f8a82eac94f37d6f452d12baf865937e",
+          "output_excerpt_sha256": "8463aaa279ada6f7a0ea99f3fb01bb62f8a82eac94f37d6f452d12baf865937e",
+          "code_units": []
+        },
+        {
+          "heading": "Modified `beacon_block`",
+          "start_line": 218,
+          "end_line": 330,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "b349288c8251ca90a27dc5f4c28b2a26dd08a509229b8aeefc26bb3216e2b140",
+          "output_excerpt_sha256": "b349288c8251ca90a27dc5f4c28b2a26dd08a509229b8aeefc26bb3216e2b140",
+          "code_units": [
+            "validate_beacon_block_gossip"
+          ]
+        },
+        {
+          "heading": "Modified `proposer_slashing`",
+          "start_line": 336,
+          "end_line": 395,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "e9868d01fe11a919519da7fb7b4a45f58e6933aa01089eb38b7e042d1a0d2ad3",
+          "output_excerpt_sha256": "e9868d01fe11a919519da7fb7b4a45f58e6933aa01089eb38b7e042d1a0d2ad3",
+          "code_units": [
+            "validate_proposer_slashing_gossip"
+          ]
+        },
+        {
+          "heading": "Modified `payload_attestation_message`",
+          "start_line": 396,
+          "end_line": 461,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "f90e6ffe29252f037e9d093fb8cd9f0c0a9bc49fd024eddee297607128694fdc",
+          "output_excerpt_sha256": "f90e6ffe29252f037e9d093fb8cd9f0c0a9bc49fd024eddee297607128694fdc",
+          "code_units": [
+            "validate_payload_attestation_message_gossip"
+          ]
+        },
+        {
+          "heading": "Modified `proposer_preferences`",
+          "start_line": 462,
+          "end_line": 540,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "013eea667804fb633a3940e08c3369f2ed71f096811f4f94f4710192ca98894b",
+          "output_excerpt_sha256": "013eea667804fb633a3940e08c3369f2ed71f096811f4f94f4710192ca98894b",
+          "code_units": [
+            "validate_proposer_preferences_gossip"
+          ]
+        },
+        {
+          "heading": "Modified `beacon_attestation_{subnet_id}`",
+          "start_line": 543,
+          "end_line": 649,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "11c47f7f51b2fdfa78edba2af4adca65b2b402c0c109eb79bc931a7b157e6170",
+          "output_excerpt_sha256": "11c47f7f51b2fdfa78edba2af4adca65b2b402c0c109eb79bc931a7b157e6170",
+          "code_units": [
+            "validate_beacon_attestation_gossip"
+          ]
+        }
+      ],
+      "omitted_headings": [
+        "Containers",
+        "Modified `SignedProposerPreferences`",
+        "Modified `compute_fork_version`",
+        "Removed `voluntary_exit`"
+      ],
+      "output_lines": 1235
+    },
+    {
+      "file": "validator.md",
+      "source_path": "specs/_features/pq/validator.md",
+      "selected_sections": [
+        {
+          "heading": "Validator assignments",
+          "start_line": 160,
+          "end_line": 176,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "c57590707ab827695a9e208b0f48452cf6f6805e4e916d7bc155810a9b18c24a",
+          "output_excerpt_sha256": "c57590707ab827695a9e208b0f48452cf6f6805e4e916d7bc155810a9b18c24a",
+          "code_units": []
+        },
+        {
+          "heading": "Depositing after the upgrade",
+          "start_line": 177,
+          "end_line": 206,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "9728fa34266ce0cc2f40185a01cb38338cbd9dff593e3eb5f73f08950aa7983a",
+          "output_excerpt_sha256": "9728fa34266ce0cc2f40185a01cb38338cbd9dff593e3eb5f73f08950aa7983a",
+          "code_units": []
+        },
+        {
+          "heading": "Attestations",
+          "start_line": 260,
+          "end_line": 356,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "a301b492d3f2831095fef0bd11feadc5d0b9d427c38761e069c6d2bdc4a806c2",
+          "output_excerpt_sha256": "a301b492d3f2831095fef0bd11feadc5d0b9d427c38761e069c6d2bdc4a806c2",
+          "code_units": [
+            "compute_block_attestations"
+          ]
+        },
+        {
+          "heading": "Execution requests",
+          "start_line": 386,
+          "end_line": 473,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "8ffe1774b2a99199586c7239542c4cf5ce1aa1f1919b0f9ed5b6f3885fdeb5e4",
+          "output_excerpt_sha256": "8ffe1774b2a99199586c7239542c4cf5ce1aa1f1919b0f9ed5b6f3885fdeb5e4",
+          "code_units": [
+            "get_execution_requests"
+          ]
+        },
+        {
+          "heading": "Attestation aggregation",
+          "start_line": 537,
+          "end_line": 543,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "5dd9c158b621f30ca023d2a4a86280953aedaacfa3bc3bbe09c57e497e5412d5",
+          "output_excerpt_sha256": "5dd9c158b621f30ca023d2a4a86280953aedaacfa3bc3bbe09c57e497e5412d5",
+          "code_units": []
+        }
+      ],
+      "omitted_headings": [
+        "Introduction",
+        "Constants",
+        "Misc",
+        "Becoming a validator",
+        "Initialization",
+        "VRF tree",
+        "New `compute_vrf_secret`",
+        "New `compute_vrf_node`",
+        "New `compute_vrf_root`",
+        "New `compute_vrf_proof`",
+        "XMSS public key",
+        "Broadcasting `SignedProposerPreferences`",
+        "Randao reveal",
+        "Voluntary exits",
+        "Sync committee",
+        "BLS to execution changes",
+        "Payload attestations",
+        "Packaging into a `SignedBeaconBlock`",
+        "State root",
+        "Signature",
+        "Attesting",
+        "Construct attestation",
+        "Signature",
+        "Sync committees",
+        "Payload timeliness attestation",
+        "Constructing the `PayloadAttestationMessage`",
+        "Protection best practices"
+      ],
+      "output_lines": 467
+    },
+    {
+      "file": "fork.md",
+      "source_path": "specs/_features/pq/fork.md",
+      "selected_sections": [
+        {
+          "heading": "Introduction",
+          "start_line": 17,
+          "end_line": 74,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "f65fca1cc3dc28c574a495783986cfbdb612dc39da8454352d97cc99e377ec7d",
+          "output_excerpt_sha256": "b78a7299bf16d7589699ada47b8340c93bb3b01ec93526cda11e3dc92bff2c00",
+          "code_units": []
+        },
+        {
+          "heading": "New `compute_validators`",
+          "start_line": 86,
+          "end_line": 137,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "6d05b67d3510bb19e4e7f7b65887c39087e42fb6ad4ec7e9e0aff35a49f9e947",
+          "output_excerpt_sha256": "6d05b67d3510bb19e4e7f7b65887c39087e42fb6ad4ec7e9e0aff35a49f9e947",
+          "code_units": [
+            "compute_validators"
+          ]
+        },
+        {
+          "heading": "Upgrading the state",
+          "start_line": 144,
+          "end_line": 226,
+          "mode": "whole section body",
+          "source_excerpt_sha256": "45de384ac86067ea1fad2621f869ba6a01132580f22f6a5e2c51c907cd5a0190",
+          "output_excerpt_sha256": "45de384ac86067ea1fad2621f869ba6a01132580f22f6a5e2c51c907cd5a0190",
+          "code_units": [
+            "upgrade_to_pq"
+          ]
+        }
+      ],
+      "omitted_headings": [
+        "Configs",
+        "Fork trigger"
+      ],
+      "output_lines": 457
+    }
+  ],
+  "verification": {
+    "python_blocks_preserved": true,
+    "balanced_details": true,
+    "balanced_fences": true,
+    "source_relative_links_rewritten": true
+  }
+}
