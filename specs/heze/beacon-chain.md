@@ -617,12 +617,12 @@ removes the registration of a validator. The target of a consolidation therefore
 stays active for as long as it is registered for itself. Because a target must
 be registered for itself, consolidations cannot form a loop.
 
-*Note*: Consolidations into a validator are kept when it stops being registered
-for itself. The fork that migrates to post-quantum signatures is expected to
-apply a consolidation only if its target is still registered for itself, and to
-treat its source as unregistered otherwise. A pending consolidation can also
-target a validator that has registered a consolidation, so its balance may reach
-that validator only after that fork.
+*Note*: Registered consolidations into a validator are kept when it stops being
+registered for itself. The fork that migrates to post-quantum signatures applies
+a registered consolidation only if its target is still registered for itself,
+and treats its source as unregistered otherwise. A pending consolidation can
+target a validator that has registered a consolidation. The fork settles the
+ordinary consolidation queue before processing registered consolidations.
 
 ```python
 def process_validator_pq_registration_request(

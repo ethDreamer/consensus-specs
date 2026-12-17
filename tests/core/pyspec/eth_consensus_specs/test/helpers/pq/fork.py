@@ -151,7 +151,7 @@ def run_fork_test(post_spec, pre_state):
     assert list(post_state.builder_pending_withdrawals) == (
         list(pre_state.builder_pending_withdrawals) + paid
     )
-    # The exit and consolidation queues are carried
+    # Exit and consolidation churn accounting is carried
     assert post_state.earliest_exit_epoch == pre_state.earliest_exit_epoch
     assert post_state.exit_balance_to_consume == pre_state.exit_balance_to_consume
     assert post_state.earliest_consolidation_epoch == pre_state.earliest_consolidation_epoch
@@ -233,6 +233,16 @@ def run_fork_test(post_spec, pre_state):
     signers = set(ranked_signers)
     assert len(post_state.validators) == len(pre_state.validators)
     assert sum(post_state.balances) == sum(pre_state.balances)
+    ordinary_sources = {
+        pending.source_index
+        for pending in pre_state.pending_consolidations
+        if not pre_state.validators[pending.source_index].slashed
+    }
+    ordinary_targets = {
+        pending.target_index
+        for pending in pre_state.pending_consolidations
+        if not pre_state.validators[pending.source_index].slashed
+    }
     consolidated = set()
     for index, (pre_validator, post_validator) in enumerate(
         zip(pre_state.validators, post_state.validators, strict=True)
@@ -265,22 +275,22 @@ def run_fork_test(post_spec, pre_state):
             )
         else:
             assert post_validator.sweep_threshold == max_effective_balance
-        # A validator that the upgrade consolidates from moves its balance into
-        # a registered one, which counts it at once
-        if post_state.balances[index] < pre_state.balances[index]:
+        # A registered consolidation moves the entire balance. An ordinary
+        # source can retain excess, and an ordinary target can be unregistered.
+        if post_state.balances[index] < pre_state.balances[index] and index not in ordinary_sources:
             assert index not in registered
             assert post_state.balances[index] == 0
             assert post_validator.effective_balance == 0
             assert post_validator.withdrawable_epoch == fork_epoch
             consolidated.add(index)
         elif post_state.balances[index] > pre_state.balances[index]:
-            assert index in registered
+            assert index in registered or index in ordinary_targets
             balance = post_state.balances[index]
             assert post_validator.effective_balance == min(
                 balance - balance % post_spec.EFFECTIVE_BALANCE_INCREMENT,
                 post_spec.MAX_EFFECTIVE_BALANCE_IZAR,
             )
-        else:
+        elif index not in ordinary_targets:
             assert post_validator.effective_balance == pre_validator.effective_balance
         assert post_validator.slashed == pre_validator.slashed
         # Its XMSS public key and VRF root are those it registered, if it did,
@@ -323,12 +333,7 @@ def run_fork_test(post_spec, pre_state):
                     fork_epoch + post_spec.config.UNREGISTERED_VALIDATOR_WITHDRAWABILITY_DELAY,
                 )
 
-    # A pending consolidation that the upgrade applied leaves the queue
-    assert list(post_state.pending_consolidations) == [
-        pending_consolidation
-        for pending_consolidation in pre_state.pending_consolidations
-        if pending_consolidation.source_index not in consolidated
-    ]
+    assert len(post_state.pending_consolidations) == 0
 
     # The cores of the fork epoch and the next are the signers still candidates
     # then, in the fork epoch's rank order (the next epoch keeps the fork

@@ -232,6 +232,61 @@ def test_fork_epoch_before_not_rewarded_for_attesting(spec, phases, state):
 
 
 @with_phases(phases=[HEZE], other_phases=[PQ])
+@spec_test
+@with_state
+@with_meta_tags(PQ_FORK_TEST_META_TAGS)
+def test_fork_applies_pending_balances_before_registered_consolidations(spec, phases, state):
+    pending_source, intermediate, target = 1, 2, 3
+    capped_source, capped_intermediate, capped_target, extra_source = 4, 5, 6, 7
+    set_credentials(spec, state, range(1, 8), spec.COMPOUNDING_WITHDRAWAL_PREFIX)
+    sources = (pending_source, intermediate, capped_source, capped_intermediate, extra_source)
+    register_xmss_pubkeys(spec, state, [i for i in range(len(state.validators)) if i not in sources])
+    for index in (capped_source, capped_intermediate, capped_target, extra_source):
+        set_balance(spec, state, index, 2048)
+    # The ordinary transfer leaves the first source's excess on that source.
+    unit = spec.EFFECTIVE_BALANCE_INCREMENT
+    state.balances[pending_source] += unit
+    state.balances[capped_intermediate] += 3 * unit
+    state.balances[extra_source] -= unit
+
+    epoch = spec.get_current_epoch(state)
+    consolidation_epoch = epoch + 8
+    for source, destination in (
+        (pending_source, intermediate),
+        (capped_source, capped_intermediate),
+        (extra_source, capped_target),
+    ):
+        state.validators[source].exit_epoch = consolidation_epoch
+        state.validators[source].withdrawable_epoch = (
+            consolidation_epoch + spec.config.MIN_VALIDATOR_WITHDRAWABILITY_DELAY
+        )
+        state.pending_consolidations.append(
+            spec.PendingConsolidation(source_index=source, target_index=destination)
+        )
+    state.earliest_consolidation_epoch = consolidation_epoch
+    state.consolidation_balance_to_consume = 0
+    for source, destination in ((intermediate, target), (capped_intermediate, capped_target)):
+        state.validator_pq_registrations.append(
+            spec.ValidatorPQRegistration(validator_index=source, target_index=destination)
+        )
+
+    post_state = yield from run_fork_test(phases[PQ], state)
+
+    assert post_state.balances[pending_source] == unit
+    assert post_state.validators[pending_source].withdrawable_epoch == (
+        state.validators[pending_source].withdrawable_epoch
+    )
+    assert post_state.balances[intermediate] == 0
+    assert post_state.balances[target] == 96 * unit
+    assert post_state.validators[target].effective_balance == 96 * unit
+    # The second registered merge would exceed the cap using the updated balances.
+    assert post_state.balances[capped_source] == 0
+    assert post_state.balances[extra_source] == 0
+    assert post_state.balances[capped_intermediate] == 4099 * unit
+    assert post_state.balances[capped_target] == 4095 * unit
+
+
+@with_phases(phases=[HEZE], other_phases=[PQ])
 @with_presets([MINIMAL], reason="sized to the minimal preset's churn")
 @spec_test
 @with_fork_config_emit({"CORE_SIZE": CAP}, PQ)
@@ -317,18 +372,21 @@ def test_fork_prioritizes_pending_consolidations(spec, phases, state):
 @with_meta_tags(PQ_FORK_TEST_META_TAGS)
 def test_fork_post_upgrade_consolidation_not_swept_while_queued(spec, phases, state):
     """
-    A consolidation pending from before the upgrade, whose source and target
-    did not register, is not applied by the upgrade and stays at the head of
-    the carried queue. A consolidation requested
-    after the upgrade becomes withdrawable no earlier, so it applies in queue
-    order and moves its source's balance, rather than being swept while it
-    waits.
+    The upgrade settles a pending consolidation whose source and target did
+    not register, but keeps its churn accounting. A new consolidation waits
+    behind the existing churn and moves its source's balance when it is due.
     """
     count = len(state.validators)
     set_credentials(spec, state, range(count), spec.COMPOUNDING_WITHDRAWAL_PREFIX)
-    early_source, early_target, source, target = 10, 20, 11, 21
+    early_source, early_target, source, target, slashed_source = 10, 20, 11, 21, 12
     register_xmss_pubkeys(
-        spec, state, [index for index in range(count) if index not in (early_source, early_target)]
+        spec,
+        state,
+        [
+            index
+            for index in range(count)
+            if index not in (early_source, early_target, slashed_source)
+        ],
     )
     epoch = spec.get_current_epoch(state)
     consolidation_epoch = epoch + 8
@@ -339,12 +397,26 @@ def test_fork_post_upgrade_consolidation_not_swept_while_queued(spec, phases, st
     state.pending_consolidations.append(
         spec.PendingConsolidation(source_index=early_source, target_index=early_target)
     )
+    state.validators[slashed_source].slashed = True
+    state.validators[slashed_source].exit_epoch = consolidation_epoch
+    state.validators[slashed_source].withdrawable_epoch = consolidation_epoch + 64
+    state.pending_consolidations.append(
+        spec.PendingConsolidation(source_index=slashed_source, target_index=early_target)
+    )
     state.earliest_consolidation_epoch = consolidation_epoch
     state.consolidation_balance_to_consume = 0
 
     post_state = yield from run_fork_test(phases[PQ], state)
 
     post_spec = phases[PQ]
+    assert post_state.balances[early_source] == 0
+    assert post_state.balances[early_target] == (
+        state.balances[early_source] + state.balances[early_target]
+    )
+    assert post_state.balances[slashed_source] == state.balances[slashed_source]
+    assert post_state.validators[slashed_source].withdrawable_epoch == (
+        state.validators[slashed_source].withdrawable_epoch
+    )
     state = post_state
     validator = state.validators[source]
     request = post_spec.ConsolidationRequest(
@@ -353,7 +425,7 @@ def test_fork_post_upgrade_consolidation_not_swept_while_queued(spec, phases, st
         target_pubkey=post_spec.XMSS_DEPOSIT_PREFIX + state.validators[target].pubkey,
     )
     post_spec.process_consolidation_request(state, request)
-    assert [int(p.source_index) for p in state.pending_consolidations] == [early_source, source]
+    assert [int(p.source_index) for p in state.pending_consolidations] == [source]
     early_withdrawable = state.validators[early_source].withdrawable_epoch
     assert state.validators[source].withdrawable_epoch >= early_withdrawable
     source_balance = int(state.validators[source].effective_balance)

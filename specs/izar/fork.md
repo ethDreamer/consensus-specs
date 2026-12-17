@@ -8,9 +8,11 @@
 - [Configs](#configs)
 - [Helpers](#helpers)
   - [New `remove_unfinalized_pq_registrations`](#new-remove_unfinalized_pq_registrations)
+  - [New `process_upgrade_pending_consolidations`](#new-process_upgrade_pending_consolidations)
   - [New `get_consolidation_targets`](#new-get_consolidation_targets)
   - [New `apply_upgrade_consolidation`](#new-apply_upgrade_consolidation)
   - [New `process_validator_pq_registrations`](#new-process_validator_pq_registrations)
+  - [New `update_upgrade_consolidation_targets`](#new-update_upgrade_consolidation_targets)
   - [New `get_validator_pq_registrations`](#new-get_validator_pq_registrations)
   - [New `get_builder_pq_registrations`](#new-get_builder_pq_registrations)
   - [New `get_upgrade_sweep_threshold`](#new-get_upgrade_sweep_threshold)
@@ -75,6 +77,35 @@ def remove_unfinalized_pq_registrations(pre: heze.BeaconState) -> None:
     )
 ```
 
+### New `process_upgrade_pending_consolidations`
+
+*[New in Izar:EIP8530]*
+
+*Note*: At the upgrade, settle the pending consolidation queue in order without
+waiting for the sources' withdrawable epochs. Each unslashed source transfers
+only its active balance, as in ordinary epoch processing. Its excess balance
+stays on the source. PQ registration and balance-cap checks apply only to
+registered consolidations. The churn consumed when the pending requests were
+queued is unchanged.
+
+```python
+def process_upgrade_pending_consolidations(pre: heze.BeaconState) -> set[ValidatorIndex]:
+    targets: set[ValidatorIndex] = set()
+    for pending_consolidation in pre.pending_consolidations:
+        source = pending_consolidation.source_index
+        target = pending_consolidation.target_index
+        source_validator = pre.validators[source]
+        if source_validator.slashed:
+            continue
+        balance = min(pre.balances[source], source_validator.effective_balance)
+        heze.decrease_balance(pre, source, balance)
+        heze.increase_balance(pre, target, balance)
+        if balance > 0:
+            targets.add(target)
+    pre.pending_consolidations = heze.PendingConsolidations()
+    return targets
+```
+
 ### New `get_consolidation_targets`
 
 *[New in Izar:EIP8530]*
@@ -84,23 +115,13 @@ def get_consolidation_targets(
     pre: heze.BeaconState,
 ) -> Sequence[tuple[ValidatorIndex, ValidatorIndex]]:
     """
-    Return the source and target of each consolidation into a validator that
-    holds a registration for itself: pending consolidations whose source is
-    not slashed, then registered consolidations.
+    Return the source and target of each registered consolidation into a
+    validator that holds a registration for itself.
     """
     registered = {
         registration.validator_index for registration in get_validator_pq_registrations(pre)
     }
     consolidations: list[tuple[ValidatorIndex, ValidatorIndex]] = []
-    for pending_consolidation in pre.pending_consolidations:
-        if pre.validators[pending_consolidation.source_index].slashed:
-            continue
-        if pending_consolidation.target_index not in registered:
-            continue
-        consolidations.append((
-            pending_consolidation.source_index,
-            pending_consolidation.target_index,
-        ))
     for registration in pre.validator_pq_registrations:
         if registration.target_index == registration.validator_index:
             continue
@@ -135,18 +156,12 @@ def apply_upgrade_consolidation(
 
 *[New in Izar:EIP8530:EIP8561]*
 
-*Note*: Consolidations consume no churn. Pending consolidations are considered
-in queue order, then registered consolidations in the order of
-`validator_pq_registrations`. One is not applied if it would leave its target
-more than `EFFECTIVE_BALANCE_INCREMENT` above `MAX_EFFECTIVE_BALANCE_IZAR`, an
-excess that the sweep would withdraw at once. The source of a registered
-consolidation that is not applied is unregistered, and a pending consolidation
-that is not applied stays in the queue.
-
-*Note*: The source of a pending consolidation has no registration, so it exits
-at the upgrade. Applying the consolidation then keeps its stake from sitting
-idle until its withdrawable epoch. Consolidation churn that it consumed is not
-released.
+*Note*: Registered consolidations consume no churn and are considered in the
+order of `validator_pq_registrations`, using the balances after settling the
+pending consolidation queue. A registered consolidation is not applied if it
+would leave its target more than `EFFECTIVE_BALANCE_INCREMENT` above
+`MAX_EFFECTIVE_BALANCE_IZAR`, an excess that the sweep would withdraw at once.
+Its source is then treated as unregistered.
 
 *Note*: Heze ensures that a validator that registered a consolidation is not the
 source of a pending consolidation, and that a target still registered for itself
@@ -155,30 +170,33 @@ withdrawn by the sweep, and its pending partial withdrawals are not processed,
 since it has exited.
 
 ```python
-def process_validator_pq_registrations(pre: heze.BeaconState) -> None:
+def process_validator_pq_registrations(pre: heze.BeaconState) -> set[ValidatorIndex]:
     """
-    Apply registered and pending consolidations into validators that hold a
-    registration for themselves.
+    Apply registered consolidations into validators that hold a registration
+    for themselves and return the targets.
     """
-    sources: set[ValidatorIndex] = set()
     targets: set[ValidatorIndex] = set()
     for source, target in get_consolidation_targets(pre):
         consolidated_balance = pre.balances[source] + pre.balances[target]
         if consolidated_balance > MAX_EFFECTIVE_BALANCE_IZAR + EFFECTIVE_BALANCE_INCREMENT:
             continue
         apply_upgrade_consolidation(pre, source, target)
-        sources.add(source)
         targets.add(target)
+    return targets
+```
 
-    # An applied pending consolidation leaves the queue
-    pre.pending_consolidations = heze.PendingConsolidations(
-        data=[
-            pending_consolidation
-            for pending_consolidation in pre.pending_consolidations
-            if pending_consolidation.source_index not in sources
-        ]
-    )
+### New `update_upgrade_consolidation_targets`
 
+*[New in Izar:EIP8530]*
+
+*Note*: Update the targets' effective balances after both passes so that a
+pending source uses its original effective balance even if it received an
+earlier pending transfer.
+
+```python
+def update_upgrade_consolidation_targets(
+    pre: heze.BeaconState, targets: set[ValidatorIndex]
+) -> None:
     # A target counts its consolidated balance at once
     for target in sorted(targets):
         validator = pre.validators[target]
@@ -473,9 +491,13 @@ smaller committee, assuming `PTC_SIZE_IZAR <= PTC_SIZE`.
 def upgrade_to_izar(pre: heze.BeaconState) -> BeaconState:
     epoch = heze.get_current_epoch(pre)
     # [New in Izar:EIP8530]
+    pending_targets = process_upgrade_pending_consolidations(pre)
+    # [New in Izar:EIP8530]
     remove_unfinalized_pq_registrations(pre)
     # [New in Izar:EIP8530:EIP8561]
-    process_validator_pq_registrations(pre)
+    registered_targets = process_validator_pq_registrations(pre)
+    # [New in Izar:EIP8530]
+    update_upgrade_consolidation_targets(pre, pending_targets | registered_targets)
     # [New in Izar:EIP8530]
     validators = compute_validators(pre)
 
