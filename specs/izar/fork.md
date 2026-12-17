@@ -85,19 +85,13 @@ def get_consolidation_targets(
 ) -> Sequence[tuple[ValidatorIndex, ValidatorIndex]]:
     """
     Return the source and target of each consolidation into a validator that
-    holds a registration for itself: registered consolidations, then pending
-    consolidations whose source is not slashed.
+    holds a registration for itself: pending consolidations whose source is
+    not slashed, then registered consolidations.
     """
     registered = {
         registration.validator_index for registration in get_validator_pq_registrations(pre)
     }
     consolidations: list[tuple[ValidatorIndex, ValidatorIndex]] = []
-    for registration in pre.validator_pq_registrations:
-        if registration.target_index == registration.validator_index:
-            continue
-        if registration.target_index not in registered:
-            continue
-        consolidations.append((registration.validator_index, registration.target_index))
     for pending_consolidation in pre.pending_consolidations:
         if pre.validators[pending_consolidation.source_index].slashed:
             continue
@@ -107,6 +101,12 @@ def get_consolidation_targets(
             pending_consolidation.source_index,
             pending_consolidation.target_index,
         ))
+    for registration in pre.validator_pq_registrations:
+        if registration.target_index == registration.validator_index:
+            continue
+        if registration.target_index not in registered:
+            continue
+        consolidations.append((registration.validator_index, registration.target_index))
     return consolidations
 ```
 
@@ -135,9 +135,9 @@ def apply_upgrade_consolidation(
 
 *[New in Izar:EIP8530:EIP8561]*
 
-*Note*: Consolidations consume no churn. Registered consolidations are
-considered in the order of `validator_pq_registrations`, then pending
-consolidations in queue order. One is not applied if it would leave its target
+*Note*: Consolidations consume no churn. Pending consolidations are considered
+in queue order, then registered consolidations in the order of
+`validator_pq_registrations`. One is not applied if it would leave its target
 more than `EFFECTIVE_BALANCE_INCREMENT` above `MAX_EFFECTIVE_BALANCE_IZAR`, an
 excess that the sweep would withdraw at once. The source of a registered
 consolidation that is not applied is unregistered, and a pending consolidation

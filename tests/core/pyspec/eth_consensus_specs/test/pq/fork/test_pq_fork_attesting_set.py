@@ -264,6 +264,50 @@ def test_fork_carries_exit_and_consolidation_queues(spec, phases, state):
 
 
 @with_phases(phases=[HEZE], other_phases=[PQ])
+@spec_test
+@with_state
+@with_meta_tags(PQ_FORK_TEST_META_TAGS)
+def test_fork_prioritizes_pending_consolidations(spec, phases, state):
+    # Only three of the four sources fit into the target at Izar.
+    pending_sources = (1, 2)
+    registered_sources = (3, 4)
+    sources = pending_sources + registered_sources
+    target = 5
+    set_credentials(spec, state, (*sources, target), spec.COMPOUNDING_WITHDRAWAL_PREFIX)
+    for index in (*sources, target):
+        set_balance(spec, state, index, 2048)
+    register_xmss_pubkeys(spec, state, [i for i in range(len(state.validators)) if i not in sources])
+
+    epoch = spec.get_current_epoch(state)
+    consolidation_epoch = epoch + 8
+    for source in pending_sources:
+        state.validators[source].exit_epoch = consolidation_epoch
+        state.validators[source].withdrawable_epoch = (
+            consolidation_epoch + spec.config.MIN_VALIDATOR_WITHDRAWABILITY_DELAY
+        )
+        state.pending_consolidations.append(
+            spec.PendingConsolidation(source_index=source, target_index=target)
+        )
+    state.earliest_consolidation_epoch = consolidation_epoch
+    state.consolidation_balance_to_consume = 0
+    for source in registered_sources:
+        state.validator_pq_registrations.append(
+            spec.ValidatorPQRegistration(validator_index=source, target_index=target)
+        )
+
+    post_spec = phases[PQ]
+    post_state = yield from run_fork_test(post_spec, state)
+
+    assert len(post_state.pending_consolidations) == 0
+    assert post_state.balances[target] == post_spec.MAX_EFFECTIVE_BALANCE_IZAR
+    for source in (*pending_sources, registered_sources[0]):
+        assert post_state.balances[source] == 0
+    unapplied_source = registered_sources[1]
+    assert post_state.balances[unapplied_source] == state.balances[unapplied_source]
+    assert post_state.validators[unapplied_source].exit_epoch == epoch
+
+
+@with_phases(phases=[HEZE], other_phases=[PQ])
 @with_presets([MINIMAL], reason="sized to the minimal preset's churn")
 @spec_test
 @with_fork_config_emit(
