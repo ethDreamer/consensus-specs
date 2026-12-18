@@ -7,7 +7,7 @@
 - [Introduction](#introduction)
 - [Configs](#configs)
 - [Helpers](#helpers)
-  - [New `apply_pending_consolidations_at_upgrade`](#new-apply_pending_consolidations_at_upgrade)
+  - [New `drain_pending_consolidations`](#new-drain_pending_consolidations)
   - [New `remove_unfinalized_pq_registrations`](#new-remove_unfinalized_pq_registrations)
   - [New `get_pq_consolidations`](#new-get_pq_consolidations)
   - [New `apply_pq_consolidations`](#new-apply_pq_consolidations)
@@ -41,42 +41,35 @@ Warning: this configuration is not definitive.
 
 ## Helpers
 
-### New `apply_pending_consolidations_at_upgrade`
+### New `drain_pending_consolidations`
 
-*[New in Izar:EIP8148:EIP8530:EIP8561]*
+*[New in Izar:EIP8530]*
 
 *Note*: The source of a pending consolidation has no registration, so it exits
-at the upgrade. Apply pending consolidations in queue order after PQ
-consolidations, without waiting for the sources' withdrawable epochs. Keep an
-entry if its source is slashed or its target has no registration for itself.
-Remove every other entry, even if the target is already full. The churn already
-consumed is not released.
+at the upgrade. Settle the entire queue before processing PQ registrations,
+without waiting for the sources' withdrawable epochs. As in epoch processing,
+skip slashed sources and leave excess balance on the source. A target receives
+the transfer regardless of its PQ registration or sweep threshold. The churn
+already consumed is not released.
 
 ```python
-def apply_pending_consolidations_at_upgrade(
-    pre: heze.BeaconState, sweep_thresholds: dict[ValidatorIndex, Gwei]
-) -> set[ValidatorIndex]:
+def drain_pending_consolidations(pre: heze.BeaconState) -> set[ValidatorIndex]:
     """
-    Apply eligible pending consolidations and return the targets to update.
+    Settle pending consolidations in queue order and return the targets credited.
     """
-    remaining = heze.PendingConsolidations()
     targets: set[ValidatorIndex] = set()
     for pending in pre.pending_consolidations:
         source, target = pending.source_index, pending.target_index
         validator = pre.validators[source]
-        if validator.slashed or target not in sweep_thresholds:
-            remaining.append(pending)
+        if validator.slashed:
             continue
-        if pre.balances[target] >= sweep_thresholds[target]:
+        amount = min(pre.balances[source], validator.effective_balance)
+        if amount == 0:
             continue
-        amount = min(pre.balances[source], sweep_thresholds[target] - pre.balances[target])
         heze.decrease_balance(pre, source, amount)
         heze.increase_balance(pre, target, amount)
-        balance = pre.balances[source]
-        floored_balance = balance - balance % EFFECTIVE_BALANCE_INCREMENT
-        validator.effective_balance = min(validator.effective_balance, floored_balance)
         targets.add(target)
-    pre.pending_consolidations = remaining
+    pre.pending_consolidations = heze.PendingConsolidations()
     return targets
 ```
 
@@ -155,11 +148,11 @@ def get_pq_consolidations(
 
 *[New in Izar:EIP8148:EIP8530:EIP8561]*
 
-*Note*: PQ consolidations consume no churn. They run first, ordered by the slot
-of their latest write, since Heze reorders `validator_pq_registrations` when it
-removes one. Both passes transfer as much of the source's balance as fits under
-the target's sweep threshold. The sweep withdraws the rest as for any
-unregistered validator.
+*Note*: PQ consolidations consume no churn. They use the balances after settling
+pending consolidations. For example, if A has a pending consolidation into B and
+B has registered a PQ consolidation into C, B transfers as much of its updated
+balance as fits under C's sweep threshold. The sweep withdraws the rest as for
+any unregistered validator.
 
 *Note*: Heze ensures that a validator that registered a consolidation is not the
 source of a pending consolidation, and that a target still registered for itself
@@ -193,19 +186,19 @@ def apply_pq_consolidations(
 
 *[New in Izar:EIP8148:EIP8530:EIP8561]*
 
-*Note*: Defer updating targets until both passes finish. Sweep thresholds are
-fixed before either pass, so receiving a consolidation cannot raise a
-validator's sweep threshold.
+*Note*: Defer updating targets until both passes finish. A pending source then
+transfers at most its original effective balance, and receiving a consolidation
+cannot raise a validator's sweep threshold.
 
 ```python
 def update_target_effective_balances(
-    validators: heze.Validators, balances: Balances, targets: set[ValidatorIndex]
+    validators: Validators, balances: Balances, targets: set[ValidatorIndex]
 ) -> None:
     for target in sorted(targets):
         validator = validators[target]
         balance = balances[target]
         floored_balance = balance - balance % EFFECTIVE_BALANCE_INCREMENT
-        validator.effective_balance = floored_balance
+        validator.effective_balance = min(floored_balance, validator.max_effective_balance)
 ```
 
 ### New `get_validator_pq_registrations`
@@ -503,17 +496,22 @@ smaller committee, assuming `PTC_SIZE_IZAR <= PTC_SIZE`.
 def upgrade_to_izar(pre: heze.BeaconState) -> BeaconState:
     epoch = heze.get_current_epoch(pre)
     # [New in Izar:EIP8530]
+    pending_targets = drain_pending_consolidations(pre)
+    # [New in Izar:EIP8530]
     remove_unfinalized_pq_registrations(pre)
+    # [New in Izar:EIP8530]
+    # Use Heze's effective balances for the builder payment quorum.
+    builder_pending_withdrawals = compute_builder_pending_withdrawals(pre)
     # [New in Izar:EIP8148:EIP8530:EIP8561]
     sweep_thresholds = {
         registration.validator_index: get_upgrade_sweep_threshold(pre, registration)
         for registration in get_validator_pq_registrations(pre)
     }
     pq_targets = apply_pq_consolidations(pre, sweep_thresholds)
-    pending_targets = apply_pending_consolidations_at_upgrade(pre, sweep_thresholds)
-    update_target_effective_balances(pre.validators, pre.balances, pending_targets | pq_targets)
     # [New in Izar:EIP8148:EIP8530]
     validators = compute_validators(pre, sweep_thresholds)
+    # [New in Izar:EIP8148:EIP8530:EIP8561]
+    update_target_effective_balances(validators, pre.balances, pending_targets | pq_targets)
 
     post = BeaconState(
         genesis_time=pre.genesis_time,
@@ -567,7 +565,7 @@ def upgrade_to_izar(pre: heze.BeaconState) -> BeaconState:
         # [Modified in Izar:EIP8530]
         builder_pending_payments=compute_builder_pending_payments(pre),
         # [Modified in Izar:EIP8530]
-        builder_pending_withdrawals=compute_builder_pending_withdrawals(pre),
+        builder_pending_withdrawals=builder_pending_withdrawals,
         latest_execution_payload_bid=pre.latest_execution_payload_bid,
         payload_expected_withdrawals=pre.payload_expected_withdrawals,
         # [Modified in Izar]
