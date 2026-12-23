@@ -1,4 +1,5 @@
-from eth_consensus_specs.test.context import spec_state_test, with_heze_and_later
+from eth_consensus_specs.test.context import spec_state_test, with_all_phases_from_to
+from eth_consensus_specs.test.helpers.constants import HEZE, IZAR
 from eth_consensus_specs.test.helpers.keys import pubkeys
 
 
@@ -78,7 +79,7 @@ def run_validator_pq_registration_request_processing(spec, state, request, valid
         assert state == pre_state
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__success(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -89,7 +90,7 @@ def test_process_validator_pq_registration_request__success(spec, state):
     assert get_validator_pq_registrations(state) == [(0, 0, b"\x22" * 80, 32)]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__overwrites_registration(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -104,7 +105,7 @@ def test_process_validator_pq_registration_request__overwrites_registration(spec
     assert state.validator_pq_registrations[0].pq_data == b"\x33" * 80
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__records_slot(spec, state):
     state.slot += 3
@@ -116,7 +117,7 @@ def test_process_validator_pq_registration_request__records_slot(spec, state):
     assert state.validator_pq_registrations[0].slot == state.slot
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__overwrite_updates_slot(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -132,7 +133,7 @@ def test_process_validator_pq_registration_request__overwrite_updates_slot(spec,
     assert state.validator_pq_registrations[0].slot == state.slot
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__resubmission_updates_slot(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -148,7 +149,7 @@ def test_process_validator_pq_registration_request__resubmission_updates_slot(sp
     assert state.validator_pq_registrations[0].slot == state.slot
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__registrations_for_two_validators(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -166,9 +167,9 @@ def test_process_validator_pq_registration_request__registrations_for_two_valida
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
-def test_process_validator_pq_registration_request__exited_validator(spec, state):
+def test_process_validator_pq_registration_request__exit_initiated_validator(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
     spec.initiate_validator_exit(state, 0)
     request = prepare_validator_pq_registration_request(spec, state, 0, b"\x22" * 80)
@@ -176,7 +177,7 @@ def test_process_validator_pq_registration_request__exited_validator(spec, state
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__slashed_validator(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -186,7 +187,7 @@ def test_process_validator_pq_registration_request__slashed_validator(spec, stat
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__unknown_pubkey(spec, state):
     request = spec.ValidatorPQRegistrationRequest(
@@ -199,7 +200,7 @@ def test_process_validator_pq_registration_request__unknown_pubkey(spec, state):
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__bls_withdrawal_credentials(spec, state):
     state.validators[0].withdrawal_credentials = (
@@ -212,7 +213,7 @@ def test_process_validator_pq_registration_request__bls_withdrawal_credentials(s
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__bls_credentials_matching_source_address(
     spec, state
@@ -227,7 +228,7 @@ def test_process_validator_pq_registration_request__bls_credentials_matching_sou
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__eth1_withdrawal_credentials(spec, state):
     state.validators[0].withdrawal_credentials = (
@@ -242,7 +243,7 @@ def test_process_validator_pq_registration_request__eth1_withdrawal_credentials(
     assert state.validator_pq_registrations[0].pq_data == b"\x22" * 80
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__wrong_source_address(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -253,7 +254,7 @@ def test_process_validator_pq_registration_request__wrong_source_address(spec, s
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__pq_data_already_registered(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -266,19 +267,7 @@ def test_process_validator_pq_registration_request__pq_data_already_registered(s
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
-@spec_state_test
-def test_process_validator_pq_registration_request__resubmitted_registration(spec, state):
-    set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
-    spec.process_validator_pq_registration_request(
-        state, prepare_validator_pq_registration_request(spec, state, 0, b"\x22" * 80)
-    )
-    request = prepare_validator_pq_registration_request(spec, state, 0, b"\x22" * 80)
-
-    yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
-
-
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__overwritten_pq_data_can_be_registered(
     spec, state
@@ -304,7 +293,7 @@ def test_process_validator_pq_registration_request__overwritten_pq_data_can_be_r
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__first_part_already_registered(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -318,7 +307,7 @@ def test_process_validator_pq_registration_request__first_part_already_registere
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__overwrites_second_part(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -334,7 +323,7 @@ def test_process_validator_pq_registration_request__overwrites_second_part(spec,
     assert state.validator_pq_registrations[0].pq_data == b"\x22" * 40 + b"\x33" * 40
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__second_part_already_registered(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -357,7 +346,7 @@ def test_process_validator_pq_registration_request__second_part_already_register
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__builder_pubkey(spec, state):
     builder = state.builders[0]
@@ -372,7 +361,7 @@ def test_process_validator_pq_registration_request__builder_pubkey(spec, state):
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__pq_data_registered_by_builder(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -386,7 +375,7 @@ def test_process_validator_pq_registration_request__pq_data_registered_by_builde
     assert len(state.validator_pq_registrations) == 1
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__zero_sweep_threshold(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -399,7 +388,7 @@ def test_process_validator_pq_registration_request__zero_sweep_threshold(spec, s
     assert get_validator_pq_registrations(state) == [(0, 0, b"\x22" * 80, 0)]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__max_sweep_threshold(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -412,7 +401,7 @@ def test_process_validator_pq_registration_request__max_sweep_threshold(spec, st
     assert get_validator_pq_registrations(state) == [(0, 0, b"\x22" * 80, 2**16 - 1)]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__overwrites_sweep_threshold(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -429,7 +418,7 @@ def test_process_validator_pq_registration_request__overwrites_sweep_threshold(s
     assert get_validator_pq_registrations(state) == [(0, 0, b"\x22" * 80, 64)]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__pending_consolidation_target(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -441,7 +430,48 @@ def test_process_validator_pq_registration_request__pending_consolidation_target
     assert get_validator_pq_registrations(state) == [(0, 0, b"\x22" * 80, 32)]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
+@spec_state_test
+def test_process_validator_pq_registration_request__first_part_differs_only_in_last_byte(
+    spec, state
+):
+    set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
+    set_compounding_withdrawal_address(spec, state, 1, b"\x44" * 20)
+    spec.process_validator_pq_registration_request(
+        state,
+        prepare_validator_pq_registration_request(
+            spec, state, 0, b"\x22" * 39 + b"\x01" + b"\x55" * 40
+        ),
+    )
+    request = prepare_validator_pq_registration_request(
+        spec, state, 1, b"\x22" * 39 + b"\x02" + b"\x55" * 40
+    )
+
+    yield from run_validator_pq_registration_request_processing(spec, state, request)
+
+    assert [
+        (registration.validator_index, registration.pq_data)
+        for registration in state.validator_pq_registrations
+    ] == [
+        (0, b"\x22" * 39 + b"\x01" + b"\x55" * 40),
+        (1, b"\x22" * 39 + b"\x02" + b"\x55" * 40),
+    ]
+
+
+@with_all_phases_from_to(HEZE, IZAR)
+@spec_state_test
+def test_process_validator_pq_registration_request__builder_withdrawal_prefix(spec, state):
+    # A validator deposit with builder credentials adds a validator that keeps them
+    state.validators[0].withdrawal_credentials = (
+        spec.BUILDER_WITHDRAWAL_PREFIX + b"\x00" * 11 + b"\x11" * 20
+    )
+    request = prepare_validator_pq_registration_request(spec, state, 0, b"\x22" * 80)
+    assert request.source_address == b"\x11" * 20
+
+    yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
+
+
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -459,7 +489,7 @@ def test_process_validator_pq_registration_request__consolidation(spec, state):
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_shared_target(spec, state):
     for validator_index in (0, 1, 2):
@@ -482,7 +512,7 @@ def test_process_validator_pq_registration_request__consolidation_shared_target(
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_different_withdrawal_addresses(
     spec, state
@@ -502,7 +532,7 @@ def test_process_validator_pq_registration_request__consolidation_different_with
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_eth1_withdrawal_credentials(
     spec, state
@@ -524,7 +554,7 @@ def test_process_validator_pq_registration_request__consolidation_eth1_withdrawa
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_target_withdrawal_address(
     spec, state
@@ -542,7 +572,7 @@ def test_process_validator_pq_registration_request__consolidation_target_withdra
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_unknown_target(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -556,7 +586,7 @@ def test_process_validator_pq_registration_request__consolidation_unknown_target
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_unregistered_target(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -566,10 +596,12 @@ def test_process_validator_pq_registration_request__consolidation_unregistered_t
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
-def test_process_validator_pq_registration_request__consolidation_exited_target(spec, state):
-    # The registration of the target is removed when it initiates an exit
+def test_process_validator_pq_registration_request__consolidation_target_initiated_exit(
+    spec, state
+):
+    # Initiating an exit makes the target ineligible even though it remains registered
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
     set_compounding_withdrawal_address(spec, state, 1, b"\x11" * 20)
     spec.process_validator_pq_registration_request(
@@ -581,7 +613,7 @@ def test_process_validator_pq_registration_request__consolidation_exited_target(
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__inactive_validator(spec, state):
     # A validator that is not active yet can register for itself
@@ -594,7 +626,7 @@ def test_process_validator_pq_registration_request__inactive_validator(spec, sta
     assert get_validator_pq_registrations(state) == [(0, 0, b"\x22" * 80, 32)]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_inactive_target(spec, state):
     # The target has registered for itself, but it is not active yet
@@ -609,7 +641,7 @@ def test_process_validator_pq_registration_request__consolidation_inactive_targe
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_target_activating(spec, state):
     # The target is active from the next epoch
@@ -624,7 +656,7 @@ def test_process_validator_pq_registration_request__consolidation_target_activat
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_inactive_source(spec, state):
     # Only the target has to be active
@@ -644,7 +676,7 @@ def test_process_validator_pq_registration_request__consolidation_inactive_sourc
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__zero_pq_data(spec, state):
     # A consolidation into the public key of 48 zero bytes, which is unknown
@@ -656,7 +688,7 @@ def test_process_validator_pq_registration_request__zero_pq_data(spec, state):
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__zero_first_31_bytes(spec, state):
     # A registration, even though its last 48 bytes are a public key
@@ -676,7 +708,7 @@ def test_process_validator_pq_registration_request__zero_first_31_bytes(spec, st
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_into_itself(spec, state):
     # The validator keeps the registration it has for itself
@@ -689,7 +721,7 @@ def test_process_validator_pq_registration_request__consolidation_into_itself(sp
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_sweep_threshold_of_target(
     spec, state
@@ -704,7 +736,7 @@ def test_process_validator_pq_registration_request__consolidation_sweep_threshol
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_nonzero_sweep_threshold(
     spec, state
@@ -719,7 +751,7 @@ def test_process_validator_pq_registration_request__consolidation_nonzero_sweep_
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_target_consolidating(spec, state):
     # The target has registered a consolidation, so it cannot be a target
@@ -737,7 +769,7 @@ def test_process_validator_pq_registration_request__consolidation_target_consoli
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_loop(spec, state):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
@@ -758,7 +790,7 @@ def test_process_validator_pq_registration_request__consolidation_loop(spec, sta
     yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_of_pending_consolidation_target(
     spec, state
@@ -780,7 +812,7 @@ def test_process_validator_pq_registration_request__consolidation_of_pending_con
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_into_pending_consolidation_target(
     spec, state
@@ -802,7 +834,7 @@ def test_process_validator_pq_registration_request__consolidation_into_pending_c
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__overwrites_registration_with_consolidation(
     spec, state
@@ -810,28 +842,31 @@ def test_process_validator_pq_registration_request__overwrites_registration_with
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
     set_compounding_withdrawal_address(spec, state, 1, b"\x11" * 20)
     spec.process_validator_pq_registration_request(
-        state, prepare_validator_pq_registration_request(spec, state, 1, b"\x22" * 80)
+        state, prepare_validator_pq_registration_request(spec, state, 0, b"\x33" * 80)
     )
     spec.process_validator_pq_registration_request(
-        state, prepare_validator_pq_registration_request(spec, state, 0, b"\x33" * 80)
+        state, prepare_validator_pq_registration_request(spec, state, 1, b"\x22" * 80)
     )
     request = prepare_validator_pq_consolidation_request(spec, state, 0, 1)
 
     yield from run_validator_pq_registration_request_processing(spec, state, request)
 
     assert get_validator_pq_registrations(state) == [
-        (1, 1, b"\x22" * 80, 32),
         (0, 1, b"\x00" * 80, 0),
+        (1, 1, b"\x22" * 80, 32),
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__overwrites_consolidation_with_registration(
     spec, state
 ):
     set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
     set_compounding_withdrawal_address(spec, state, 1, b"\x11" * 20)
+    spec.process_validator_pq_registration_request(
+        state, prepare_validator_pq_registration_request(spec, state, 0, b"\x44" * 80)
+    )
     spec.process_validator_pq_registration_request(
         state, prepare_validator_pq_registration_request(spec, state, 1, b"\x22" * 80)
     )
@@ -844,16 +879,19 @@ def test_process_validator_pq_registration_request__overwrites_consolidation_wit
     yield from run_validator_pq_registration_request_processing(spec, state, request)
 
     assert get_validator_pq_registrations(state) == [
-        (1, 1, b"\x22" * 80, 32),
         (0, 0, b"\x33" * 80, 32),
+        (1, 1, b"\x22" * 80, 32),
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__overwrites_consolidation_target(spec, state):
     for validator_index in (0, 1, 2):
         set_compounding_withdrawal_address(spec, state, validator_index, b"\x11" * 20)
+    spec.process_validator_pq_registration_request(
+        state, prepare_validator_pq_registration_request(spec, state, 0, b"\x44" * 80)
+    )
     spec.process_validator_pq_registration_request(
         state, prepare_validator_pq_registration_request(spec, state, 1, b"\x22" * 80)
     )
@@ -869,13 +907,13 @@ def test_process_validator_pq_registration_request__overwrites_consolidation_tar
     yield from run_validator_pq_registration_request_processing(spec, state, request)
 
     assert get_validator_pq_registrations(state) == [
+        (0, 2, b"\x00" * 80, 0),
         (1, 1, b"\x22" * 80, 32),
         (2, 2, b"\x33" * 80, 32),
-        (0, 2, b"\x00" * 80, 0),
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_target_registers_consolidation(
     spec, state
@@ -904,7 +942,7 @@ def test_process_validator_pq_registration_request__consolidation_target_registe
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_target_changes_pq_data(
     spec, state
@@ -929,7 +967,7 @@ def test_process_validator_pq_registration_request__consolidation_target_changes
     ]
 
 
-@with_heze_and_later
+@with_all_phases_from_to(HEZE, IZAR)
 @spec_state_test
 def test_process_validator_pq_registration_request__consolidation_target_changes_sweep_threshold(
     spec, state
@@ -955,3 +993,101 @@ def test_process_validator_pq_registration_request__consolidation_target_changes
         (1, 1, b"\x22" * 80, 64),
         (0, 1, b"\x00" * 80, 0),
     ]
+
+
+@with_all_phases_from_to(HEZE, IZAR)
+@spec_state_test
+def test_process_validator_pq_registration_request__consolidation_into_target_of_kept_consolidation(
+    spec, state
+):
+    # The target has registered a consolidation, and the consolidation into it is kept
+    for validator_index in (0, 1, 2, 3):
+        set_compounding_withdrawal_address(spec, state, validator_index, b"\x11" * 20)
+    spec.process_validator_pq_registration_request(
+        state, prepare_validator_pq_registration_request(spec, state, 1, b"\x22" * 80)
+    )
+    spec.process_validator_pq_registration_request(
+        state, prepare_validator_pq_registration_request(spec, state, 2, b"\x33" * 80)
+    )
+    spec.process_validator_pq_registration_request(
+        state,
+        prepare_validator_pq_consolidation_request(spec, state, 0, 1),
+    )
+    spec.process_validator_pq_registration_request(
+        state,
+        prepare_validator_pq_consolidation_request(spec, state, 1, 2),
+    )
+    assert get_validator_pq_registrations(state) == [
+        (1, 2, b"\x00" * 80, 0),
+        (2, 2, b"\x33" * 80, 32),
+        (0, 1, b"\x00" * 80, 0),
+    ]
+    request = prepare_validator_pq_consolidation_request(spec, state, 3, 1)
+
+    yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)
+
+
+@with_all_phases_from_to(HEZE, IZAR)
+@spec_state_test
+def test_process_validator_pq_registration_request__consolidation_into_eth1_target(spec, state):
+    set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
+    state.validators[1].withdrawal_credentials = (
+        spec.ETH1_ADDRESS_WITHDRAWAL_PREFIX + b"\x00" * 11 + b"\x11" * 20
+    )
+    spec.process_validator_pq_registration_request(
+        state, prepare_validator_pq_registration_request(spec, state, 1, b"\x22" * 80)
+    )
+    request = prepare_validator_pq_consolidation_request(spec, state, 0, 1)
+
+    yield from run_validator_pq_registration_request_processing(spec, state, request)
+
+    assert get_validator_pq_registrations(state) == [
+        (1, 1, b"\x22" * 80, 32),
+        (0, 1, b"\x00" * 80, 0),
+    ]
+
+
+@with_all_phases_from_to(HEZE, IZAR)
+@spec_state_test
+def test_process_validator_pq_registration_request__consolidation_resubmission_updates_slot(
+    spec, state
+):
+    set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
+    set_compounding_withdrawal_address(spec, state, 1, b"\x11" * 20)
+    spec.process_validator_pq_registration_request(
+        state, prepare_validator_pq_registration_request(spec, state, 1, b"\x22" * 80)
+    )
+    spec.process_validator_pq_registration_request(
+        state,
+        prepare_validator_pq_consolidation_request(spec, state, 0, 1),
+    )
+    registered_slot = state.slot
+    state.slot += 3
+    request = prepare_validator_pq_consolidation_request(spec, state, 0, 1)
+
+    yield from run_validator_pq_registration_request_processing(spec, state, request)
+
+    assert get_validator_pq_registrations(state) == [
+        (1, 1, b"\x22" * 80, 32),
+        (0, 1, b"\x00" * 80, 0),
+    ]
+    assert state.validator_pq_registrations[0].slot == registered_slot
+    assert state.validator_pq_registrations[1].slot == state.slot
+
+
+@with_all_phases_from_to(HEZE, IZAR)
+@spec_state_test
+def test_process_validator_pq_registration_request__consolidation_into_builder_pubkey(spec, state):
+    # The builder has the same index as a validator that has registered for itself
+    set_compounding_withdrawal_address(spec, state, 0, b"\x11" * 20)
+    set_compounding_withdrawal_address(spec, state, 1, b"\x11" * 20)
+    spec.process_validator_pq_registration_request(
+        state, prepare_validator_pq_registration_request(spec, state, 1, b"\x22" * 80)
+    )
+    builder_pubkey = state.builders[1].pubkey
+    assert builder_pubkey not in [validator.pubkey for validator in state.validators]
+    request = prepare_validator_pq_registration_request(
+        spec, state, 0, b"\x00" * 32 + builder_pubkey, sweep_threshold=0
+    )
+
+    yield from run_validator_pq_registration_request_processing(spec, state, request, valid=False)

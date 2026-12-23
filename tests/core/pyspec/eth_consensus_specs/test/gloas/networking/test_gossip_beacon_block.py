@@ -3,11 +3,16 @@ from eth_consensus_specs.test.context import (
     with_all_phases_from_to,
     with_gloas_and_later,
 )
+from eth_consensus_specs.test.helpers.attestations import get_max_attestations
 from eth_consensus_specs.test.helpers.block import (
     build_empty_block_for_next_slot,
     sign_block,
 )
-from eth_consensus_specs.test.helpers.constants import GLOAS, HEZE
+from eth_consensus_specs.test.helpers.constants import (
+    GLOAS,
+    HEZE,
+    IZAR,
+)
 from eth_consensus_specs.test.helpers.execution_payload import (
     build_signed_execution_payload_envelope,
 )
@@ -510,17 +515,17 @@ def test_gossip_beacon_block__valid_max_proposer_slashings(spec, state):
     yield from _assert_beacon_block_gossip(spec, state, mutate, "valid")
 
 
-@with_gloas_and_later
+@with_all_phases_from_to(GLOAS, IZAR)
 @spec_state_test
-def test_gossip_beacon_block__valid_max_attester_slashings(spec, state):
-    """A block with the maximum number of attester slashings is valid."""
+def test_gossip_beacon_block__reject_attester_slashing(spec, state):
+    """A block with an attester slashing is rejected."""
 
     def mutate(spec, block):
-        block.body.attester_slashings = make_progressive_list(
-            spec.AttesterSlashings, spec.MAX_ATTESTER_SLASHINGS_ELECTRA
-        )
+        block.body.attester_slashings = make_progressive_list(spec.AttesterSlashings, 1)
 
-    yield from _assert_beacon_block_gossip(spec, state, mutate, "valid")
+    yield from _assert_beacon_block_gossip(
+        spec, state, mutate, "reject", "block contains attester slashings"
+    )
 
 
 @with_gloas_and_later
@@ -530,7 +535,7 @@ def test_gossip_beacon_block__valid_max_attestations(spec, state):
 
     def mutate(spec, block):
         block.body.attestations = make_progressive_list(
-            spec.Attestations, spec.MAX_ATTESTATIONS_ELECTRA
+            spec.Attestations, get_max_attestations(spec)
         )
 
     yield from _assert_beacon_block_gossip(spec, state, mutate, "valid")
@@ -547,7 +552,7 @@ def test_gossip_beacon_block__valid_no_deposits(spec, state):
     yield from _assert_beacon_block_gossip(spec, state, mutate, "valid")
 
 
-@with_gloas_and_later
+@with_all_phases_from_to(GLOAS, IZAR)
 @spec_state_test
 def test_gossip_beacon_block__valid_max_voluntary_exits(spec, state):
     """A block with the maximum number of voluntary exits is valid."""
@@ -560,7 +565,7 @@ def test_gossip_beacon_block__valid_max_voluntary_exits(spec, state):
     yield from _assert_beacon_block_gossip(spec, state, mutate, "valid")
 
 
-@with_gloas_and_later
+@with_all_phases_from_to(GLOAS, IZAR)
 @spec_state_test
 def test_gossip_beacon_block__valid_max_bls_to_execution_changes(spec, state):
     """A block with the maximum number of BLS to execution changes is valid."""
@@ -573,7 +578,7 @@ def test_gossip_beacon_block__valid_max_bls_to_execution_changes(spec, state):
     yield from _assert_beacon_block_gossip(spec, state, mutate, "valid")
 
 
-@with_gloas_and_later
+@with_all_phases_from_to(GLOAS, IZAR)
 @spec_state_test
 def test_gossip_beacon_block__valid_max_payload_attestations(spec, state):
     """A block with the maximum number of payload attestations is valid."""
