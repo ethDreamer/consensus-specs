@@ -353,9 +353,10 @@ def process_legacy_partial_withdrawals(pre: heze.BeaconState, post: BeaconState)
 *[New in Izar:EIP8558]*
 
 *Note*: The core of the current epoch is its largest non-exiting candidates,
-with no entry budget, and the next epoch keeps that core. Attesting sets have
-`MIN_SEED_LOOKAHEAD` epochs of lookahead, so both epochs are computed here. Each
-needs at least `SLOTS_PER_EPOCH` active, unslashed candidates, so that each
+with no entry budget. A fixed-size core carries over to the next epoch. During
+the measurements cycle, each epoch selects its own ranked core. Attesting sets
+have `MIN_SEED_LOOKAHEAD` epochs of lookahead, so both epochs are computed here.
+Each needs at least `SLOTS_PER_EPOCH` active, unslashed candidates, so that each
 slot's committees can draw a PTC.
 
 ```python
@@ -374,19 +375,13 @@ def initialize_attesting_sets(state: BeaconState) -> None:
             orbit_candidate_count=Uint64(0),
         )
 
-    core_candidates: list[ValidatorIndex] = []
-    for index in get_attesting_candidates(state, epoch):
-        if state.validators[index].exit_epoch == FAR_FUTURE_EPOCH:
-            core_candidates.append(index)
-
-    rank = lambda index: get_core_rank(state, epoch, index)
-    ranked_core_candidates = sorted(core_candidates, key=rank)
-    core_indices = ranked_core_candidates[:CORE_SIZE]
-
     for next_epoch in (epoch, epoch + 1):
+        core_epoch = epoch if CORE_SIZE_CYCLE_EPOCHS == 1 else next_epoch
+        core_indices = compute_ranked_core(state, core_epoch)
+        core_members = set(core_indices)
         orbit_candidates: list[ValidatorIndex] = []
         for index in get_attesting_candidates(state, next_epoch):
-            if index not in core_indices:
+            if index not in core_members:
                 orbit_candidates.append(index)
 
         orbit_indices = compute_orbit_indices(state, next_epoch, orbit_candidates)

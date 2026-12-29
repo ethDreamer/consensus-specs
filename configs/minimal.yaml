@@ -154,6 +154,10 @@ MAX_PER_EPOCH_ACTIVATION_CHURN_LIMIT_GLOAS: 128000000000
 # Izar
 # 7 * 2**10 (= 7,168) validators
 CORE_SIZE: 7168
+# Peak core size for the measurements cycle
+CORE_SIZE_MAX: 7168
+# Epochs per cycle (1 selects the standard fixed-size core)
+CORE_SIZE_CYCLE_EPOCHS: 1
 # 1 * 2**10 (= 1,024) validators
 ORBIT_SIZE: 1024
 

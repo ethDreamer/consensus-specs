@@ -300,7 +300,7 @@ def run_fork_test(post_spec, pre_state):
 
     # The core of the fork epoch is its largest candidates that are not
     # exiting, up to the cap, by effective balance, largest first, ties by the
-    # epoch's tie-break (see ``core_tie_rank``), and the next epoch keeps it.
+    # epoch's tie-break (see ``core_tie_rank``), with a fresh ranking in each measurement epoch.
     # The orbit of each epoch is drawn from the other candidates.
     def get_candidates(epoch):
         return [
@@ -309,20 +309,22 @@ def run_fork_test(post_spec, pre_state):
             if validator.activation_epoch <= epoch < validator.exit_epoch and not validator.slashed
         ]
 
-    core = sorted(
-        (
-            index
-            for index in get_candidates(fork_epoch)
-            if post_state.validators[index].exit_epoch == post_spec.FAR_FUTURE_EPOCH
-        ),
-        key=lambda index: (
-            -int(post_state.validators[index].effective_balance),
-            core_tie_rank(post_spec, post_state, fork_epoch, index),
-            index,
-        ),
-    )[: int(post_spec.config.CORE_SIZE)]
-    assert all(index in registrations for index in core)
     for epoch in (fork_epoch, fork_epoch + 1):
+        rank_epoch = fork_epoch if post_spec.config.CORE_SIZE_CYCLE_EPOCHS == 1 else epoch
+        candidates = [
+            index
+            for index in get_candidates(rank_epoch)
+            if post_state.validators[index].exit_epoch == post_spec.FAR_FUTURE_EPOCH
+        ]
+        core = sorted(
+            candidates,
+            key=lambda index: (
+                -int(post_state.validators[index].effective_balance),
+                core_tie_rank(post_spec, post_state, rank_epoch, index),
+                index,
+            ),
+        )[: post_spec.compute_core_size(rank_epoch)]
+        assert all(index in registrations for index in core)
         attesting_set = post_spec.get_attesting_set(post_state, epoch)
         assert [int(index) for index in attesting_set.core] == core
         others = {index for index in get_candidates(epoch) if index not in core}
