@@ -49,7 +49,7 @@ def test_pending_deposit_extra_gwei(spec, state):
     yield from run_epoch_processing(spec, state, pending_deposits=[deposit])
 
     # Check deposit balance is applied correctly
-    assert state.balances[index] == deposit.amount
+    assert state.balances[index] == deposit.get_amount()
     assert state.validators[index].effective_balance == spec.MIN_ACTIVATION_BALANCE
 
 
@@ -66,7 +66,7 @@ def test_multiple_pending_deposits_same_pubkey(spec, state):
     yield from run_epoch_processing(spec, state, pending_deposits=pending_deposits)
 
     # Check deposit balance is applied correctly
-    assert state.balances[index] == sum(d.amount for d in pending_deposits)
+    assert state.balances[index] == sum(d.get_amount() for d in pending_deposits)
     assert state.validators[index].effective_balance == spec.MIN_ACTIVATION_BALANCE
 
 
@@ -91,7 +91,7 @@ def test_multiple_pending_deposits_same_pubkey_different_signature(spec, state):
     yield from run_epoch_processing(spec, state, pending_deposits=pending_deposits)
 
     # Check that both deposits are accepted
-    assert state.balances[index] == deposit0.amount + deposit1.amount
+    assert state.balances[index] == deposit0.get_amount() + deposit1.get_amount()
     assert state.validators[index].effective_balance == spec.MIN_ACTIVATION_BALANCE
 
 
@@ -112,7 +112,7 @@ def test_multiple_pending_deposits_same_pubkey_compounding(spec, state):
     yield from run_epoch_processing(spec, state, pending_deposits=pending_deposits)
 
     # Check deposit balance is applied correctly
-    assert state.balances[index] == sum(d.amount for d in pending_deposits)
+    assert state.balances[index] == sum(d.get_amount() for d in pending_deposits)
     assert state.validators[index].effective_balance == state.balances[index]
 
 
@@ -135,8 +135,8 @@ def test_multiple_pending_deposits_same_pubkey_below_upward_threshold(spec, stat
     yield from run_epoch_processing(spec, state, pending_deposits=pending_deposits)
 
     # Check deposit balance is applied correctly
-    assert state.balances[index] == sum(d.amount for d in pending_deposits)
-    assert state.validators[index].effective_balance == deposit_0.amount
+    assert state.balances[index] == sum(d.get_amount() for d in pending_deposits)
+    assert state.validators[index].effective_balance == deposit_0.get_amount()
 
 
 @with_electra_and_later
@@ -163,7 +163,7 @@ def test_multiple_pending_deposits_same_pubkey_above_upward_threshold(spec, stat
 
     # Check deposit balance is applied correctly
     balance = state.balances[index]
-    assert balance == sum(d.amount for d in pending_deposits)
+    assert balance == sum(d.get_amount() for d in pending_deposits)
     assert (
         state.validators[index].effective_balance
         == balance - balance % spec.EFFECTIVE_BALANCE_INCREMENT

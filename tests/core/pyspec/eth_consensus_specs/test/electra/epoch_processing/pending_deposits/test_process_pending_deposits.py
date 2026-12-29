@@ -42,7 +42,9 @@ def run_process_pending_deposits(spec, state):
 
 
 def _ensure_enough_churn_to_process_deposits(spec, state):
-    state.deposit_balance_to_consume = sum(d.amount for d in get_pending_deposit_queue(spec, state))
+    state.deposit_balance_to_consume = sum(
+        d.get_amount() for d in get_pending_deposit_queue(spec, state)
+    )
 
 
 def _prepare_eth1_bridge_deprecation(spec, state, eth1_bridge_flags):
