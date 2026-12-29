@@ -210,7 +210,7 @@ def test_postponed_legacy_top_up_does_not_block_native_queue(spec, state):
     state.pending_deposits.append(legacy)
     state.pending_validator_requests.append(native)
     postponed = spec.PendingValidatorRequest(
-        selector=2,
+        selector=spec.PENDING_VALIDATOR_TOP_UP_SELECTOR,
         data=spec.PendingValidatorTopUp(
             pubkey=validator.pubkey, amount=legacy.amount, slot=spec.GENESIS_SLOT
         ),

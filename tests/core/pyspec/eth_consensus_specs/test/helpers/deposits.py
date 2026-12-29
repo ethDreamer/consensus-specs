@@ -348,7 +348,7 @@ def get_pending_deposit_queue(spec, state):
 def pending_validator_top_up(spec, validator, amount):
     if is_post_izar(spec):
         return spec.PendingValidatorRequest(
-            selector=2,
+            selector=spec.PENDING_VALIDATOR_TOP_UP_SELECTOR,
             data=spec.PendingValidatorTopUp(
                 pubkey=validator.pubkey, amount=amount, slot=spec.GENESIS_SLOT
             ),
@@ -397,7 +397,7 @@ def prepare_pending_deposit(
 
     if is_post_izar(spec):
         return spec.PendingValidatorRequest(
-            selector=1,
+            selector=spec.PENDING_VALIDATOR_DEPOSIT_SELECTOR,
             data=spec.PendingValidatorDeposit(
                 pubkey=bls_pubkey_to_xmss_pubkey.get(pubkey, pubkey),
                 vrf_root=get_vrf_root(validator_index),

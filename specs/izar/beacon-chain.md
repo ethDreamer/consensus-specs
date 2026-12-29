@@ -28,6 +28,7 @@
   - [VRF](#vrf)
   - [Deposits](#deposits)
   - [Execution-layer triggered requests](#execution-layer-triggered-requests)
+  - [Pending validator request selectors](#pending-validator-request-selectors)
   - [Legacy domains](#legacy-domains)
   - [Misc](#misc)
 - [Presets](#presets)
@@ -473,6 +474,15 @@ still sum to `WEIGHT_DENOMINATOR`.
 | `BUILDER_DEPOSIT_REQUEST_TYPE`        | `Bytes1("0x08")` |
 | `VALIDATOR_TOP_UP_REQUEST_TYPE`       | `Bytes1("0x09")` |
 | `BUILDER_TOP_UP_REQUEST_TYPE`         | `Bytes1("0x0a")` |
+
+### Pending validator request selectors
+
+*[New in Izar:EIP8394]*
+
+| Name                                 | Value      |
+| ------------------------------------ | ---------- |
+| `PENDING_VALIDATOR_DEPOSIT_SELECTOR` | `Uint8(1)` |
+| `PENDING_VALIDATOR_TOP_UP_SELECTOR`  | `Uint8(2)` |
 
 ### Legacy domains
 
@@ -1308,7 +1318,10 @@ The execution request type bytes and wire records are unchanged.
 
 ```python
 class PendingValidatorRequest(CompatibleUnion):
-    OPTIONS = {1: PendingValidatorDeposit, 2: PendingValidatorTopUp}
+    OPTIONS = {
+        int(PENDING_VALIDATOR_DEPOSIT_SELECTOR): PendingValidatorDeposit,
+        int(PENDING_VALIDATOR_TOP_UP_SELECTOR): PendingValidatorTopUp,
+    }
 
     data: PendingValidatorDeposit | PendingValidatorTopUp
 
@@ -2676,7 +2689,7 @@ def process_pending_deposits(state: BeaconState) -> None:
             # [Modified in Izar:EIP8394]
             deposits_to_postpone.append(
                 PendingValidatorRequest(
-                    selector=2,
+                    selector=PENDING_VALIDATOR_TOP_UP_SELECTOR,
                     data=PendingValidatorTopUp(
                         pubkey=pubkey, amount=deposit.amount, slot=deposit.slot
                     ),
@@ -2744,7 +2757,7 @@ def process_pending_deposits(state: BeaconState) -> None:
 -            deposits_to_postpone.append(deposit)
 +            deposits_to_postpone.append(
 +                PendingValidatorRequest(
-+                    selector=2,
++                    selector=PENDING_VALIDATOR_TOP_UP_SELECTOR,
 +                    data=PendingValidatorTopUp(
 +                        pubkey=pubkey, amount=deposit.amount, slot=deposit.slot
 +                    ),
@@ -3745,7 +3758,7 @@ def process_attestation(
 def process_validator_deposit_request(state: BeaconState, request: ValidatorDepositRequest) -> None:
     state.pending_validator_requests.append(
         PendingValidatorRequest(
-            selector=1,
+            selector=PENDING_VALIDATOR_DEPOSIT_SELECTOR,
             data=PendingValidatorDeposit(
                 pubkey=request.pubkey,
                 vrf_root=request.vrf_root,
@@ -3766,7 +3779,7 @@ def process_validator_deposit_request(state: BeaconState, request: ValidatorDepo
 def process_validator_top_up_request(state: BeaconState, request: ValidatorTopUpRequest) -> None:
     state.pending_validator_requests.append(
         PendingValidatorRequest(
-            selector=2,
+            selector=PENDING_VALIDATOR_TOP_UP_SELECTOR,
             data=PendingValidatorTopUp(
                 pubkey=request.pubkey, amount=request.amount, slot=state.slot
             ),

@@ -273,7 +273,7 @@ def test_repeat_deposit_to_new_legacy_validator_is_postponed(spec, state):
     assert len(state.pending_deposits) == 0
     assert list(state.pending_validator_requests) == [
         spec.PendingValidatorRequest(
-            selector=2,
+            selector=spec.PENDING_VALIDATOR_TOP_UP_SELECTOR,
             data=spec.PendingValidatorTopUp(
                 pubkey=state.validators[index].pubkey, amount=deposit.amount, slot=deposit.slot
             ),
@@ -380,7 +380,7 @@ def test_xmss_top_up_existing_validator(spec, state):
     pre_balance = state.balances[0]
     state.pending_validator_requests.append(
         spec.PendingValidatorRequest(
-            selector=2,
+            selector=spec.PENDING_VALIDATOR_TOP_UP_SELECTOR,
             data=spec.PendingValidatorTopUp(
                 pubkey=validator.pubkey, amount=amount, slot=spec.GENESIS_SLOT
             ),
@@ -401,7 +401,7 @@ def test_xmss_top_up_unknown_key_ignored(spec, state):
     """An unknown top-up creates no validator and cannot block a valid deposit."""
     index = len(state.validators)
     unknown = spec.PendingValidatorRequest(
-        selector=2,
+        selector=spec.PENDING_VALIDATOR_TOP_UP_SELECTOR,
         data=spec.PendingValidatorTopUp(
             pubkey=prepare_xmss_deposit(spec, index, 32).data.pubkey,
             amount=spec.get_activation_churn_limit(state) + spec.Gwei(1),
@@ -430,7 +430,7 @@ def test_xmss_top_up_follows_deposit_in_queue(spec, state):
     index = len(state.validators)
     deposit = prepare_xmss_deposit(spec, index, 32)
     top_up = spec.PendingValidatorRequest(
-        selector=2,
+        selector=spec.PENDING_VALIDATOR_TOP_UP_SELECTOR,
         data=spec.PendingValidatorTopUp(
             pubkey=deposit.data.pubkey,
             amount=spec.EFFECTIVE_BALANCE_INCREMENT,
@@ -531,7 +531,7 @@ def test_native_deposit_sees_validator_created_by_legacy_queue(spec, state):
     index = len(state.validators)
     legacy = legacy_deposit(spec, index, spec.MIN_DEPOSIT_AMOUNT)
     native = spec.PendingValidatorRequest(
-        selector=1,
+        selector=spec.PENDING_VALIDATOR_DEPOSIT_SELECTOR,
         data=spec.PendingValidatorDeposit(
             pubkey=spec.compute_deposit_pubkey(legacy.pubkey, legacy.withdrawal_credentials),
             execution_address=b"\x77" * 20,

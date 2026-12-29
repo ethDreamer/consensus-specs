@@ -142,7 +142,7 @@ def set_previous_participation(spec, state, participants):
 def prepare_xmss_deposit(spec, key_index, eth):
     """Build a native Izar pending deposit for the given test key."""
     return spec.PendingValidatorRequest(
-        selector=1,
+        selector=spec.PENDING_VALIDATOR_DEPOSIT_SELECTOR,
         data=spec.PendingValidatorDeposit(
             pubkey=xmss_pubkeys[key_index],
             vrf_root=get_vrf_root(key_index),
