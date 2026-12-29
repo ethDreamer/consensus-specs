@@ -6,7 +6,6 @@ from eth_consensus_specs.test.context import (
 )
 from eth_consensus_specs.test.helpers.constants import GLOAS, HEZE, IZAR
 from eth_consensus_specs.test.helpers.deposits import (
-    pending_validator_request,
     prepare_pending_deposit,
 )
 from eth_consensus_specs.test.helpers.epoch_processing import (
@@ -273,12 +272,11 @@ def test_repeat_deposit_to_new_legacy_validator_is_postponed(spec, state):
     assert state.validators[index].exit_epoch == spec.get_current_epoch(state)
     assert len(state.pending_deposits) == 0
     assert list(state.pending_validator_requests) == [
-        pending_validator_request(
-            spec,
-            spec.PendingValidatorTopUp(
-                pubkey=state.validators[index].pubkey, amount=deposit.amount
+        spec.PendingValidatorRequest(
+            selector=2,
+            data=spec.PendingValidatorTopUp(
+                pubkey=state.validators[index].pubkey, amount=deposit.amount, slot=deposit.slot
             ),
-            deposit.slot,
         )
     ]
 
@@ -381,8 +379,11 @@ def test_xmss_top_up_existing_validator(spec, state):
     amount = spec.EFFECTIVE_BALANCE_INCREMENT
     pre_balance = state.balances[0]
     state.pending_validator_requests.append(
-        pending_validator_request(
-            spec, spec.PendingValidatorTopUp(pubkey=validator.pubkey, amount=amount)
+        spec.PendingValidatorRequest(
+            selector=2,
+            data=spec.PendingValidatorTopUp(
+                pubkey=validator.pubkey, amount=amount, slot=spec.GENESIS_SLOT
+            ),
         )
     )
 
@@ -399,11 +400,12 @@ def test_xmss_top_up_existing_validator(spec, state):
 def test_xmss_top_up_unknown_key_ignored(spec, state):
     """An unknown top-up creates no validator and cannot block a valid deposit."""
     index = len(state.validators)
-    unknown = pending_validator_request(
-        spec,
-        spec.PendingValidatorTopUp(
+    unknown = spec.PendingValidatorRequest(
+        selector=2,
+        data=spec.PendingValidatorTopUp(
             pubkey=prepare_xmss_deposit(spec, index, 32).data.pubkey,
             amount=spec.get_activation_churn_limit(state) + spec.Gwei(1),
+            slot=spec.GENESIS_SLOT,
         ),
     )
     deposit = prepare_xmss_deposit(spec, index + 1, 32)
@@ -427,10 +429,12 @@ def test_xmss_top_up_follows_deposit_in_queue(spec, state):
     """
     index = len(state.validators)
     deposit = prepare_xmss_deposit(spec, index, 32)
-    top_up = pending_validator_request(
-        spec,
-        spec.PendingValidatorTopUp(
-            pubkey=deposit.data.pubkey, amount=spec.EFFECTIVE_BALANCE_INCREMENT
+    top_up = spec.PendingValidatorRequest(
+        selector=2,
+        data=spec.PendingValidatorTopUp(
+            pubkey=deposit.data.pubkey,
+            amount=spec.EFFECTIVE_BALANCE_INCREMENT,
+            slot=spec.GENESIS_SLOT,
         ),
     )
     state.pending_validator_requests.append(deposit)
@@ -526,12 +530,13 @@ def test_unfinalized_legacy_head_stops_both_queues(spec, state):
 def test_native_deposit_sees_validator_created_by_legacy_queue(spec, state):
     index = len(state.validators)
     legacy = legacy_deposit(spec, index, spec.MIN_DEPOSIT_AMOUNT)
-    native = pending_validator_request(
-        spec,
-        spec.PendingValidatorDeposit(
+    native = spec.PendingValidatorRequest(
+        selector=1,
+        data=spec.PendingValidatorDeposit(
             pubkey=spec.compute_deposit_pubkey(legacy.pubkey, legacy.withdrawal_credentials),
             execution_address=b"\x77" * 20,
             amount=spec.MIN_DEPOSIT_AMOUNT,
+            slot=spec.GENESIS_SLOT,
         ),
     )
     state.pending_deposits.append(legacy)

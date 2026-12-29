@@ -347,8 +347,11 @@ def get_pending_deposit_queue(spec, state):
 
 def pending_validator_top_up(spec, validator, amount):
     if is_post_izar(spec):
-        return pending_validator_request(
-            spec, spec.PendingValidatorTopUp(pubkey=validator.pubkey, amount=amount)
+        return spec.PendingValidatorRequest(
+            selector=2,
+            data=spec.PendingValidatorTopUp(
+                pubkey=validator.pubkey, amount=amount, slot=spec.GENESIS_SLOT
+            ),
         )
     return spec.PendingDeposit(
         pubkey=validator.pubkey,
@@ -357,14 +360,6 @@ def pending_validator_top_up(spec, validator, amount):
         signature=get_placeholder_deposit_signature(spec),
         slot=spec.GENESIS_SLOT,
     )
-
-
-def pending_validator_request(spec, request, slot=None):
-    if slot is None:
-        slot = spec.GENESIS_SLOT
-    selector = 1 if isinstance(request, spec.PendingValidatorDeposit) else 2
-    request.slot = slot
-    return spec.PendingValidatorRequest(selector=selector, data=request)
 
 
 def prepare_pending_deposit(
@@ -401,17 +396,17 @@ def prepare_pending_deposit(
         slot = spec.GENESIS_SLOT
 
     if is_post_izar(spec):
-        return pending_validator_request(
-            spec,
-            spec.PendingValidatorDeposit(
+        return spec.PendingValidatorRequest(
+            selector=1,
+            data=spec.PendingValidatorDeposit(
                 pubkey=bls_pubkey_to_xmss_pubkey.get(pubkey, pubkey),
                 vrf_root=get_vrf_root(validator_index),
                 execution_address=withdrawal_credentials[12:],
                 max_effective_balance=int.from_bytes(withdrawal_credentials[1:3], "little")
                 * spec.EFFECTIVE_BALANCE_INCREMENT,
                 amount=amount,
+                slot=slot,
             ),
-            slot,
         )
 
     deposit_data = build_deposit_data(

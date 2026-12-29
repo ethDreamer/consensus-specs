@@ -5,7 +5,6 @@ from eth_consensus_specs.test.context import (
     with_izar_and_later,
 )
 from eth_consensus_specs.test.helpers.constants import IZAR
-from eth_consensus_specs.test.helpers.deposits import pending_validator_request
 from eth_consensus_specs.test.helpers.izar.attesting_set import (
     CHURN,
     fixed_churn,
@@ -210,8 +209,11 @@ def test_postponed_legacy_top_up_does_not_block_native_queue(spec, state):
     native = prepare_xmss_deposit(spec, index, 1)
     state.pending_deposits.append(legacy)
     state.pending_validator_requests.append(native)
-    postponed = pending_validator_request(
-        spec, spec.PendingValidatorTopUp(pubkey=validator.pubkey, amount=legacy.amount)
+    postponed = spec.PendingValidatorRequest(
+        selector=2,
+        data=spec.PendingValidatorTopUp(
+            pubkey=validator.pubkey, amount=legacy.amount, slot=spec.GENESIS_SLOT
+        ),
     )
 
     yield "pre", state
