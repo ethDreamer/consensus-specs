@@ -93,6 +93,8 @@
     - [New `has_valid_signature_counts`](#new-has_valid_signature_counts)
     - [New `get_attester_base_reward`](#new-get_attester_base_reward)
   - [Beacon state mutators](#beacon-state-mutators)
+    - [New `compute_core_size`](#new-compute_core_size)
+    - [New `compute_ranked_core`](#new-compute_ranked_core)
     - [New `compute_core_indices_and_update_churn`](#new-compute_core_indices_and_update_churn)
     - [New `compute_orbit_indices`](#new-compute_orbit_indices)
 - [Beacon chain state transition function](#beacon-chain-state-transition-function)
@@ -416,9 +418,10 @@ still sum to `WEIGHT_DENOMINATOR`.
 | Name                   | Value                      |
 | ---------------------- | -------------------------- |
 | `ATTESTING_SET_EPOCHS` | `Uint64(3)`                |
-| `ATTESTING_SET_LIMIT`  | `Uint64(2**14)` (= 16,384) |
+| `ATTESTING_SET_LIMIT`  | `Uint64(2**15)` (= 32,768) |
 
-*Note*: `CORE_SIZE + ORBIT_SIZE` must not exceed `ATTESTING_SET_LIMIT`.
+*Note*: The largest scheduled core and the orbit together must fit within
+`ATTESTING_SET_LIMIT`.
 
 ### Gwei values
 
@@ -432,25 +435,23 @@ still sum to `WEIGHT_DENOMINATOR`.
 
 *[New in Izar:EIP8558]*
 
-| Name                                         | Value                     |
-| -------------------------------------------- | ------------------------- |
-| `MAX_ATTESTATIONS_IZAR`                      | `Uint64(2**4)` (= 16)     |
-| `MAX_ATTESTATION_SIGNATURES_PER_BLOCK`       | `Uint64(2**10)` (= 1,024) |
-| `MAX_ATTESTER_SLASHING_SIGNATURES_PER_BLOCK` | `Uint64(2**7)` (= 128)    |
-| `MAX_ORBIT_ATTESTATION_SIGNATURES_PER_BLOCK` | `Uint64(2**7)` (= 128)    |
-| `MAX_ATTESTER_SLASHINGS_IZAR`                | `Uint64(2**6)` (= 64)     |
+| Name                                         | Value                    |
+| -------------------------------------------- | ------------------------ |
+| `MAX_ATTESTATIONS_IZAR`                      | `Uint64(2**4)` (= 16)    |
+| `MAX_ATTESTATION_SIGNATURES_PER_BLOCK`       | `Uint64(1600)` (= 1,600) |
+| `MAX_ATTESTER_SLASHING_SIGNATURES_PER_BLOCK` | `Uint64(2**7)` (= 128)   |
+| `MAX_ORBIT_ATTESTATION_SIGNATURES_PER_BLOCK` | `Uint64(2**7)` (= 128)   |
+| `MAX_ATTESTER_SLASHINGS_IZAR`                | `Uint64(2**6)` (= 64)    |
 
 *Note*: `MAX_ATTESTATION_SIGNATURES_PER_BLOCK` counts the signatures of
 attestations and attester slashings, and attester slashings take at most
-`MAX_ATTESTER_SLASHING_SIGNATURES_PER_BLOCK` of them. It must be at least
-`2 * (CORE_SIZE + ORBIT_SIZE) // SLOTS_PER_EPOCH` more than that, so that a
-block can include two slots of attestations beside its attester slashings.
+`MAX_ATTESTER_SLASHING_SIGNATURES_PER_BLOCK` of them. The measurements preset
+fits two slots of attestations at peak core size plus the full slashing
+allowance.
 
 *Note*: `MAX_ORBIT_ATTESTATION_SIGNATURES_PER_BLOCK` bounds the signatures of
 orbit validators in the attestations of a block, so that after missed slots the
-rest is left to the core, whose votes count toward justification. It is the same
-multiple of the orbit's signatures in a slot, `ORBIT_SIZE // SLOTS_PER_EPOCH`,
-as `MAX_ATTESTATION_SIGNATURES_PER_BLOCK` is of all signatures in a slot.
+rest is left to the core, whose votes count toward justification.
 
 *Note*: `MAX_ATTESTER_SLASHINGS_IZAR` was raised to allow a block to fill
 `MAX_ATTESTER_SLASHING_SIGNATURES_PER_BLOCK` with attester slashings of one
@@ -470,10 +471,26 @@ validator each, which carry two signatures.
 
 *[New in Izar:EIP8558]*
 
-| Name         | Value                         |
-| ------------ | ----------------------------- |
-| `CORE_SIZE`  | `Uint64(7 * 2**10)` (= 7,168) |
-| `ORBIT_SIZE` | `Uint64(1 * 2**10)` (= 1,024) |
+| Name                     | Value                           |
+| ------------------------ | ------------------------------- |
+| `CORE_SIZE`              | `Uint64(2**12)` (= 4,096)       |
+| `ORBIT_SIZE`             | `Uint64(1 * 2**10)` (= 1,024)   |
+| `CORE_SIZE_MAX`          | `Uint64(19 * 2**10)` (= 19,456) |
+| `CORE_SIZE_CYCLE_EPOCHS` | `Uint64(16)`                    |
+| `CORE_SIZE_HOLD_EPOCHS`  | `Uint64(2)`                     |
+
+The measurements config schedules 160 to 640 total attesters per slot in steps
+of 32. Starting at epoch zero, each of the `CORE_SIZE_CYCLE_EPOCHS` size levels
+lasts `CORE_SIZE_HOLD_EPOCHS` epochs. The first epoch of a level selects the
+highest-ranked eligible validators without a churn budget. The remaining epochs
+copy that core membership exactly. Every epoch draws its own orbit from the
+eligible candidates outside its core. With the defaults, epochs 0 and 1 share
+the first core, epochs 30 and 31 share the peak core, and epoch 32 restarts the
+cycle.
+
+A single size level uses the standard fixed-size core and churn rules. For a
+sweep, both core sizes must be multiples of `SLOTS_PER_EPOCH` and
+`CORE_SIZE_MAX` must be at least `CORE_SIZE`.
 
 ## Containers
 
@@ -2081,6 +2098,46 @@ def get_attester_base_reward(state: BeaconState, index: ValidatorIndex, epoch: E
 
 ### Beacon state mutators
 
+#### New `compute_core_size`
+
+*[New in Izar:EIP8558]*
+
+```python
+def compute_core_size(epoch: Epoch) -> Uint64:
+    """
+    Return the target core size for the attesting set of ``epoch``.
+    """
+    assert CORE_SIZE_CYCLE_EPOCHS >= 1
+    assert CORE_SIZE_HOLD_EPOCHS >= 1
+    if CORE_SIZE_CYCLE_EPOCHS == 1:
+        return CORE_SIZE
+
+    assert CORE_SIZE <= CORE_SIZE_MAX
+    assert CORE_SIZE % SLOTS_PER_EPOCH == CORE_SIZE_MAX % SLOTS_PER_EPOCH == 0
+    phase = (epoch // CORE_SIZE_HOLD_EPOCHS) % CORE_SIZE_CYCLE_EPOCHS
+    span_per_slot = (CORE_SIZE_MAX - CORE_SIZE) // SLOTS_PER_EPOCH
+    extra_per_slot = int(span_per_slot) * int(phase) // int(CORE_SIZE_CYCLE_EPOCHS - 1)
+    return Uint64(CORE_SIZE + extra_per_slot * SLOTS_PER_EPOCH)
+```
+
+#### New `compute_ranked_core`
+
+*[New in Izar:EIP8558]*
+
+```python
+def compute_ranked_core(state: BeaconState, epoch: Epoch) -> Sequence[ValidatorIndex]:
+    """
+    Select the highest-ranked eligible validators for the core of ``epoch``.
+    """
+    candidates = [
+        index
+        for index in get_attesting_candidates(state, epoch)
+        if state.validators[index].exit_epoch == FAR_FUTURE_EPOCH
+    ]
+    ranked = sorted(candidates, key=lambda index: get_core_rank(state, epoch, index))
+    return sorted(ranked[: compute_core_size(epoch)])
+```
+
 #### New `compute_core_indices_and_update_churn`
 
 *[New in Izar:EIP8558]*
@@ -2147,9 +2204,8 @@ def compute_orbit_indices(
     orbit_candidates: Sequence[ValidatorIndex],
 ) -> Sequence[ValidatorIndex]:
     """
-    Return ``ORBIT_SIZE`` validators of ``orbit_candidates``, the candidates
-    outside the core, drawn uniformly without replacement, in the order of
-    their indices.
+    Draw up to ``ORBIT_SIZE`` candidates outside the core,
+    uniformly without replacement, and return them in validator index order.
     """
     seed = get_seed(state, epoch, DOMAIN_ORBIT)
     total = Uint64(len(orbit_candidates))
@@ -2308,7 +2364,12 @@ def process_attesting_set_update(state: BeaconState) -> None:
     Fix the attesting set of the epoch after next.
     """
     epoch = Epoch(get_current_epoch(state) + MIN_SEED_LOOKAHEAD + 1)
-    core = compute_core_indices_and_update_churn(state, epoch)
+    if CORE_SIZE_CYCLE_EPOCHS == 1:
+        core = compute_core_indices_and_update_churn(state, epoch)
+    elif epoch % CORE_SIZE_HOLD_EPOCHS == 0:
+        core = compute_ranked_core(state, epoch)
+    else:
+        core = list(get_attesting_set(state, Epoch(epoch - 1)).core)
     core_indices = set(core)
     orbit_candidates = [
         index for index in get_attesting_candidates(state, epoch) if index not in core_indices
