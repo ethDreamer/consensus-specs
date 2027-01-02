@@ -16,28 +16,25 @@ contract RecoveryFactory is IRecoveryConfiguration {
         verifier = verifier_;
     }
 
-    event ClaimDeployed(uint64 indexed validatorIndex, bytes32 indexed withdrawalCredentials, address claim);
+    event ClaimDeployed(bytes32 indexed withdrawalCredentials, address claim);
 
-    function getClaimAddress(uint64 validatorIndex, bytes32 withdrawalCredentials) public view returns (address) {
+    /// @notice All validators with this credential share the same account.
+    function getClaimAddress(bytes32 withdrawalCredentials) public view returns (address) {
         if (withdrawalCredentials[0] != 0x00) revert RecoveryClaim.InvalidCredentialPrefix();
 
-        bytes32 initCodeHash = keccak256(
-            bytes.concat(type(RecoveryClaim).creationCode, abi.encode(validatorIndex, withdrawalCredentials))
-        );
+        bytes32 initCodeHash =
+            keccak256(bytes.concat(type(RecoveryClaim).creationCode, abi.encode(withdrawalCredentials)));
         bytes32 digest = keccak256(abi.encodePacked(hex"ff", address(this), bytes32(0), initCodeHash));
         return address(uint160(uint256(digest)));
     }
 
-    function deployClaimContract(uint64 validatorIndex, bytes32 withdrawalCredentials)
-        external
-        returns (address claim)
-    {
-        claim = getClaimAddress(validatorIndex, withdrawalCredentials);
+    function deployClaimContract(bytes32 withdrawalCredentials) external returns (address claim) {
+        claim = getClaimAddress(withdrawalCredentials);
         if (claim.code.length != 0) return claim;
 
         // A prefunded address can still receive code through CREATE2.
-        RecoveryClaim deployed = new RecoveryClaim{salt: bytes32(0)}(validatorIndex, withdrawalCredentials);
+        RecoveryClaim deployed = new RecoveryClaim{salt: bytes32(0)}(withdrawalCredentials);
         assert(address(deployed) == claim);
-        emit ClaimDeployed(validatorIndex, withdrawalCredentials, claim);
+        emit ClaimDeployed(withdrawalCredentials, claim);
     }
 }

@@ -7,6 +7,7 @@ from eth_consensus_specs.test.helpers.constants import IZAR, YEETBLS
 from eth_consensus_specs.test.helpers.specs import spec_targets
 
 CREDENTIAL = b"\x00" + b"\xab" * 31
+OTHER_CREDENTIAL = CREDENTIAL[:-1] + b"\xaa"
 
 
 @pytest.fixture
@@ -21,11 +22,14 @@ def fork(monkeypatch):
 
 def test_address_vector(fork):
     _, post = fork
-    address = post.compute_legacy_claim_address(12345, CREDENTIAL)
-    assert address == bytes.fromhex("b5523f02bdf2afbfe0455973c70947ddcb7a2d99")
-    assert address != post.compute_legacy_claim_address(12346, CREDENTIAL)
+    assert post.keccak256(post.RECOVERY_CLAIM_CREATION_CODE + CREDENTIAL) == bytes.fromhex(
+        "2c7a62ecaa330c38d1a63cb850f8ef5eeeeda9b233f8e7bbf96e7d48a6d8a312"
+    )
+    address = post.compute_legacy_claim_address(CREDENTIAL)
+    assert address == bytes.fromhex("fb7715d8d52cd652d66238339af3081925ce1b46")
+    assert address != post.compute_legacy_claim_address(OTHER_CREDENTIAL)
     with pytest.raises(AssertionError):
-        post.compute_legacy_claim_address(12345, b"\x01" + CREDENTIAL[1:])
+        post.compute_legacy_claim_address(b"\x01" + CREDENTIAL[1:])
 
 
 def test_missing_deployment(fork, monkeypatch):
@@ -90,7 +94,7 @@ def test_only_unclaimed_snapshot_entries_migrate(fork):
     for index in (2, 3, 4):
         expected = pre.validators[index].copy()
         expected.version = post.ETH1_VALIDATOR_VERSION
-        expected.execution_address = post.compute_legacy_claim_address(index, CREDENTIAL)
+        expected.execution_address = post.compute_legacy_claim_address(CREDENTIAL)
         assert state.validators[index] == expected
 
     # Only the ordinary sweep pays. A slashed validator still waits.
@@ -101,4 +105,39 @@ def test_only_unclaimed_snapshot_entries_migrate(fork):
     state.slot = post.SLOTS_PER_EPOCH * 5
     payments, _, _ = post.get_validators_sweep_withdrawals(state, 9, [])
     assert [w.validator_index for w in payments] == [1, 2, 3]
+    assert payments[1].address == payments[2].address
     assert pre.hash_tree_root() == original_root
+
+
+def test_shared_credentials_keep_independent_sweep_entries(fork):
+    izar, post = fork
+    pre = izar.BeaconState(slot=izar.SLOTS_PER_EPOCH)
+    amounts = [30_000_000_000, 31_000_000_000, 32_000_000_000]
+    for index, credential in enumerate([CREDENTIAL, OTHER_CREDENTIAL, CREDENTIAL]):
+        pre.validators.append(
+            izar.Validator(
+                version=izar.BLS_VALIDATOR_VERSION,
+                max_effective_balance=izar.MIN_ACTIVATION_BALANCE,
+                effective_balance=izar.MIN_ACTIVATION_BALANCE,
+                withdrawable_epoch=0,
+            )
+        )
+        pre.balances.append(amounts[index])
+        pre.legacy_withdrawal_credentials.append(
+            izar.LegacyWithdrawalCredential(
+                validator_index=index, withdrawal_credentials=credential
+            )
+        )
+
+    state = post.upgrade_to_yeetbls(pre)
+    post.process_withdrawals(state)
+    payments = state.payload_expected_withdrawals
+    shared = post.compute_legacy_claim_address(CREDENTIAL)
+    other = post.compute_legacy_claim_address(OTHER_CREDENTIAL)
+    assert shared != other
+    assert [w.address for w in payments] == [shared, other, shared]
+    assert [w.validator_index for w in payments] == [0, 1, 2]
+    assert [w.index for w in payments] == [0, 1, 2]
+    assert [w.amount for w in payments] == amounts
+    assert list(state.balances) == [0, 0, 0]
+    assert state.next_withdrawal_index == 3

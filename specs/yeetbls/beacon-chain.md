@@ -16,10 +16,11 @@
 ## Introduction
 
 YeetBLS inherits [Izar](../izar/beacon-chain.md). After the
-[one-time upgrade](fork.md), the withdrawal sweep sends funds to each remaining
-legacy validator's claim address under the existing withdrawal eligibility and
-payload limits. A withdrawal key holder authorizes payment on the execution
-layer. The consensus layer no longer processes BLS withdrawal address changes.
+[one-time upgrade](fork.md), the withdrawal sweep still processes each validator
+under the existing eligibility rules and payload limits. Validators migrated
+with the same withdrawal credential share one claim address. The withdrawal key
+holder authorizes payment once per credential on the execution layer. The
+consensus layer no longer processes BLS withdrawal address changes.
 
 ## Containers
 

@@ -22,8 +22,9 @@ An address change included in the canonical chain before the upgrade keeps its
 destination, even if the funds have yet to be swept. A signature or gossip
 message alone does not assign a destination.
 
-For each remaining eligible credential, the [upgrade](fork.md) assigns the
-address derived from the validator index and withdrawal credential. The
-withdrawal sweep can credit this address before the claim contract is deployed.
-The withdrawal key holder then uses the [recovery contract](recovery.md) on the
-execution layer. No further consensus-layer operation is required.
+The [upgrade](fork.md) assigns the same claim address to all remaining
+validators with the same withdrawal credential. The withdrawal sweep can credit
+this address before the claim contract is deployed. The withdrawal key holder
+authorizes one permanent destination for all these validators through the
+[recovery contract](recovery.md). Choose an address that can receive ETH now and
+in the future. No further consensus-layer operation is required.

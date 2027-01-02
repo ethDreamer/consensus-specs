@@ -3,11 +3,10 @@ pragma solidity ^0.8.24;
 
 import {IRecoveryConfiguration, IWithdrawalVerifier} from "./WithdrawalVerifier.sol";
 
-/// @notice One legacy validator's payout account. The withdrawal sweep can credit
+/// @notice One payout account per legacy withdrawal credential. The withdrawal sweep can credit
 /// this address before or after deployment, without executing any contract code.
 contract RecoveryClaim {
     IWithdrawalVerifier public immutable verifier;
-    uint64 public immutable validatorIndex;
     bytes32 public immutable withdrawalCredentials;
     address payable public boundDestination;
     bool private paying;
@@ -23,18 +22,17 @@ contract RecoveryClaim {
     event DestinationBound(address indexed destination);
     event Paid(address indexed destination, uint256 amount);
 
-    constructor(uint64 index, bytes32 credentials) {
+    constructor(bytes32 credentials) {
         if (credentials[0] != 0x00) revert InvalidCredentialPrefix();
         verifier = IRecoveryConfiguration(msg.sender).verifier();
-        validatorIndex = index;
         withdrawalCredentials = credentials;
     }
 
-    /// @notice Anyone may relay a proof, including before the first withdrawal.
+    /// @notice One proof binds the payout for every validator sharing this credential.
     function claim(address payable destination, bytes calldata proof) external {
         if (boundDestination != address(0)) revert DestinationAlreadyBound();
         if (destination == address(0) || destination == address(this)) revert InvalidDestination();
-        if (!verifier.verifyWithdrawal(validatorIndex, withdrawalCredentials, destination, proof)) {
+        if (!verifier.verifyWithdrawal(withdrawalCredentials, destination, proof)) {
             revert InvalidAuthorization();
         }
 

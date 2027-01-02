@@ -40,10 +40,10 @@ address. Only snapshot entries that still satisfy Izar's version and unset
 address checks are eligible. In particular, an unset address alone does not
 establish ownership by a BLS withdrawal key.
 
-The snapshot is sparse. Derive each address using the validator index stored in
-the entry. Assign a destination even if the balance is currently zero or
-withdrawal is still delayed. A later eligible withdrawal uses the same
-destination.
+The snapshot is sparse. Use the index in each entry to locate the validator.
+Derive the address from the credential alone. Eligible validators sharing a
+credential receive the same address, even if a balance is currently zero or a
+withdrawal is delayed. The sweep continues to process each validator separately.
 
 ```python
 def migrate_legacy_withdrawals(pre: izar.BeaconState, post: BeaconState) -> None:
@@ -55,7 +55,7 @@ def migrate_legacy_withdrawals(pre: izar.BeaconState, post: BeaconState) -> None
         ):
             continue
 
-        address = compute_legacy_claim_address(entry.validator_index, entry.withdrawal_credentials)
+        address = compute_legacy_claim_address(entry.withdrawal_credentials)
         assert address != ExecutionAddress()
         validator.execution_address = address
         validator.version = ETH1_VALIDATOR_VERSION

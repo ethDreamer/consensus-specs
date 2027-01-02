@@ -5,22 +5,24 @@
 remaining BLS withdrawal claims to the execution layer. Keep the ordinary
 withdrawal sweep and retire the consensus-layer address change.
 
-## One validator, one address
+## One withdrawal credential, one claim
 
-Suppose validator 12345 still has a `0x00` withdrawal credential at the fork.
+Suppose validators 12345 and 67890 still share a `0x00` withdrawal credential at
+the fork.
 
-1. **At the fork**, derive a CREATE2 address from the validator index and
-   credential. Set that address on the validator. Its balance, exit epoch and
-   withdrawal schedule stay the same.
-2. **When eligible**, the ordinary sweep sends ETH to that address. The address
-   can hold ETH before any code exists there.
-3. **Whenever the owner is ready**, anyone can deploy the claim contract at that
-   address and relay the owner's proof. The proof binds the destination. Later
-   credits can be forwarded there by anyone.
+1. **At the fork**, derive one CREATE2 address from the credential and set it on
+   both validators. Each keeps its own balance, exit epoch and withdrawal
+   schedule.
+2. **When each validator is eligible**, the ordinary sweep sends its ETH to the
+   shared address. The address can hold ETH before any code exists there.
+3. **Whenever the owner is ready**, anyone can deploy the claim contract and
+   relay one proof authorizing a permanent destination for both validators. The
+   contract pays out its entire balance. If the second withdrawal arrives later,
+   anyone can call `sweep()` to forward it to the same destination.
 
 ```solidity
-address predicted = factory.getClaimAddress(12345, credentials);
-address account = factory.deployClaimContract(12345, credentials);
+address predicted = factory.getClaimAddress(credentials);
+address account = factory.deployClaimContract(credentials);
 assert(account == predicted);
 RecoveryClaim(account).claim(destination, proof);
 ```

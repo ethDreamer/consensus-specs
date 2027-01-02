@@ -5,8 +5,8 @@ of a separately deployed factory. The deployment and creation code are TBD.
 
 ## Overview
 
-A single factory deploys one claim contract per validator on demand. The
-[upgrade](fork.md) computes each destination locally. An
+A single factory deploys one claim contract per withdrawal credential on demand.
+The [upgrade](fork.md) computes each destination locally. An
 [EIP-4895](https://eips.ethereum.org/EIPS/eip-4895) withdrawal credits the
 destination without a callback. The account may already hold ETH when the
 factory deploys the contract there. A positive balance alone does not prevent
@@ -39,21 +39,16 @@ def assert_recovery_config() -> None:
 ### New `compute_legacy_claim_address`
 
 Use [CREATE2](https://eips.ethereum.org/EIPS/eip-1014) with a zero salt. The
-constructor takes `(uint64 validatorIndex, bytes32 withdrawalCredentials)`.
-Solidity ABI encoding left-pads the unsigned index to 32 bytes in big-endian
-order. Append the full 32-byte credential, including its zero prefix. There is
-no selector, SSZ serialization or length prefix. Use Ethereum Keccak-256 for
-both hashes. The claim's runtime bytecode hash cannot replace the init code
-hash.
+constructor takes a single `bytes32 withdrawalCredentials` argument. Append
+`abi.encode(withdrawalCredentials)` to the creation code. The encoded argument
+is exactly 32 bytes, including the zero prefix. The validator index plays no
+part in the address. Use Ethereum Keccak-256 for both hashes.
 
 ```python
-def compute_legacy_claim_address(
-    validator_index: ValidatorIndex, withdrawal_credentials: Bytes32
-) -> ExecutionAddress:
+def compute_legacy_claim_address(withdrawal_credentials: Bytes32) -> ExecutionAddress:
     assert_recovery_config()
     assert withdrawal_credentials[:1] == BLS_WITHDRAWAL_PREFIX
-    args = int(validator_index).to_bytes(32, "big") + bytes(withdrawal_credentials)
-    init_code_hash = keccak256(RECOVERY_CLAIM_CREATION_CODE + args)
+    init_code_hash = keccak256(RECOVERY_CLAIM_CREATION_CODE + bytes(withdrawal_credentials))
     preimage = b"\xff" + bytes(RECOVERY_FACTORY_ADDRESS) + bytes(32) + bytes(init_code_hash)
     return ExecutionAddress(keccak256(preimage)[12:])
 ```
@@ -66,44 +61,45 @@ reads that verifier from the factory during construction. Neither the deployer
 of an individual claim nor a relayer chooses the verifier.
 
 ```solidity
-address account = factory.deployClaimContract(validatorIndex, withdrawalCredentials);
+address account = factory.deployClaimContract(withdrawalCredentials);
 RecoveryClaim(account).claim(destination, proof);
 ```
 
-The [claim contract](contracts/RecoveryClaim.sol) supplies the stored index and
-credential to the verifier along with the requested destination and opaque
-proof. The verifier MUST authenticate all three values on the intended network.
-It MUST reject invalid proofs. The proof format is deliberately open.
-
-For example, a BLS verifier could check the withdrawal key against the
-credential and verify the original signed
-[Izar address change](../izar/beacon-chain.md#new-is_valid_bls_to_execution_change).
-Another verifier could prove authority without revealing the public key. These
-choices have different trust assumptions. A BLS verifier retains the risk of a
-forged authorization. The draft includes only a test verifier.
+The [claim contract](contracts/RecoveryClaim.sol) supplies the stored
+credential, requested destination and opaque proof to the verifier. The verifier
+MUST verify that the owner authorized that destination for **all withdrawals
+under this credential**. The proof MUST bind the authorization to the intended
+network and recovery deployment. An
+[Izar address change](../izar/beacon-chain.md#new-is_valid_bls_to_execution_change)
+authorizes a single validator and MUST NOT suffice for this purpose. The proof
+format remains open. The draft includes only a test verifier.
 
 The first accepted proof permanently binds a nonzero destination distinct from
-the claim contract. The contract forwards its entire balance. A failed transfer
-reverts the binding. Anyone can call `sweep()` to forward later credits to the
-same destination, even if the proof preceded the withdrawal.
+the claim contract. The contract forwards its entire balance. If this initial
+transfer fails, the claim reverts and the destination remains unset. Anyone can
+call `sweep()` to forward later credits to the same destination, even if the
+proof preceded the withdrawal. The destination must continue to accept ETH via a
+call with empty calldata. If it later refuses payment, subsequent credits remain
+in the claim contract until it accepts them.
 
 ## Deployment checks
 
-Before activation, compare every outstanding derived address with the factory's
-answer. Check for collisions, reserved addresses, nonzero nonces and unexpected
-code. An already deployed instance must match the intended immutable claim. Test
-deployment both before and after funding, repeat delivery, rejected proofs, and
-transfers to contracts. Verify the worst-case fork cost using the final creation
-code and snapshot size. These checks are deployment work, outside the consensus
-state transition.
+Before activation, compare the address for each distinct outstanding credential
+with the factory's answer. Check for collisions between distinct credentials,
+reserved addresses and unexpected code or nonces. An already deployed instance
+must match the intended immutable claim for that credential. Test deployment
+both before and after funding, repeat delivery, rejected proofs, and transfers
+to contracts. Verify the worst-case fork cost using the final creation code and
+snapshot size. These checks are deployment work, outside the consensus state
+transition.
 
 ## Address vector
 
 For address derivation tests only, use factory
 `0x1111111111111111111111111111111111111111`, creation code `0x60006000fd`
-(deliberately reverts), index `12345`, and credentials
+(deliberately reverts), and credentials
 `0x00ababababababababababababababababababababababababababababababab`.
 
 - Init code hash:
-  `0x7dac6a52e01ed3734b8e64af293b8636eadd9f88aa19a5825053c8568b44665b`
-- Claim address: `0xb5523f02bdf2afbfe0455973c70947ddcb7a2d99`
+  `0x2c7a62ecaa330c38d1a63cb850f8ef5eeeeda9b233f8e7bbf96e7d48a6d8a312`
+- Claim address: `0xfb7715d8d52cd652d66238339af3081925ce1b46`
