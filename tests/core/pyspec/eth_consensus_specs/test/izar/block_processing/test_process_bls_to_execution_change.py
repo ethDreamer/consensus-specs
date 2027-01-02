@@ -2,7 +2,7 @@ from eth_consensus_specs.test.context import (
     always_bls,
     expect_assertion_error,
     spec_state_test,
-    with_izar_and_later,
+    with_izar_only,
 )
 from eth_consensus_specs.test.helpers.bls_to_execution_changes import (
     get_signed_address_change,
@@ -18,7 +18,7 @@ def run_invalid(spec, state, signed):
     yield "post", None
 
 
-@with_izar_and_later
+@with_izar_only
 @spec_state_test
 @always_bls
 def test_sweep_recovered_balance(spec, state):
@@ -35,7 +35,7 @@ def test_sweep_recovered_balance(spec, state):
     assert withdrawals[0].amount == state.balances[0]
 
 
-@with_izar_and_later
+@with_izar_only
 @spec_state_test
 @always_bls
 def test_invalid_second_destination(spec, state):
@@ -44,7 +44,7 @@ def test_invalid_second_destination(spec, state):
     yield from run_invalid(spec, state, second)
 
 
-@with_izar_and_later
+@with_izar_only
 @spec_state_test
 @always_bls
 def test_invalid_wrong_withdrawal_key(spec, state):
@@ -54,7 +54,7 @@ def test_invalid_wrong_withdrawal_key(spec, state):
     )
 
 
-@with_izar_and_later
+@with_izar_only
 @spec_state_test
 @always_bls
 def test_invalid_wrong_genesis_root(spec, state):
@@ -63,7 +63,7 @@ def test_invalid_wrong_genesis_root(spec, state):
     yield from run_invalid(spec, state, signed)
 
 
-@with_izar_and_later
+@with_izar_only
 @spec_state_test
 @always_bls
 def test_invalid_zero_address(spec, state):
@@ -72,7 +72,7 @@ def test_invalid_zero_address(spec, state):
     yield from run_invalid(spec, state, signed)
 
 
-@with_izar_and_later
+@with_izar_only
 @spec_state_test
 @always_bls
 def test_invalid_missing_credential(spec, state):

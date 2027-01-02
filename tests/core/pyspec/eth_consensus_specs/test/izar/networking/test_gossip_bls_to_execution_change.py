@@ -1,7 +1,7 @@
 from eth_consensus_specs.test.context import (
     always_bls,
     spec_configured_state_test,
-    with_izar_and_later,
+    with_izar_only,
 )
 from eth_consensus_specs.test.helpers.bls_to_execution_changes import (
     get_signed_address_change,
@@ -15,7 +15,7 @@ from eth_consensus_specs.test.helpers.gossip import (
 )
 
 
-@with_izar_and_later
+@with_izar_only
 @spec_configured_state_test({"IZAR_FORK_EPOCH": 0}, activate_at_genesis=True)
 @always_bls
 def test_gossip_bls_to_execution_change__invalid_then_valid_then_duplicate(spec, state):

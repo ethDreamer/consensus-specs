@@ -412,7 +412,7 @@ def config_fork_epoch_overrides(spec, state):
     if state.fork.current_version == spec.config.GENESIS_FORK_VERSION:
         return {}
 
-    for fork in ALL_PHASES:
+    for fork in ALLOWED_TEST_RUNNER_FORKS:
         if fork != PHASE0 and _check_current_version(spec, state, fork):
             overrides = {}
             for f in PREVIOUS_FORK_OF:
@@ -714,6 +714,7 @@ with_izar_and_later = with_all_phases_from(IZAR, all_phases=ALLOWED_TEST_RUNNER_
 
 with_bellatrix_only = with_phases([BELLATRIX])
 with_electra_only = with_phases([ELECTRA])
+with_izar_only = with_phases([IZAR])
 
 
 class quoted_str(str):
