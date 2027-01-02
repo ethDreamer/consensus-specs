@@ -15,6 +15,7 @@ FULU = SpecForkName("fulu")
 GLOAS = SpecForkName("gloas")
 HEZE = SpecForkName("heze")
 IZAR = SpecForkName("izar")
+YEETBLS = SpecForkName("yeetbls")
 
 # Experimental phases (not included in default "ALL_PHASES"):
 EIP7805 = SpecForkName("eip7805")
@@ -46,7 +47,7 @@ LIGHT_CLIENT_TESTING_FORKS = [item for item in MAINNET_FORKS if item != PHASE0] 
 # The forks that output to the test vectors.
 TESTGEN_FORKS = (*MAINNET_FORKS, GLOAS, HEZE, IZAR)
 # Forks allowed in the test runner `--fork` flag, to fail fast in case of typos
-ALLOWED_TEST_RUNNER_FORKS = ALL_PHASES
+ALLOWED_TEST_RUNNER_FORKS = (*ALL_PHASES, YEETBLS)
 
 # NOTE: the same definition as in `pysetup/md_doc_paths.py`
 PREVIOUS_FORK_OF = {
@@ -61,6 +62,7 @@ PREVIOUS_FORK_OF = {
     GLOAS: FULU,
     HEZE: GLOAS,
     IZAR: HEZE,
+    YEETBLS: IZAR,
     # Experimental patches
     EIP7805: HEZE,
     EIP8025: GLOAS,

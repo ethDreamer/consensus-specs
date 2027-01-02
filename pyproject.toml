@@ -100,6 +100,7 @@ extend-exclude = [
   "tests/core/pyspec/eth_consensus_specs/gloas",
   "tests/core/pyspec/eth_consensus_specs/heze",
   "tests/core/pyspec/eth_consensus_specs/izar",
+  "tests/core/pyspec/eth_consensus_specs/yeetbls",
   "tests/core/pyspec/eth_consensus_specs/eip*",
 ]
 

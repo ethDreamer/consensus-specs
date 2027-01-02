@@ -13,6 +13,7 @@ from .gloas import GloasSpecBuilder
 from .heze import HezeSpecBuilder
 from .izar import IzarSpecBuilder
 from .phase0 import Phase0SpecBuilder
+from .yeetbls import YeetBLSSpecBuilder
 
 spec_builders = {
     builder.fork: builder
@@ -27,6 +28,7 @@ spec_builders = {
         GloasSpecBuilder,
         HezeSpecBuilder,
         IzarSpecBuilder,
+        YeetBLSSpecBuilder,
         EIP7716SpecBuilder,
         EIP7805SpecBuilder,
         EIP8025SpecBuilder,
